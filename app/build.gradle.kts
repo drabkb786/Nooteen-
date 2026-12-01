@@ -12,8 +12,8 @@ android {
         applicationId = "me.nooteen.app"
         minSdk = 29
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0-design"
+        versionCode = 3
+        versionName = "0.3.0-network-preview"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     flavorDimensions += "edition"
@@ -37,6 +37,7 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:storage"))
     implementation(project(":design-system"))
+    implementation(project(":protection-network"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)

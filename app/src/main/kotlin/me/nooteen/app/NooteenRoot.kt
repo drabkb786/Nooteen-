@@ -38,7 +38,8 @@ private fun parent(page: Page): Page = when(page) {
 fun NooteenRoot(
     state: SettingsState, shields: List<ShieldStatus>,
     changeAppearance: (Appearance) -> Unit, changeLanguage: (UiLanguage) -> Unit,
-    completeSetup: (SetupMode) -> Unit, resetSetup: () -> Unit, retry: () -> Unit
+    completeSetup: (SetupMode) -> Unit, resetSetup: () -> Unit, retry: () -> Unit,
+    networkControls: (@Composable () -> Unit)? = null
 ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         val prefs = state.preferences
@@ -106,7 +107,7 @@ fun NooteenRoot(
                                         if (state.error) ErrorPanel(retry)
                                         when(selected) {
                                             Page.HOME -> Home(prefs, shields, go)
-                                            Page.SHIELDS -> Shields(shields)
+                                            Page.SHIELDS -> { Shields(shields); networkControls?.invoke() }
                                             Page.RECOVERY -> Recovery(go)
                                             Page.PROGRESS -> Progress()
                                             Page.SETTINGS -> Settings(prefs, changeAppearance, changeLanguage, resetSetup, go)
@@ -209,7 +210,7 @@ private fun Home(prefs: UiPreferences, shields: List<ShieldStatus>, go: (Page) -
             NooteenGlyph(Glyph.SHIELD, Modifier.size(36.dp), MaterialTheme.colorScheme.primary)
             Text(copy(R.string.status_title), style = MaterialTheme.typography.titleLarge)
         }
-        StatusPill(copy(R.string.protection_off))
+        StatusPill(copy(if(shields.any { it.shield == Shield.NETWORK && it.state == ShieldState.ACTIVE }) R.string.network_only else R.string.protection_off))
         Text(copy(R.string.build_warning), color = MaterialTheme.colorScheme.onSurfaceVariant)
         OutlinedButton(onClick = { go(Page.SHIELDS) }, modifier = Modifier.fillMaxWidth()) { Text(copy(R.string.view_shields)) }
     }
