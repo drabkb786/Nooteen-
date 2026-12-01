@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Nooteen+</string>
+    <string name="brand">N∞teen+</string>
+    <string name="foundation_title">Foundation build</string>
+    <string name="foundation_body">Protection is not active. Network, visual and audio shields are not implemented in this build.</string>
+    <string name="local_privacy">Local-only. No account, analytics, screen capture or audio capture.</string>
+    <string name="appearance">Appearance</string>
+    <string name="system">System</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="not_implemented">Not implemented</string>
+    <string name="network_shield">Network shield</string>
+    <string name="visual_shield">Visual shield</string>
+    <string name="audio_shield">Audio shield</string>
+    <string name="settings_error">Settings could not be saved or loaded. Retry after reopening the app.</string>
+</resources>

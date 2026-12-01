@@ -1,0 +1,13 @@
+# Phase 01 — acceptance checklist
+- [x] Initialize source tree and project boundaries.
+- [x] Kotlin/Compose shell, local display preference, truthful shield status.
+- [x] Local encrypted record store source, no sensitive records collected.
+- [x] Build flavors, pinned versions, unit and instrumentation test source.
+- [x] CI definition, privacy policy for foundation, architecture/security notes.
+- [ ] CI build/lint/unit tests actually pass.
+- [ ] Commit generated Room schema and verify schema migration policy.
+- [ ] Gradle wrapper with verified upstream JAR and distribution checksum (CI currently provisions pinned Gradle).
+- [ ] Instrumentation tests pass on API 29 and 36.
+- [ ] Real-device install, rotation, relaunch, appearance persistence.
+- [ ] Dependency and license audit and independent review.
+No APK or production security claims until verification. Parts 2–10 not started.
