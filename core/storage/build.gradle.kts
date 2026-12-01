@@ -16,7 +16,7 @@ dependencies {
     api(project(":core:domain"))
     implementation(libs.coroutines.core)
     implementation(libs.datastore)
-    implementation(libs.room.runtime)
+    api(libs.room.runtime)
     ksp(libs.room.compiler)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.runner)
