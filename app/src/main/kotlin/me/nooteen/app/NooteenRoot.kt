@@ -185,7 +185,7 @@ private fun ChoiceRow(label: String, selected: Boolean, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected, role = Role.RadioButton, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(start = 8.dp))
-        Text(label, Modifier.weight(1f).padding(vertical = 12.dp, end = 8.dp))
+        Text(label, Modifier.weight(1f).padding(top = 12.dp, bottom = 12.dp, end = 8.dp))
     }
 }
 @Composable
