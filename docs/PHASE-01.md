@@ -10,4 +10,4 @@
 - [ ] Instrumentation tests pass on API 29 and 36.
 - [ ] Real-device install, rotation, relaunch, appearance persistence.
 - [ ] Dependency and license audit and independent review.
-No APK or production security claims until verification. Parts 2–10 not started.
+No APK or production security claims until verification. Phase 02 developed on a separate dependent branch; verification of this phase remains required. SDK setup fixed after an initial CI failure.

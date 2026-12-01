@@ -6,9 +6,22 @@ enum class Shield { NETWORK, VISUAL, AUDIO }
 enum class ShieldState { NOT_IMPLEMENTED, INACTIVE, ACTIVE, UNAVAILABLE, ERROR }
 data class ShieldStatus(val shield: Shield, val state: ShieldState)
 enum class Appearance { SYSTEM, LIGHT, DARK }
+enum class UiLanguage { ENGLISH, ROMAN_URDU, URDU }
+enum class SetupMode { SELF, FAMILY }
+data class UiPreferences(
+    val appearance: Appearance = Appearance.SYSTEM,
+    val language: UiLanguage = UiLanguage.ENGLISH,
+    val mode: SetupMode? = null,
+    val onboardingComplete: Boolean = false
+) {
+    val setupComplete: Boolean get() = onboardingComplete && mode != null
+}
 interface PreferencesRepository {
-    val appearance: Flow<Appearance>
+    val preferences: Flow<UiPreferences>
     suspend fun setAppearance(value: Appearance)
+    suspend fun setLanguage(value: UiLanguage)
+    suspend fun completeSetup(mode: SetupMode)
+    suspend fun resetSetup()
 }
 object FoundationStatus {
     fun shields(): List<ShieldStatus> = Shield.entries.map {

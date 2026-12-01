@@ -1,15 +1,11 @@
 # Nooteen+ (N∞teen+)
-
-Privacy-first Android digital wellbeing and recovery. **Foundation build only: no protection is active.** The app currently presents an honest status screen and stores the selected appearance locally.
+Privacy-first Android digital wellbeing and recovery. **0.2.0 design preview — no protection engines active.**
+Phase 02 builds on the foundation with a reusable Material 3 design system, three-step onboarding, local English/Roman Urdu/Urdu UI, adaptive navigation, appearance controls, honest feature states and a short grounding exercise. No backend or capture permissions.
 
 ## Build
-Install JDK 17, Android SDK API 36 and Gradle 8.13. From the repository root:
+JDK 17, Android SDK 36 and Gradle 8.13:
 ```sh
 gradle :core:domain:test :app:lintStandardDebug :app:assembleStandardDebug :app:assembleAdvancedDebug
 ```
-CI uses a pinned Gradle distribution; a verified wrapper is pending. Debug APK outputs are in app/build/outputs/apk/. Install on a test device only. Run instrumented tests with an API 29+ emulator/device using `gradle :app:connectedStandardDebugAndroidTest :core:storage:connectedDebugAndroidTest`.
-
-## Scope
-No root, no accounts, no backend, no user tracking. Network/visual/audio shields, commitment and recovery features are future phases. Safe access and legitimate removal are required. No production credentials or capture permissions are present.
-
-See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [privacy](docs/PRIVACY.md) and [phase acceptance checklist](docs/PHASE-01.md).
+CI provisions the pinned Gradle distribution; verified wrapper pending. On a test emulator/device run `gradle :app:connectedStandardDebugAndroidTest :core:storage:connectedDebugAndroidTest`. No production APK until verification.
+See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [privacy](docs/PRIVACY.md), [phase 01](docs/PHASE-01.md) and [phase 02](docs/PHASE-02.md).

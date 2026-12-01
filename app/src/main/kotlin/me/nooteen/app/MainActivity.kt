@@ -6,15 +6,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -24,24 +17,36 @@ import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import me.nooteen.design.NooteenTheme
 import me.nooteen.domain.*
+
+data class SettingsState(val preferences: UiPreferences? = null, val loading: Boolean = true, val error: Boolean = false)
 
 @HiltViewModel
 class FoundationViewModel @Inject constructor(private val repo: PreferencesRepository) : ViewModel() {
-    private val _error = MutableStateFlow(false)
-    val error = _error.asStateFlow()
-    val appearance = repo.appearance.catch {
-        _error.value = true
-        emit(Appearance.SYSTEM)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), Appearance.SYSTEM)
+    private val reload = MutableStateFlow(0)
+    private val writeError = MutableStateFlow(false)
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    private val loaded = reload.flatMapLatest {
+        repo.preferences.map { SettingsState(it, false) }
+            .onStart { emit(SettingsState()) }
+            .catch { emit(SettingsState(loading = false, error = true)) }
+    }
+    val state = combine(loaded, writeError) { value, failed -> value.copy(error = value.error || failed) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SettingsState())
     val shields = FoundationStatus.shields()
-    fun changeAppearance(value: Appearance) {
+    fun retry() { writeError.value = false; reload.update { it + 1 } }
+    private fun write(action: suspend () -> Unit) {
         viewModelScope.launch {
-            try { repo.setAppearance(value); _error.value = false }
+            try { action(); writeError.value = false }
             catch (e: CancellationException) { throw e }
-            catch (_: Exception) { _error.value = true }
+            catch (_: Exception) { writeError.value = true }
         }
     }
+    fun changeAppearance(value: Appearance) = write { repo.setAppearance(value) }
+    fun changeLanguage(value: UiLanguage) = write { repo.setLanguage(value) }
+    fun completeSetup(mode: SetupMode) = write { repo.completeSetup(mode) }
+    fun resetSetup() = write { repo.resetSetup() }
 }
 
 @AndroidEntryPoint
@@ -51,52 +56,23 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val appearance by vm.appearance.collectAsStateWithLifecycle()
-            val error by vm.error.collectAsStateWithLifecycle()
-            val dark = when (appearance) {
+            val state by vm.state.collectAsStateWithLifecycle()
+            val prefs = state.preferences
+            val dark = when (prefs?.appearance ?: Appearance.SYSTEM) {
                 Appearance.SYSTEM -> isSystemInDarkTheme()
                 Appearance.DARK -> true
                 Appearance.LIGHT -> false
             }
-            MaterialTheme(colorScheme = if (dark) darkColorScheme(
-                primary = Color(0xFF37E8A0), background = Color(0xFF0B1019)
-            ) else lightColorScheme(primary = Color(0xFF087849))) {
-                Scaffold { padding ->
-                    Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())
-                        .padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Text(stringResource(R.string.brand), style = MaterialTheme.typography.headlineLarge,
-                            color = MaterialTheme.colorScheme.primary)
-                        Text(stringResource(R.string.foundation_title), style = MaterialTheme.typography.titleLarge)
-                        Text(stringResource(R.string.foundation_body))
-                        vm.shields.forEach { shield ->
-                            val label = when (shield.shield) {
-                                Shield.NETWORK -> R.string.network_shield
-                                Shield.VISUAL -> R.string.visual_shield
-                                Shield.AUDIO -> R.string.audio_shield
-                            }
-                            OutlinedCard(Modifier.fillMaxWidth()) {
-                                Column(Modifier.padding(16.dp)) {
-                                    Text(stringResource(label), style = MaterialTheme.typography.titleMedium)
-                                    Text(stringResource(R.string.not_implemented))
-                                }
-                            }
-                        }
-                        Text(stringResource(R.string.local_privacy))
-                        Text(stringResource(R.string.appearance), style = MaterialTheme.typography.titleMedium)
-                        Appearance.entries.forEach { mode ->
-                            val label = when(mode) {
-                                Appearance.SYSTEM -> R.string.system
-                                Appearance.LIGHT -> R.string.light
-                                Appearance.DARK -> R.string.dark
-                            }
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                                RadioButton(selected = appearance == mode, onClick = { vm.changeAppearance(mode) })
-                                Text(stringResource(label))
-                            }
-                        }
-                        if (error) Text(stringResource(R.string.settings_error), color = MaterialTheme.colorScheme.error)
-                    }
+            SideEffect {
+                WindowCompat.getInsetsController(window, window.decorView).apply {
+                    isAppearanceLightStatusBars = !dark
+                    isAppearanceLightNavigationBars = !dark
+                }
+            }
+            NooteenTheme(dark) {
+                LocalizedUi(prefs?.language ?: UiLanguage.ENGLISH) {
+                    NooteenRoot(state, vm.shields, vm::changeAppearance, vm::changeLanguage,
+                        vm::completeSetup, vm::resetSetup, vm::retry)
                 }
             }
         }
