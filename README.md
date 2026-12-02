@@ -33,7 +33,7 @@ Nooteen+ is a native Android application for voluntary digital wellbeing and rec
 | **Commitment** | Personal goals and optional password verification for in-app rule changes. |
 | **Trusted Partner** | Offline public-key pairing, signed one-time approvals and user-directed support messages. |
 | **Personal guidance** | Offline rule-based exercises and optional Islamic reflections. |
-| **Languages** | English, Roman Urdu, Urdu, Arabic and Hindi (current source). |
+| **Languages** | English, Roman Urdu, Urdu, Arabic, Hindi, Spanish and Turkish (current source). |
 
 ### Availability
 
@@ -43,7 +43,7 @@ The current release is a **debug-signed testing preview**, not a production secu
 
 [**Download Nooteen+ for Android**](https://github.com/drabkb786/Nooteen-/releases/download/v0.10.0-preview/Nooteen-Standard-v0.10.0-preview.apk)
 
-The published v0.10.0 APK predates the Arabic and Hindi source update. Use the Standard APK for testing. The Advanced APK in the same release is an alternative development variant with equivalent current functionality. Check the release notes and SHA-256 checksums before installing. Debug signing keys may vary between builds.
+The published v0.10.0 APK predates the expanded language support. Use the Standard APK for testing. The Advanced APK in the same release is an alternative development variant with equivalent current functionality. Check the release notes and SHA-256 checksums before installing. Debug signing keys may vary between builds.
 
 Requires Android 9 (API 28) or later. See [compatibility and test coverage](docs/COMPATIBILITY.md) for limitations.
 

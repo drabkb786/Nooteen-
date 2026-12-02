@@ -1,6 +1,7 @@
 package me.nooteen.app
 
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.*
@@ -19,8 +20,10 @@ class LanguageTest {
         val language = mutableStateOf(UiLanguage.ENGLISH)
         compose.setContent {
             LocalizedUi(language.value) {
-                Text(copy(R.string.settings))
-                Text(LocalLayoutDirection.current.name)
+                Column {
+                    Text(copy(R.string.settings))
+                    Text(LocalLayoutDirection.current.name)
+                }
             }
         }
         compose.onNodeWithText("Settings").assertExists()
@@ -31,5 +34,9 @@ class LanguageTest {
         compose.runOnIdle { language.value = UiLanguage.HINDI }
         compose.onNodeWithText("सेटिंग्स").assertExists()
         compose.onNodeWithText("Ltr").assertExists()
+        compose.runOnIdle { language.value = UiLanguage.SPANISH }
+        compose.onNodeWithText("Ajustes").assertExists()
+        compose.runOnIdle { language.value = UiLanguage.TURKISH }
+        compose.onNodeWithText("Ayarlar").assertExists()
     }
 }

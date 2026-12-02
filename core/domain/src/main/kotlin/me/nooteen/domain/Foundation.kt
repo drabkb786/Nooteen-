@@ -11,7 +11,9 @@ enum class UiLanguage(val tag: String, val label: String, val rtl: Boolean = fal
     ROMAN_URDU("ur-Latn", "Roman Urdu"),
     URDU("ur-PK", "اردو", true),
     ARABIC("ar", "العربية", true),
-    HINDI("hi", "हिन्दी")
+    HINDI("hi", "हिन्दी"),
+    SPANISH("es", "Español"),
+    TURKISH("tr", "Türkçe")
 }
 enum class SetupMode { SELF, FAMILY }
 data class UiPreferences(

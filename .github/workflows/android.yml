@@ -43,7 +43,7 @@ jobs:
               assert all((node.text or "").strip() for node in nodes), path
               return set(names)
           expected = keys(root / "values/strings.xml")
-          for locale in ("values-ur", "values-b+ur+Latn", "values-ar", "values-hi"):
+          for locale in ("values-ur", "values-b+ur+Latn", "values-ar", "values-hi", "values-es", "values-tr"):
               actual = keys(root / locale / "strings.xml")
               assert actual == expected, (locale, expected - actual, actual - expected)
               print(locale, len(actual))
