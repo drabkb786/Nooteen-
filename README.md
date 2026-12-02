@@ -1,21 +1,30 @@
 <div align="center">
 
-<img src="docs/logo.svg" alt="Nooteen+ logo" width="100" height="100">
+<img src="docs/readme-hero.svg" alt="N∞teen+ — A private, intentional approach to digital wellbeing" width="100%">
 
-# N∞teen+
+[![Local DNS protection](https://img.shields.io/badge/Local%20DNS-Protection-15803d?style=flat-square&logo=shield&logoColor=white&labelColor=0B1019)](#features)
+[![Personal recovery](https://img.shields.io/badge/Personal-Recovery-15803d?style=flat-square&labelColor=0B1019)](#features)
+[![Trusted accountability](https://img.shields.io/badge/Trusted-Accountability-15803d?style=flat-square&labelColor=0B1019)](#guardian-companion)
 
-**A private, intentional approach to digital wellbeing.**
-
-Local DNS protection · Personal recovery · Trusted accountability
+[![Download APK](https://img.shields.io/badge/Download-APK-15803d?style=for-the-badge&logo=android&logoColor=white)](https://github.com/drabkb786/Nooteen-/releases)
+[![Build from source](https://img.shields.io/badge/Build_from-source-24292f?style=for-the-badge&logo=github&logoColor=white)](#getting-started)
+[![Privacy](https://img.shields.io/badge/Privacy-Policy-2563eb?style=for-the-badge)](docs/PRIVACY.md)
 
 [![Android](https://img.shields.io/badge/Android-9%2B-37E8A0?logo=android&logoColor=white&labelColor=0B1019)](docs/COMPATIBILITY.md)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white&labelColor=0B1019)](https://kotlinlang.org/)
-[![Release](https://img.shields.io/badge/Release-v0.10.0%20preview-37E8A0?labelColor=0B1019)](https://github.com/drabkb786/Nooteen-/releases/tag/v0.10.0-preview)
+[![Release](https://img.shields.io/github/v/release/drabkb786/Nooteen-?include_prereleases&label=Release&labelColor=0B1019)](https://github.com/drabkb786/Nooteen-/releases)
 [![Android CI](https://github.com/drabkb786/Nooteen-/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/drabkb786/Nooteen-/actions/workflows/android.yml)
 
-[Download APK](https://github.com/drabkb786/Nooteen-/releases) · [Build from source](#getting-started) · [Privacy](docs/PRIVACY.md)
+**Free to download · Public source code · Built for digital wellbeing**
 
 </div>
+
+> [!WARNING]
+> **🧪 Public testing version — actively under development**
+>
+> Nooteen+ is currently a testing preview. We are continually improving its features, stability, compatibility and user experience. Bugs and incomplete features may be present. It is not yet a production-ready security product.
+>
+> Found a bug or have a suggestion? [Share your feedback on GitHub](https://github.com/drabkb786/Nooteen-/issues).
 
 ---
 
