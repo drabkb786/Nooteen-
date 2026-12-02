@@ -32,8 +32,8 @@
     <string name="family_body">Authorized caregivers ke liye future option. Monitoring active nahi.</string>
     <string name="review">Aapki choice, aapki privacy</string>
     <string name="review_body">Aage barhne se pehle current build dekhein.</string>
-    <string name="local_privacy">Settings aur rules mobile mein rehte hain. Shield chalne par DNS requests external resolver ko jati hain. Account ya screen/audio capture nahi.</string>
-    <string name="build_warning">Network preview: sirf DNS filtering. Visual aur audio shields abhi nahi bane. Kuch apps filtering bypass kar sakti hain.</string>
+    <string name="local_privacy">Settings aur rules local hain. DNS enabled ho to disclosed resolver use hota hai. Optional visual preview shared frames locally process karta hai, save nahi.</string>
+    <string name="build_warning">Preview build: DNS ki coverage limited hai. Visual analysis sirf warning ke liye hai aur reviewed model chahiye; audio abhi nahi.</string>
     <string name="home_title">Nayi shuruaat.</string>
     <string name="self_selected">Aapki recovery ki jagah</string>
     <string name="family_selected">Family interface preview</string>
@@ -47,10 +47,10 @@
     <string name="network_shield">Network shield</string>
     <string name="network_body">Supported DNS traffic par local rules aur encrypted family DNS. Puri device filtering nahi.</string>
     <string name="visual_shield">Visual shield</string>
-    <string name="visual_body">Consent ke sath local visual analysis planned hai. Abhi screen capture nahi.</string>
+    <string name="visual_body">Apni shared app ka optional local analysis, consent ke sath. Frames save ya automatic blocking nahi.</string>
     <string name="audio_shield">Audio shield</string>
     <string name="audio_body">Supported media audio analysis planned hai. Abhi audio capture nahi.</string>
-    <string name="shields_intro">Har shield apni asal availability dikhati hai. Network filtering ke liye VPN consent chahiye.</string>
+    <string name="shields_intro">Har shield asal availability dikhati hai. DNS aur visual sharing ki alag consent chahiye.</string>
     <string name="support_intro">Mushkil ka aik lamha aapke goals khatam nahi karta.</string>
     <string name="open_support">Aik support exercise kholein</string>
     <string name="read_privacy">Privacy details parhein</string>
@@ -66,7 +66,7 @@
     <string name="setup_mode">Setup mode</string>
     <string name="restart_setup">Setup dobara karein</string>
     <string name="reset_body">Sirf setup mode reset hoga. Theme aur zabaan wahi rahengi.</string>
-    <string name="privacy_body">Theme, zabaan, setup aur encrypted custom rules local hain. Shield on ho to allowed DNS queries TLS se Cloudflare Families ko aapke internet par jati hain. Browsing history, backend, account, screen/audio capture nahi. Data clear karke settings hata sakte hain. VPN kabhi bhi band karein.</string>
+    <string name="privacy_body">Display settings aur encrypted rules local. DNS filtering mein allowed queries TLS se Cloudflare Families ko jati hain. Optional visual session consent se shared screen frames RAM mein process karta hai. Images, audio, backend, account, history ya partner sharing nahi. Session kabhi bhi band karein; data clear se settings hat jati hain.</string>
     <string name="help_body">DNS preview har browser ya connection cover nahi karta. Connectivity issue ho to Shields ya Android settings se VPN band karein. Emergency calls aur device controls available hain.</string>
     <string name="commitment_body">Voluntary commitment aur approval future mein honge. Abhi lock, timer ya uninstall restriction nahi.</string>
     <string name="partner_body">Partner pairing planned hai. Abhi number ya partner information collect nahi hoti aur message nahi jata.</string>
@@ -76,8 +76,8 @@
     <string name="support_step_4">Agar chahein to bharosemand dost se baat karein.</string>
     <string name="support_note">Aam wellbeing guidance hai, medical treatment nahi.</string>
     <string name="settings_error">Settings save ya load nahi ho sakin. Dobara koshish karein.</string>
-    <string name="design_version">Nooteen+ · 0.3.0 network preview</string>
-    <string name="network_only">Sirf DNS shield active</string>
+    <string name="design_version">Nooteen+ · 0.4.0 visual preview</string>
+    <string name="network_only">DNS shield active; baqi coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">DNS shield chalayen</string>
     <string name="vpn_stop">DNS shield band karein</string>
@@ -99,4 +99,20 @@
     <string name="rule_safe">Google SafeSearch (limited)</string>
     <string name="rule_save">Rules save karein</string>
     <string name="rule_error">Rules load ya save nahi ho sake. Domain syntax aur limit check karein.</string>
+    <string name="visual_title">Visual Shield preview</string>
+    <string name="visual_missing">Unavailable: Android 14+ aur reviewed packaged model chahiye. Is preview mein model nahi hai.</string>
+    <string name="visual_self_only">Sirf baron ki voluntary self-recovery ke liye, doosron ki monitoring nahi.</string>
+    <string name="visual_scope">Android sharing mein sirf apni app window choose karein. Session 10 minute ya screen lock par khatam. Pura mobile block nahi. AI galat ho sakti hai.</string>
+    <string name="visual_start">Visual session shuru karein</string>
+    <string name="visual_stop">Visual session band karein</string>
+    <string name="visual_starting">Offline model check ho raha hai…</string>
+    <string name="visual_wait">Usable frame ka intezar; active confirm nahi</string>
+    <string name="visual_analyzing">Shared frames locally analyze ho rahe hain</string>
+    <string name="visual_samples">Is session mein analyzed frames:</string>
+    <string name="visual_advisories">Is session mein warnings:</string>
+    <string name="visual_consent_title">Apni app window share karein?</string>
+    <string name="visual_consent_body">Sirf apni marzi se use karein. Android chooser mein aik app select karein, puri screen nahi. Private messages, financial ya medical info share na karein. Frames local process hote hain, save ya send nahi. Notification on rakhein; kabhi bhi band karein.</string>
+    <string name="visual_notification_title">Nooteen+ visual session</string>
+    <string name="visual_notification_body">Shared app locally analyze ho rahi hai. Review ya stop karein.</string>
+    <string name="visual_notification_advisory">Kuch dair ka break lein. Support ke liye Nooteen+ kholein.</string>
 </resources>

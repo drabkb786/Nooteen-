@@ -21,3 +21,5 @@ https://developer.android.com/develop/ui/compose/accessibility/api-defaults
 https://developer.android.com/develop/adaptive-apps/guides/build-adaptive-navigation
 https://developer.android.com/develop/ui/compose/state-saving
 https://developer.android.com/develop/ui/compose/designsystems/material3
+
+CI compile, unit tests and lint passed after padding fix in run 46721909352; physical-device and accessibility verification remain pending.

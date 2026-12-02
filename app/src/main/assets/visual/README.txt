@@ -1,0 +1,1 @@
+No trained model is bundled. The screen session stays disabled until a separately vetted model is packaged. See docs/PHASE-04.md and tools/stage_visual_model.py. Never include explicit training images in this repository.

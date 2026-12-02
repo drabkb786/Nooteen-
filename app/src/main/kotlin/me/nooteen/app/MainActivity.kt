@@ -1,6 +1,13 @@
 package me.nooteen.app
 
 import android.os.Bundle
+import android.os.Build
+import android.Manifest
+import android.content.pm.PackageManager
+import android.app.NotificationManager
+import android.media.projection.MediaProjectionManager
+import androidx.core.content.ContextCompat
+import me.nooteen.app.visual.*
 import android.app.Activity
 import android.content.Intent
 import android.net.VpnService
@@ -82,6 +89,34 @@ class MainActivity : ComponentActivity() {
     private val consent = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if(result.resultCode==Activity.RESULT_OK) startShield()
     }
+    private val visualConsent=registerForActivityResult(ActivityResultContracts.StartActivityForResult()){ result ->
+        if(result.resultCode==Activity.RESULT_OK && result.data!=null && canStartVisual()){
+            try{startForegroundService(Intent(this,VisualSessionService::class.java).setAction(VisualSessionService.START)
+                .putExtra(VisualSessionService.EXTRA_CODE,result.resultCode).putExtra(VisualSessionService.EXTRA_DATA,result.data))}
+            catch(_:Exception){VisualRuntime.phase(VisualPhase.ERROR)}
+        }
+    }
+    private val visualNotificationPermission=registerForActivityResult(ActivityResultContracts.RequestPermission()){granted ->
+        if(granted)requestProjection() else VisualRuntime.phase(VisualPhase.UNAVAILABLE)
+    }
+    private fun canStartVisual()=Build.VERSION.SDK_INT>=34 &&
+        vm.state.value.preferences?.mode==SetupMode.SELF &&
+        LocalVisualModel.packaged(this)
+    private fun requestVisual(){
+        if(!canStartVisual())return
+        if(Build.VERSION.SDK_INT>=33 && ContextCompat.checkSelfPermission(this,Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
+            visualNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }else requestProjection()
+    }
+    private fun requestProjection(){
+        if(!canStartVisual())return
+        if(!getSystemService(NotificationManager::class.java).areNotificationsEnabled()){
+            VisualRuntime.phase(VisualPhase.UNAVAILABLE);return
+        }
+        try{visualConsent.launch(getSystemService(MediaProjectionManager::class.java).createScreenCaptureIntent())}
+        catch(_:Exception){VisualRuntime.phase(VisualPhase.ERROR)}
+    }
+    private fun stopVisual(){stopService(Intent(this,VisualSessionService::class.java))}
     private fun startShield(){
         try{startForegroundService(Intent(this,DnsShieldService::class.java).setAction(DnsShieldService.START))}
         catch(_:Exception){NetworkRuntime.phase(NetworkPhase.ERROR)}
@@ -99,7 +134,15 @@ class MainActivity : ComponentActivity() {
             val network by vm.network.collectAsStateWithLifecycle()
             val rules by vm.rules.collectAsStateWithLifecycle()
             val ruleError by vm.ruleError.collectAsStateWithLifecycle()
-            val shields = vm.shields.map { if(it.shield!=Shield.NETWORK)it else it.copy(state=when(network.phase){
+            val visual by VisualRuntime.state.collectAsStateWithLifecycle()
+            val hasVisualModel=remember{Build.VERSION.SDK_INT>=34 && LocalVisualModel.packaged(this)}
+            val shields = vm.shields.map { if(it.shield==Shield.VISUAL)it.copy(state=when {
+                !hasVisualModel || state.preferences?.mode!=SetupMode.SELF -> ShieldState.UNAVAILABLE
+                visual.phase==VisualPhase.ANALYZING -> ShieldState.ACTIVE
+                visual.phase==VisualPhase.ERROR -> ShieldState.ERROR
+                visual.phase in setOf(VisualPhase.STARTING,VisualPhase.WAITING_FRAME,VisualPhase.UNAVAILABLE) -> ShieldState.UNAVAILABLE
+                else -> ShieldState.INACTIVE
+            }) else if(it.shield!=Shield.NETWORK)it else it.copy(state=when(network.phase){
                 NetworkPhase.ACTIVE -> ShieldState.ACTIVE
                 NetworkPhase.OFF -> ShieldState.INACTIVE
                 NetworkPhase.STARTING, NetworkPhase.DEGRADED -> ShieldState.UNAVAILABLE
@@ -120,8 +163,9 @@ class MainActivity : ComponentActivity() {
             NooteenTheme(dark) {
                 LocalizedUi(prefs?.language ?: UiLanguage.ENGLISH) {
                     NooteenRoot(state, shields, vm::changeAppearance, vm::changeLanguage,
-                        vm::completeSetup, { stopShield(); vm.resetSetup() }, vm::retry,
-                        networkControls = { NetworkControls(network,rules,ruleError,::requestShield,::stopShield,vm::saveRules,vm::loadRules) })
+                        vm::completeSetup, { stopShield(); stopVisual(); vm.resetSetup() }, vm::retry,
+                        networkControls = { NetworkControls(network,rules,ruleError,::requestShield,::stopShield,vm::saveRules,vm::loadRules) },
+                        visualControls={VisualControls(visual,hasVisualModel,prefs?.mode==SetupMode.SELF,::requestVisual,::stopVisual)})
                 }
             }
         }

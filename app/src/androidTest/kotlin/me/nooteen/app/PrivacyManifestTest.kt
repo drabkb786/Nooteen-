@@ -9,7 +9,7 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class PrivacyManifestTest {
-    @Test fun networkOnlyPermissionsInPreview() {
+    @Test fun limitedPermissionsInPreview() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         @Suppress("DEPRECATION")
         val info = context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
@@ -22,6 +22,10 @@ class PrivacyManifestTest {
         @Suppress("DEPRECATION")
         val service=context.packageManager.getServiceInfo(android.content.ComponentName(context,me.nooteen.app.network.DnsShieldService::class.java),0)
         assertEquals("android.permission.BIND_VPN_SERVICE",service.permission)
+        @Suppress("DEPRECATION")
+        val visual=context.packageManager.getServiceInfo(android.content.ComponentName(context,me.nooteen.app.visual.VisualSessionService::class.java),0)
+        assertFalse(visual.exported)
+        assertTrue("android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" in permissions)
         assertEquals(0, info.applicationInfo!!.flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP)
     }
 }

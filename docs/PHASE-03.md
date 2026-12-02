@@ -17,3 +17,5 @@ https://developer.android.com/reference/android/net/VpnService.Builder
 https://developers.cloudflare.com/1.1.1.1/infrastructure/network-operators/
 https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/
 https://support.google.com/websearch/answer/186669
+
+CI compile, configured unit tests and lint passed in run 46721918846. VPN device testing remains pending.

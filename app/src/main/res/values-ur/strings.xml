@@ -32,8 +32,8 @@
     <string name="family_body">مجاز سرپرستوں کے لیے آئندہ سہولت۔ نگرانی فعال نہیں ہے۔</string>
     <string name="review">آپ کا انتخاب، آپ کی رازداری</string>
     <string name="review_body">آگے بڑھنے سے پہلے موجودہ ورژن دیکھیں۔</string>
-    <string name="local_privacy">ترتیبات اور قواعد اسی ڈیوائس میں رہتے ہیں۔ حفاظت فعال ہونے پر DNS درخواستیں بیرونی ریزالور کو جاتی ہیں۔ کوئی اکاؤنٹ یا اسکرین/آڈیو ریکارڈنگ نہیں۔</string>
-    <string name="build_warning">نیٹ ورک کا ابتدائی ورژن: صرف DNS فلٹرنگ۔ بصری اور آڈیو حفاظت ابھی تیار نہیں۔ کچھ ایپس فلٹرنگ سے بچ سکتی ہیں۔</string>
+    <string name="local_privacy">ترتیبات اور قواعد مقامی ہیں۔ DNS فعال ہونے پر بتایا گیا ریزالور استعمال ہوتا ہے۔ اختیاری بصری تجزیہ شیئر کیے گئے فریم مقامی طور پر کرتا ہے، انہیں محفوظ نہیں کرتا۔</string>
+    <string name="build_warning">ابتدائی ورژن: DNS کی حفاظت محدود ہے۔ بصری تجزیہ صرف تنبیہ کے لیے ہے اور جانچا ہوا ماڈل درکار ہے؛ آڈیو ابھی دستیاب نہیں۔</string>
     <string name="home_title">ایک نئی شروعات۔</string>
     <string name="self_selected">آپ کی ذاتی بحالی</string>
     <string name="family_selected">خاندانی انٹرفیس کا ابتدائی نمونہ</string>
@@ -47,10 +47,10 @@
     <string name="network_shield">نیٹ ورک حفاظت</string>
     <string name="network_body">معاون DNS ٹریفک کے لیے مقامی قواعد اور انکرپٹڈ فیملی DNS۔ پوری ڈیوائس کی فلٹرنگ نہیں۔</string>
     <string name="visual_shield">بصری حفاظت</string>
-    <string name="visual_body">رضامندی کے ساتھ مقامی بصری تجزیہ منصوبے میں شامل ہے۔ ابھی اسکرین کیپچر نہیں۔</string>
+    <string name="visual_body">اپنی شیئر کردہ ایپ کا اختیاری مقامی تجزیہ، واضح رضامندی کے ساتھ۔ فریم محفوظ نہیں ہوتے اور خودکار بلاک نہیں۔</string>
     <string name="audio_shield">آڈیو حفاظت</string>
     <string name="audio_body">میڈیا آڈیو کا تجزیہ منصوبے میں شامل ہے۔ ابھی آڈیو کیپچر نہیں۔</string>
-    <string name="shields_intro">ہر حفاظتی سہولت اپنی اصل دستیابی دکھاتی ہے۔ نیٹ ورک فلٹرنگ کے لیے VPN رضامندی ضروری ہے۔</string>
+    <string name="shields_intro">ہر حفاظتی سہولت اپنی اصل دستیابی دکھاتی ہے۔ DNS اور بصری شیئرنگ کے لیے الگ رضامندی ضروری ہے۔</string>
     <string name="support_intro">مشکل کا ایک لمحہ آپ کے اہداف ختم نہیں کرتا۔</string>
     <string name="open_support">سکون کی مشق کھولیں</string>
     <string name="read_privacy">رازداری کی تفصیل پڑھیں</string>
@@ -66,7 +66,7 @@
     <string name="setup_mode">سیٹ اپ موڈ</string>
     <string name="restart_setup">سیٹ اپ دوبارہ کریں</string>
     <string name="reset_body">صرف منتخب سیٹ اپ موڈ صاف ہوگا۔ تھیم اور زبان برقرار رہیں گے۔</string>
-    <string name="privacy_body">تھیم، زبان، سیٹ اپ اور انکرپٹڈ قواعد مقامی ہیں۔ حفاظت فعال ہونے پر DNS درخواستیں آپ کے کنکشن سے TLS کے ذریعے Cloudflare Families کو جاتی ہیں۔ کوئی براؤزنگ ہسٹری، سرور، اکاؤنٹ یا اسکرین/آڈیو ریکارڈنگ نہیں۔ مقامی ترتیبات حذف کرنے کے لیے ایپ ڈیٹا صاف کریں۔ VPN کسی بھی وقت بند کریں۔</string>
+    <string name="privacy_body">ظاہری ترتیبات اور انکرپٹڈ قواعد مقامی ہیں۔ DNS فلٹرنگ میں اجازت یافتہ سوالات TLS سے Cloudflare Families کو جاتے ہیں۔ اختیاری بصری سیشن واضح رضامندی سے شیئر کیے گئے فریم صرف میموری میں استعمال کرتا ہے۔ تصاویر، آڈیو، سرور، اکاؤنٹ، ہسٹری یا ساتھی سے شیئرنگ نہیں۔ سیشن کسی بھی وقت بند کریں؛ ڈیٹا صاف کرنے سے ترتیبات حذف ہو جاتی ہیں۔</string>
     <string name="help_body">DNS کا ابتدائی ورژن ہر براؤزر یا کنکشن کو شامل نہیں کرتا۔ کنکشن میں مسئلہ ہو تو حفاظت یا اینڈرائیڈ ترتیبات سے VPN بند کریں۔ ہنگامی کال اور ڈیوائس کنٹرول دستیاب ہیں۔</string>
     <string name="commitment_body">رضاکارانہ عزم اور منظوری آئندہ سہولت ہیں۔ ابھی کوئی لاک، ٹائمر یا ان انسٹال کی پابندی فعال نہیں۔</string>
     <string name="partner_body">ساتھی کی جوڑی بنانا منصوبے میں شامل ہے۔ ابھی کوئی نمبر یا ساتھی کی معلومات جمع نہیں ہوتیں اور پیغام نہیں بھیجا جاتا۔</string>
@@ -76,8 +76,8 @@
     <string name="support_step_4">اگر چاہیں تو کسی قابل اعتماد شخص سے بات کریں۔</string>
     <string name="support_note">عمومی فلاحی رہنمائی ہے، طبی علاج نہیں۔</string>
     <string name="settings_error">ترتیبات محفوظ یا لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔</string>
-    <string name="design_version">Nooteen+ · 0.3.0 نیٹ ورک نمونہ</string>
-    <string name="network_only">صرف DNS حفاظت فعال</string>
+    <string name="design_version">Nooteen+ · 0.4.0 بصری نمونہ</string>
+    <string name="network_only">DNS حفاظت فعال؛ باقی حفاظت محدود</string>
     <string name="vpn_title">DNS حفاظت</string>
     <string name="vpn_start">DNS حفاظت شروع کریں</string>
     <string name="vpn_stop">DNS حفاظت بند کریں</string>
@@ -99,4 +99,20 @@
     <string name="rule_safe">گوگل SafeSearch (محدود)</string>
     <string name="rule_save">قواعد محفوظ کریں</string>
     <string name="rule_error">قواعد لوڈ یا محفوظ نہیں ہو سکے۔ ڈومین کی ساخت اور حد چیک کریں۔</string>
+    <string name="visual_title">بصری حفاظت کا نمونہ</string>
+    <string name="visual_missing">دستیاب نہیں: Android 14 یا جدید اور جانچا ہوا ماڈل درکار ہے۔ اس نمونے میں ماڈل شامل نہیں۔</string>
+    <string name="visual_self_only">صرف بالغ افراد کی رضاکارانہ ذاتی بحالی کے لیے، دوسروں کی نگرانی نہیں۔</string>
+    <string name="visual_scope">اینڈرائیڈ شیئرنگ میں صرف اپنی ایپ ونڈو منتخب کریں۔ سیشن دس منٹ یا اسکرین لاک پر ختم ہوگا۔ پوری ڈیوائس بلاک نہیں ہوگی۔ AI غلط ہو سکتی ہے۔</string>
+    <string name="visual_start">بصری سیشن شروع کریں</string>
+    <string name="visual_stop">بصری سیشن بند کریں</string>
+    <string name="visual_starting">آف لائن ماڈل جانچا جا رہا ہے…</string>
+    <string name="visual_wait">قابل استعمال فریم کا انتظار؛ فعال ہونا ثابت نہیں</string>
+    <string name="visual_analyzing">شیئر کیے گئے فریم کا مقامی تجزیہ جاری ہے</string>
+    <string name="visual_samples">اس سیشن میں جانچے گئے فریم:</string>
+    <string name="visual_advisories">اس سیشن میں تنبیہات:</string>
+    <string name="visual_consent_title">اپنی ایپ ونڈو شیئر کریں؟</string>
+    <string name="visual_consent_body">صرف اپنے رضاکارانہ استعمال کے لیے۔ اینڈرائیڈ میں ایک ایپ منتخب کریں، پوری اسکرین نہیں۔ نجی پیغامات، مالی یا طبی معلومات شیئر نہ کریں۔ فریم مقامی طور پر استعمال ہوتے ہیں، محفوظ یا ارسال نہیں۔ اطلاع فعال رکھیں؛ کسی بھی وقت روکیں۔</string>
+    <string name="visual_notification_title">Nooteen+ بصری سیشن</string>
+    <string name="visual_notification_body">شیئر کردہ ایپ کا مقامی تجزیہ جاری ہے۔ جائزہ لیں یا روکیں۔</string>
+    <string name="visual_notification_advisory">مختصر وقفہ لینے پر غور کریں۔ مدد کے لیے Nooteen+ کھولیں۔</string>
 </resources>

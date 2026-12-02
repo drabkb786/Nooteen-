@@ -32,8 +32,8 @@
     <string name="family_body">A future option for authorized caregivers. No monitoring is enabled.</string>
     <string name="review">Your choice, your privacy</string>
     <string name="review_body">Review the current build before continuing.</string>
-    <string name="local_privacy">Preferences and custom rules stay on this device. DNS requests use the disclosed external resolver while the shield runs. No account or screen/audio capture.</string>
-    <string name="build_warning">Network preview: DNS filtering only. Visual and audio shields are not implemented. Some apps can bypass DNS filtering.</string>
+    <string name="local_privacy">Local preferences and rules. DNS uses the disclosed resolver when enabled. Optional visual preview processes shared frames locally without saving them.</string>
+    <string name="build_warning">Preview build: DNS has limited coverage. Visual analysis is advisory only and requires a reviewed model; audio is not implemented.</string>
     <string name="home_title">A fresh start.</string>
     <string name="self_selected">Your self-recovery space</string>
     <string name="family_selected">Family interface preview</string>
@@ -47,10 +47,10 @@
     <string name="network_shield">Network shield</string>
     <string name="network_body">Local DNS rules and encrypted family DNS for supported DNS traffic. Not full-device filtering.</string>
     <string name="visual_shield">Visual shield</string>
-    <string name="visual_body">Consent-based on-device visual analysis is planned. No screen capture now.</string>
+    <string name="visual_body">Optional local visual analysis for your own shared app, with explicit consent. No saved frames or automatic blocking.</string>
     <string name="audio_shield">Audio shield</string>
     <string name="audio_body">Supported media audio analysis is planned. No audio is captured now.</string>
-    <string name="shields_intro">Each shield reports its actual availability. Network filtering requires explicit VPN consent.</string>
+    <string name="shields_intro">Each shield reports actual availability. DNS and optional visual sharing require separate consent.</string>
     <string name="support_intro">A moment of difficulty does not erase your goals.</string>
     <string name="open_support">Open a grounding exercise</string>
     <string name="read_privacy">Read privacy details</string>
@@ -66,7 +66,7 @@
     <string name="setup_mode">Setup mode</string>
     <string name="restart_setup">Restart onboarding</string>
     <string name="reset_body">Clears only the selected setup mode. Your appearance and language remain unchanged.</string>
-    <string name="privacy_body">Appearance, language, setup and encrypted custom rules stay locally. While enabled, allowed DNS questions go to Cloudflare Families over TLS using your connection. No browsing history, developer backend, account, screen or audio capture. Clear app data to remove local settings. Stop the VPN anytime.</string>
+    <string name="privacy_body">Local display settings and encrypted rules. During DNS filtering, allowed questions go to Cloudflare Families over TLS. Optional visual sessions process explicitly shared screen frames in memory only. No saved images, audio, developer backend, account, browsing history, or partner sharing. Stop sessions anytime; clear app data to remove settings.</string>
     <string name="help_body">DNS preview does not cover every browser or connection. Stop the VPN in Shields or Android settings if it interferes with connectivity. Emergency calls and device controls remain available.</string>
     <string name="commitment_body">Voluntary commitments and approval features are planned. No lock, timer or uninstall restriction is enabled.</string>
     <string name="partner_body">Partner pairing is planned. No phone number or partner information is collected, and no messages are sent.</string>
@@ -76,8 +76,8 @@
     <string name="support_step_4">If you want, contact a trusted person for support.</string>
     <string name="support_note">General wellbeing guidance, not medical treatment.</string>
     <string name="settings_error">Settings could not be saved or loaded. Please retry.</string>
-    <string name="design_version">Nooteen+ · 0.3.0 network preview</string>
-    <string name="network_only">DNS shield active only</string>
+    <string name="design_version">Nooteen+ · 0.4.0 visual preview</string>
+    <string name="network_only">DNS shield active; other coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">Start DNS shield</string>
     <string name="vpn_stop">Stop DNS shield</string>
@@ -99,4 +99,20 @@
     <string name="rule_safe">Google SafeSearch (limited)</string>
     <string name="rule_save">Save rules</string>
     <string name="rule_error">Rules could not be loaded or saved. Check domain syntax and limits; retry.</string>
+    <string name="visual_title">Visual Shield preview</string>
+    <string name="visual_missing">Unavailable: requires Android 14+ and a reviewed packaged model. No model is shipped in this source preview.</string>
+    <string name="visual_self_only">Available for voluntary adult self-recovery only, not monitoring others.</string>
+    <string name="visual_scope">Choose only your own app window in Android sharing. Session ends after 10 minutes or screen lock. No full-device blocking. Scores may be wrong.</string>
+    <string name="visual_start">Start visual session</string>
+    <string name="visual_stop">Stop visual session</string>
+    <string name="visual_starting">Checking offline model…</string>
+    <string name="visual_wait">Waiting for a usable frame; not confirmed active</string>
+    <string name="visual_analyzing">Analyzing shared frames locally</string>
+    <string name="visual_samples">Frames analyzed this session:</string>
+    <string name="visual_advisories">Advisories this session:</string>
+    <string name="visual_consent_title">Share your own app window?</string>
+    <string name="visual_consent_body">For your own voluntary use only. In Android\'s chooser select a single app, not the whole screen. Android may offer full-display sharing; do not select it. Do not share private messages, financial or medical information. Frames are processed locally and not saved or sent. Keep the visible notification enabled; stop anytime.</string>
+    <string name="visual_notification_title">Nooteen+ visual session</string>
+    <string name="visual_notification_body">Shared app is being analyzed locally. Tap to review or stop.</string>
+    <string name="visual_notification_advisory">Consider taking a short break. Open Nooteen+ for support.</string>
 </resources>
