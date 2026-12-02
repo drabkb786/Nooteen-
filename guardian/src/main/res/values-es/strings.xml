@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Nooteen+ Guardian</string>
+    <string name="language">Idioma</string>
+    <string name="confirm">Confirmar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="commitment_password_hint">Con tu consentimiento, pide a alguien de confianza que introduzca dos veces una contraseña de 8–64 caracteres. No uses la contraseña del teléfono o cuenta.</string>
+    <string name="commitment_secret">Contraseña de compromiso</string>
+    <string name="commitment_confirm_secret">Repetir contraseña</string>
+    <string name="partner_identity">Mostrar mi clave pública</string>
+    <string name="partner_fingerprint">Huella de clave pública</string>
+    <string name="partner_share">Compartir mediante otra aplicación</string>
+    <string name="partner_request">Token de solicitud</string>
+    <string name="partner_sign">Revisar y firmar solicitud</string>
+    <string name="partner_review">Esto aprueba una solicitud de edición de reglas DNS. Los cambios exactos de dominio se ocultan por privacidad. Confirma primero la persona y los cambios previstos. No firmes solicitudes inesperadas.</string>
+    <string name="commitment_wrong">Contraseña incorrecta. Las reglas no cambiaron.</string>
+    <string name="commitment_wait">Demasiados intentos. Espera antes de volver a intentarlo; la recuperación del propietario sigue disponible.</string>
+    <string name="g_intro">Aprueba cambios de reglas DNS de Nooteen+ sin conexión mediante una contraseña y el bloqueo de pantalla.</string>
+    <string name="g_limits">Guardian no bloquea el dispositivo, impide desinstalarlo, vigila la navegación ni envía alertas automáticas. Puedes eliminarlo cuando quieras.</string>
+    <string name="g_screen_lock">Configura primero un PIN, patrón o contraseña en Android.</string>
+    <string name="g_configured">Contraseña de aprobación configurada</string>
+    <string name="g_setup">Configurar contraseña de aprobación</string>
+    <string name="g_pair">Comparte tu clave pública con el usuario de Nooteen+. Comparad la huella completa antes de vincular.</string>
+    <string name="g_device_auth">Revisa la solicitud, introduce la contraseña de aprobación y confirma el bloqueo de pantalla.</string>
+    <string name="g_approved">Aprobación firmada. Comparte la respuesta con el solicitante.</string>
+    <string name="g_cancelled">Aprobación cancelada.</string>
+    <string name="g_error">Operación fallida. Comprueba la contraseña, el bloqueo y la solicitud y vuelve a intentarlo.</string>
+    <string name="g_reset_body">Restablecer elimina la contraseña local y la clave de firma. Debes volver a vincular Nooteen+. No cambia la protección DNS ni los ajustes de Android.</string>
+    <string name="g_reset">Restablecer Guardian</string>
+    <string name="g_reset_done">Guardian restablecido. Vincula de nuevo con otra clave.</string>
+</resources>

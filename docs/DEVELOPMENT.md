@@ -81,3 +81,9 @@ The current published APKs are debug-signed testing artifacts. Production signin
 ## Localization
 
 Interface language is selected during onboarding or in Settings and saved locally. Each supported language has a complete string resource set; new keys must be added to all translations. Urdu and Arabic use right-to-left layout. Roman Urdu uses Latin script. Android system dialogs and service notifications follow the device language; in-app text follows the selected language. Translations require native-speaker review before production release.
+
+## Guardian companion
+
+The `guardian` application module reuses the existing P-256 approval protocol, commitment password verifier and AES-GCM record cipher. It provides offline public-key QR display, manual request entry, password verification, request-bound one-use authorization in memory and an Android device-authenticated signing key. A valid password grants a signing authorization for the exact request for up to two minutes; the key itself requires recent device authentication (30 seconds). Password retry throttling is process-local. No administrator APIs or remote access are used.
+
+Build with `gradle :guardian:assembleDebug :guardian:lintDebug :guardian:testDebugUnitTest`. Install `guardian/build/outputs/apk/debug/guardian-debug.apk` alongside the main app. In Guardian, set a password, show the public key and compare its full fingerprint with the Nooteen+ user. In Nooteen+, use Trusted partner to pair that key, create an exact DNS-rule approval request, paste it into Guardian, approve with password and screen lock, and return the signed response. Main-app requests expire after ten minutes and are single-use. Resetting Guardian invalidates its old signing identity but does not stop or change DNS filtering. A physical phone with a secure screen lock is required to verify the complete signing flow. Do not equate companion approval with device management or anti-uninstall protection.

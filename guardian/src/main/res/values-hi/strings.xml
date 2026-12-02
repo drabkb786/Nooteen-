@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Nooteen+ Guardian</string>
+    <string name="language">भाषा</string>
+    <string name="confirm">पुष्टि करें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="commitment_password_hint">अपनी सहमति से किसी विश्वसनीय व्यक्ति को 8–64 अक्षरों का पासवर्ड दो बार डालने दें। फ़ोन या खाते का पासवर्ड न उपयोग करें।</string>
+    <string name="commitment_secret">संकल्प पासवर्ड</string>
+    <string name="commitment_confirm_secret">पासवर्ड दोहराएँ</string>
+    <string name="partner_identity">मेरी सार्वजनिक कुंजी दिखाएँ</string>
+    <string name="partner_fingerprint">सार्वजनिक कुंजी का फ़िंगरप्रिंट</string>
+    <string name="partner_share">दूसरे ऐप से साझा करें</string>
+    <string name="partner_request">अनुरोध टोकन</string>
+    <string name="partner_sign">अनुरोध की समीक्षा और हस्ताक्षर करें</string>
+    <string name="partner_review">यह एक DNS नियम संपादन अनुरोध मंज़ूर करता है। गोपनीयता के लिए सटीक डोमेन बदलाव छिपे हैं। पहले व्यक्ति और इच्छित बदलाव की पुष्टि करें। अनपेक्षित अनुरोध पर हस्ताक्षर न करें।</string>
+    <string name="commitment_wrong">गलत पासवर्ड। नियम नहीं बदले।</string>
+    <string name="commitment_wait">बहुत अधिक प्रयास। फिर प्रयास करने से पहले प्रतीक्षा करें; मालिक की रिकवरी उपलब्ध है।</string>
+    <string name="g_intro">पासवर्ड और फ़ोन स्क्रीन लॉक से Nooteen+ DNS नियमों में बदलाव की ऑफ़लाइन मंज़ूरी दें।</string>
+    <string name="g_limits">Guardian डिवाइस लॉक नहीं करता, अनइंस्टॉल नहीं रोकता, ब्राउज़िंग की निगरानी या स्वतः अलर्ट नहीं भेजता। इसे कभी भी हटा सकते हैं।</string>
+    <string name="g_screen_lock">पहले Android सेटिंग्स में PIN, पैटर्न या पासवर्ड सेट करें।</string>
+    <string name="g_configured">मंज़ूरी पासवर्ड सेट है</string>
+    <string name="g_setup">मंज़ूरी पासवर्ड सेट करें</string>
+    <string name="g_pair">अपनी सार्वजनिक कुंजी Nooteen+ उपयोगकर्ता से साझा करें। जोड़ने से पहले पूरा फ़िंगरप्रिंट मिलाएँ।</string>
+    <string name="g_device_auth">अनुरोध देखें, मंज़ूरी पासवर्ड डालें और Android स्क्रीन लॉक की पुष्टि करें।</string>
+    <string name="g_approved">मंज़ूरी हस्ताक्षरित है। अनुरोधकर्ता से जवाब साझा करें।</string>
+    <string name="g_cancelled">मंज़ूरी रद्द हुई।</string>
+    <string name="g_error">काम विफल हुआ। पासवर्ड, डिवाइस लॉक और अनुरोध जाँचकर फिर कोशिश करें।</string>
+    <string name="g_reset_body">रीसेट स्थानीय मंज़ूरी पासवर्ड और हस्ताक्षर कुंजी हटाता है। Nooteen+ में फिर जोड़ना होगा। DNS सुरक्षा और Android सेटिंग्स नहीं बदलतीं।</string>
+    <string name="g_reset">Guardian रीसेट करें</string>
+    <string name="g_reset_done">Guardian रीसेट हुआ। नई कुंजी से फिर जोड़ें।</string>
+</resources>

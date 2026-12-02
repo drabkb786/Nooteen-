@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Nooteen+ Guardian</string>
+    <string name="language">Sprache</string>
+    <string name="confirm">Bestätigen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="commitment_password_hint">Bitte mit deiner Zustimmung eine Vertrauensperson, ein Passwort mit 8–64 Zeichen zweimal einzugeben. Verwende nicht dein Telefon- oder Kontopasswort.</string>
+    <string name="commitment_secret">Verpflichtungspasswort</string>
+    <string name="commitment_confirm_secret">Passwort wiederholen</string>
+    <string name="partner_identity">Meinen öffentlichen Schlüssel anzeigen</string>
+    <string name="partner_fingerprint">Fingerabdruck des öffentlichen Schlüssels</string>
+    <string name="partner_share">Über andere App teilen</string>
+    <string name="partner_request">Anfrage-Token</string>
+    <string name="partner_sign">Anfrage prüfen und signieren</string>
+    <string name="partner_review">Genehmigt eine DNS-Regeländerungsanfrage. Die genauen Domainänderungen bleiben aus Datenschutzgründen verborgen. Bestätige zuerst Person und beabsichtigte Änderungen. Signiere keine unerwarteten Anfragen.</string>
+    <string name="commitment_wrong">Falsches Passwort. Regeln wurden nicht geändert.</string>
+    <string name="commitment_wait">Zu viele Versuche. Warte vor dem nächsten Versuch; die Wiederherstellung durch Eigentümer bleibt verfügbar.</string>
+    <string name="g_intro">Genehmige Nooteen+ DNS-Regeländerungen offline mit Passwort und Bildschirmsperre.</string>
+    <string name="g_limits">Guardian sperrt weder das Gerät noch die Deinstallation, überwacht kein Browsing und sendet keine automatischen Meldungen. Du kannst es jederzeit entfernen.</string>
+    <string name="g_screen_lock">Richte zuerst eine Geräte-PIN, ein Muster oder Passwort in Android ein.</string>
+    <string name="g_configured">Genehmigungspasswort eingerichtet</string>
+    <string name="g_setup">Genehmigungspasswort einrichten</string>
+    <string name="g_pair">Teile deinen öffentlichen Schlüssel mit dem Nooteen+ Nutzer. Vergleicht vor der Kopplung den vollständigen Fingerabdruck.</string>
+    <string name="g_device_auth">Prüfe die Anfrage, gib das Genehmigungspasswort ein und bestätige die Android-Bildschirmsperre.</string>
+    <string name="g_approved">Genehmigung signiert. Teile die Antwort mit dem Anfragenden.</string>
+    <string name="g_cancelled">Genehmigung abgebrochen.</string>
+    <string name="g_error">Vorgang fehlgeschlagen. Prüfe Passwort, Gerätesperre und Anfrage und versuche es erneut.</string>
+    <string name="g_reset_body">Zurücksetzen löscht das lokale Genehmigungspasswort und den Signaturschlüssel. Nooteen+ muss neu gekoppelt werden. DNS-Schutz und Android-Einstellungen bleiben unverändert.</string>
+    <string name="g_reset">Guardian zurücksetzen</string>
+    <string name="g_reset_done">Guardian zurückgesetzt. Mit neuem Schlüssel erneut koppeln.</string>
+</resources>

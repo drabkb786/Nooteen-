@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Nooteen+ Guardian</string>
+    <string name="language">Language</string>
+    <string name="confirm">Confirm</string>
+    <string name="cancel">Cancel</string>
+    <string name="commitment_password_hint">Ask a trusted person to enter an 8–64 character password twice, with your consent. Do not use your phone or account password.</string>
+    <string name="commitment_secret">Commitment password</string>
+    <string name="commitment_confirm_secret">Repeat password</string>
+    <string name="partner_identity">Show my public key</string>
+    <string name="partner_fingerprint">Public key fingerprint</string>
+    <string name="partner_share">Share via another app</string>
+    <string name="partner_request">Request token</string>
+    <string name="partner_sign">Review and sign request</string>
+    <string name="partner_review">This approves one DNS-rule edit request. The exact domain changes are hidden for privacy. Confirm the person and intended changes with them first. Do not sign unexpected requests.</string>
+    <string name="commitment_wrong">Password incorrect. Rules were not changed.</string>
+    <string name="commitment_wait">Too many attempts. Wait before trying again; owner recovery remains available.</string>
+    <string name="g_intro">Approve Nooteen+ DNS rule changes offline with a password and your phone screen lock.</string>
+    <string name="g_limits">Guardian cannot lock the device, prevent uninstall, monitor browsing or send automatic alerts. You can remove it at any time.</string>
+    <string name="g_screen_lock">Set a device PIN, pattern or password in Android settings first.</string>
+    <string name="g_configured">Approval password configured</string>
+    <string name="g_setup">Set approval password</string>
+    <string name="g_pair">Share your public key with the Nooteen+ user. Compare the full fingerprint before pairing.</string>
+    <string name="g_device_auth">Review the request, enter the approval password and confirm your Android screen lock.</string>
+    <string name="g_approved">Approval signed. Share the response with the requester.</string>
+    <string name="g_cancelled">Approval cancelled.</string>
+    <string name="g_error">Operation failed. Check your password, device lock and request, then retry.</string>
+    <string name="g_reset_body">Resetting deletes the local approval password and signing key. Existing pairings must be replaced in Nooteen+. This does not change DNS protection or Android settings.</string>
+    <string name="g_reset">Reset Guardian</string>
+    <string name="g_reset_done">Guardian reset. Pair again with a new key.</string>
+</resources>

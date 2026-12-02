@@ -27,3 +27,7 @@ The device owner can stop filtering, end recovery breaks, remove commitments, un
 Recovery guidance is educational self-help, not medical treatment. The application does not infer a clinical condition or claim guaranteed abstinence.
 
 For privacy or security concerns, use the private reporting route in the [security policy](../SECURITY.md).
+
+## Guardian companion
+
+Guardian uses a separate application sandbox. Its optional approval password verifier is encrypted locally and its signing key is protected by Android device authentication. Approval requests and responses are handled in memory and shared only by explicit user action. No network, administrator or accessibility permission is requested. Guardian does not collect browsing activity, remote status or uninstall events. Reset deletes the local signing key and password verifier and requires re-pairing in Nooteen+. Screen lock confirmation uses Android system UI. Other apps receiving shared tokens follow their own privacy policies.

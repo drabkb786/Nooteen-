@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Nooteen+ Guardian</string>
+    <string name="language">Zabaan</string>
+    <string name="confirm">Tasdeeq</string>
+    <string name="cancel">Cancel</string>
+    <string name="commitment_password_hint">Apni consent se dost ko 8–64 characters ka password do baar enter karne dein. Phone ya account password use na karein.</string>
+    <string name="commitment_secret">Commitment password</string>
+    <string name="commitment_confirm_secret">Password dobara</string>
+    <string name="partner_identity">Meri public key dikhayein</string>
+    <string name="partner_fingerprint">Public key fingerprint</string>
+    <string name="partner_share">Doosri app se share karein</string>
+    <string name="partner_request">Request token</string>
+    <string name="partner_sign">Request review aur sign karein</string>
+    <string name="partner_review">Ye aik DNS rule edit approve karta hai. Privacy ke liye domains nahi dikhte. Pehle dost aur changes confirm karein. Unknown request sign na karein.</string>
+    <string name="commitment_wrong">Password galat. Rules change nahi hue.</string>
+    <string name="commitment_wait">Zyada attempts. Dobara try se pehle intezar karein; owner recovery available hai.</string>
+    <string name="g_intro">Nooteen+ ke DNS rules ki offline approval password aur phone screen lock se dein.</string>
+    <string name="g_limits">Guardian phone lock, uninstall block, browsing monitoring ya automatic alerts nahi karta. Isay kabhi bhi hata sakte hain.</string>
+    <string name="g_screen_lock">Pehle Android settings mein PIN, pattern ya password set karein.</string>
+    <string name="g_configured">Approval password set hai</string>
+    <string name="g_setup">Approval password set karein</string>
+    <string name="g_pair">Apni public key Nooteen+ user ko share karein. Pairing se pehle poora fingerprint compare karein.</string>
+    <string name="g_device_auth">Request review karein, approval password enter karein aur Android screen lock confirm karein.</string>
+    <string name="g_approved">Approval sign ho gayi. Response requester ko share karein.</string>
+    <string name="g_cancelled">Approval cancel ho gayi.</string>
+    <string name="g_error">Operation fail hua. Password, device lock aur request check karke retry karein.</string>
+    <string name="g_reset_body">Reset se local approval password aur signing key delete hogi. Nooteen+ mein dobara pairing karni hogi. DNS protection aur Android settings nahi badlein gi.</string>
+    <string name="g_reset">Guardian reset karein</string>
+    <string name="g_reset_done">Guardian reset ho gaya. Nayi key ke saath dobara pair karein.</string>
+</resources>

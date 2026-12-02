@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Nooteen+ Guardian</string>
+    <string name="language">ভাষা</string>
+    <string name="confirm">নিশ্চিত করুন</string>
+    <string name="cancel">বাতিল</string>
+    <string name="commitment_password_hint">আপনার সম্মতিতে বিশ্বস্ত কাউকে ৮–৬৪ অক্ষরের পাসওয়ার্ড দুবার দিতে বলুন। ফোন বা অ্যাকাউন্টের পাসওয়ার্ড ব্যবহার করবেন না।</string>
+    <string name="commitment_secret">অঙ্গীকারের পাসওয়ার্ড</string>
+    <string name="commitment_confirm_secret">পাসওয়ার্ড আবার লিখুন</string>
+    <string name="partner_identity">আমার পাবলিক কী দেখান</string>
+    <string name="partner_fingerprint">পাবলিক কী ফিঙ্গারপ্রিন্ট</string>
+    <string name="partner_share">অন্য অ্যাপ দিয়ে শেয়ার করুন</string>
+    <string name="partner_request">অনুরোধ টোকেন</string>
+    <string name="partner_sign">অনুরোধ পর্যালোচনা ও স্বাক্ষর করুন</string>
+    <string name="partner_review">এটি একটি DNS নিয়ম সম্পাদনার অনুরোধ অনুমোদন করে। গোপনীয়তার জন্য সুনির্দিষ্ট ডোমেন পরিবর্তন লুকানো। আগে ব্যক্তি ও উদ্দেশ্য নিশ্চিত করুন। অপ্রত্যাশিত অনুরোধে স্বাক্ষর করবেন না।</string>
+    <string name="commitment_wrong">পাসওয়ার্ড ভুল। নিয়ম বদলায়নি।</string>
+    <string name="commitment_wait">অনেক বেশি চেষ্টা। আবার চেষ্টা করার আগে অপেক্ষা করুন; মালিকের পুনরুদ্ধার উপলব্ধ।</string>
+    <string name="g_intro">পাসওয়ার্ড ও ফোন স্ক্রিন লক দিয়ে Nooteen+ DNS নিয়মের পরিবর্তন অফলাইনে অনুমোদন করুন।</string>
+    <string name="g_limits">Guardian ডিভাইস লক, আনইনস্টল বন্ধ, ব্রাউজিং নজরদারি বা স্বয়ংক্রিয় সতর্কতা পাঠায় না। যেকোনো সময় সরাতে পারেন।</string>
+    <string name="g_screen_lock">আগে Android সেটিংসে PIN, প্যাটার্ন বা পাসওয়ার্ড দিন।</string>
+    <string name="g_configured">অনুমোদন পাসওয়ার্ড সেট হয়েছে</string>
+    <string name="g_setup">অনুমোদন পাসওয়ার্ড সেট করুন</string>
+    <string name="g_pair">Nooteen+ ব্যবহারকারীকে পাবলিক কী শেয়ার করুন। জোড়ার আগে সম্পূর্ণ ফিঙ্গারপ্রিন্ট মিলিয়ে নিন।</string>
+    <string name="g_device_auth">অনুরোধ পর্যালোচনা করুন, অনুমোদন পাসওয়ার্ড দিন ও Android স্ক্রিন লক নিশ্চিত করুন।</string>
+    <string name="g_approved">অনুমোদন স্বাক্ষরিত। অনুরোধকারীকে উত্তর শেয়ার করুন।</string>
+    <string name="g_cancelled">অনুমোদন বাতিল হয়েছে।</string>
+    <string name="g_error">কাজ ব্যর্থ। পাসওয়ার্ড, ডিভাইস লক ও অনুরোধ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="g_reset_body">রিসেট করলে স্থানীয় অনুমোদন পাসওয়ার্ড ও স্বাক্ষর কী মুছে যাবে। Nooteen+-এ নতুন করে জোড়া লাগাতে হবে। DNS সুরক্ষা ও Android সেটিংস বদলাবে না।</string>
+    <string name="g_reset">Guardian রিসেট করুন</string>
+    <string name="g_reset_done">Guardian রিসেট হয়েছে। নতুন কী দিয়ে আবার জোড়া লাগান।</string>
+</resources>

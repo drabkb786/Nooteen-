@@ -39,6 +39,12 @@ Nooteen+ is a native Android application for voluntary digital wellbeing and rec
 
 The current release is a **debug-signed testing preview**, not a production security product. Visual and audio AI adapters are present, but trained models are not bundled. Audio currently supports selected PCM WAV format checks only. DNS filtering does not cover every connection, app or page. No system-level uninstall prevention, device-wide lock or automatic partner surveillance is included.
 
+## Guardian companion
+
+Nooteen+ Guardian is a separate offline Android app for trusted-person approvals. It creates a public key compatible with Nooteen+, protects signing with a separate password and an Android Keystore device-authentication requirement, and exchanges approval tokens using QR display, copy/paste or explicit Android sharing. Both applications can run on one device or on separate devices. All ten interface languages are supported in the source.
+
+Guardian does not request administrator, accessibility, network or monitoring permissions; it cannot prevent uninstall or control Android settings. Resetting Guardian removes its local password and signing key. The main app must then be paired with the new key. The device owner retains normal removal and recovery access. This companion is not yet a published APK.
+
 ## Download
 
 [**Download Nooteen+ for Android**](https://github.com/drabkb786/Nooteen-/releases/download/v0.10.0-preview/Nooteen-Standard-v0.10.0-preview.apk)

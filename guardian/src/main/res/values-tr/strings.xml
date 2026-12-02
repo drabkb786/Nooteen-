@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Nooteen+ Guardian</string>
+    <string name="language">Dil</string>
+    <string name="confirm">Onayla</string>
+    <string name="cancel">İptal</string>
+    <string name="commitment_password_hint">Onayınızla güvendiğiniz birinden 8–64 karakterli parolayı iki kez girmesini isteyin. Telefon veya hesap parolanızı kullanmayın.</string>
+    <string name="commitment_secret">Taahhüt parolası</string>
+    <string name="commitment_confirm_secret">Parolayı tekrarla</string>
+    <string name="partner_identity">Açık anahtarımı göster</string>
+    <string name="partner_fingerprint">Açık anahtar parmak izi</string>
+    <string name="partner_share">Başka uygulamayla paylaş</string>
+    <string name="partner_request">İstek belirteci</string>
+    <string name="partner_sign">İsteği incele ve imzala</string>
+    <string name="partner_review">Bu işlem tek bir DNS kuralı düzenleme isteğini onaylar. Gizlilik için tam alan adı değişiklikleri gizlidir. Önce kişiyi ve amaçlanan değişiklikleri doğrulayın. Beklenmedik istekleri imzalamayın.</string>
+    <string name="commitment_wrong">Yanlış parola. Kurallar değişmedi.</string>
+    <string name="commitment_wait">Çok fazla deneme. Tekrar denemeden önce bekleyin; cihaz sahibi kurtarma kullanılabilir.</string>
+    <string name="g_intro">Nooteen+ DNS kuralı değişikliklerini parola ve telefon ekran kilidiyle çevrimdışı onaylayın.</string>
+    <string name="g_limits">Guardian cihazı kilitlemez, kaldırmayı engellemez, gezinmeyi izlemez veya otomatik uyarı göndermez. İstediğiniz zaman kaldırabilirsiniz.</string>
+    <string name="g_screen_lock">Önce Android ayarlarında PIN, desen veya parola belirleyin.</string>
+    <string name="g_configured">Onay parolası ayarlandı</string>
+    <string name="g_setup">Onay parolası belirle</string>
+    <string name="g_pair">Açık anahtarınızı Nooteen+ kullanıcısıyla paylaşın. Eşleştirmeden önce tam parmak izini karşılaştırın.</string>
+    <string name="g_device_auth">İsteği inceleyin, onay parolasını girin ve Android ekran kilidini doğrulayın.</string>
+    <string name="g_approved">Onay imzalandı. Yanıtı istekte bulunan kişiyle paylaşın.</string>
+    <string name="g_cancelled">Onay iptal edildi.</string>
+    <string name="g_error">İşlem başarısız. Parolayı, cihaz kilidini ve isteği kontrol edip tekrar deneyin.</string>
+    <string name="g_reset_body">Sıfırlama yerel onay parolasını ve imzalama anahtarını siler. Nooteen+ yeniden eşleştirilmelidir. DNS koruması ve Android ayarları değişmez.</string>
+    <string name="g_reset">Guardian uygulamasını sıfırla</string>
+    <string name="g_reset_done">Guardian sıfırlandı. Yeni anahtarla yeniden eşleştirin.</string>
+</resources>

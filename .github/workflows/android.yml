@@ -42,20 +42,24 @@ jobs:
               assert len(names) == len(set(names)), path
               assert all((node.text or "").strip() for node in nodes), path
               return set(names)
-          expected = keys(root / "values/strings.xml")
-          for locale in ("values-ur", "values-b+ur+Latn", "values-ar", "values-hi", "values-es", "values-tr", "values-b+zh+Hans", "values-de", "values-bn"):
-              actual = keys(root / locale / "strings.xml")
-              assert actual == expected, (locale, expected - actual, actual - expected)
-              print(locale, len(actual))
+          for module in ("app", "guardian"):
+              root = Path(module) / "src/main/res"
+              expected = keys(root / "values/strings.xml")
+              for locale in ("values-ur", "values-b+ur+Latn", "values-ar", "values-hi", "values-es", "values-tr", "values-b+zh+Hans", "values-de", "values-bn"):
+                  actual = keys(root / locale / "strings.xml")
+                  assert actual == expected, (module, locale, expected - actual, actual - expected)
+                  print(module, locale, len(actual))
           PY
       - name: Stage pinned offline domain list
         run: python3 tools/stage_dns_list.py
       - name: Compile, test, lint
-        run: gradle --no-daemon :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :protection-response:test :commitment:test :accountability:test :recovery:test :app:testStandardDebugUnitTest :app:testAdvancedDebugUnitTest :app:lintStandardDebug :app:lintAdvancedDebug :app:assembleStandardDebug :app:assembleAdvancedDebug :app:assembleStandardDebugAndroidTest :core:storage:assembleDebugAndroidTest
+        run: gradle --no-daemon :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :protection-response:test :commitment:test :accountability:test :recovery:test :app:testStandardDebugUnitTest :app:testAdvancedDebugUnitTest :app:lintStandardDebug :app:lintAdvancedDebug :app:assembleStandardDebug :app:assembleAdvancedDebug :app:assembleStandardDebugAndroidTest :core:storage:assembleDebugAndroidTest :guardian:testDebugUnitTest :guardian:lintDebug :guardian:assembleDebug :guardian:assembleDebugAndroidTest
       - uses: actions/upload-artifact@v4
         with:
           name: debug-apks
-          path: app/build/outputs/apk/*/debug/*.apk
+          path: |
+            app/build/outputs/apk/*/debug/*.apk
+            guardian/build/outputs/apk/debug/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
@@ -111,7 +115,7 @@ jobs:
           emulator-boot-timeout: 900
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: gradle --no-daemon :app:connectedStandardDebugAndroidTest :core:storage:connectedDebugAndroidTest
+          script: gradle --no-daemon :app:connectedStandardDebugAndroidTest :core:storage:connectedDebugAndroidTest :guardian:connectedDebugAndroidTest
       - uses: actions/upload-artifact@v4
         if: always()
         with:

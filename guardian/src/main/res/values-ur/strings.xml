@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Nooteen+ Guardian</string>
+    <string name="language">زبان</string>
+    <string name="confirm">تصدیق</string>
+    <string name="cancel">منسوخ</string>
+    <string name="commitment_password_hint">اپنی رضامندی سے ساتھی کو ۸ تا ۶۴ حروف کا پاس ورڈ دو بار درج کرنے دیں۔ فون یا اکاؤنٹ کا پاس ورڈ استعمال نہ کریں۔</string>
+    <string name="commitment_secret">عزم کا پاس ورڈ</string>
+    <string name="commitment_confirm_secret">پاس ورڈ دوبارہ</string>
+    <string name="partner_identity">میری عوامی کلید دکھائیں</string>
+    <string name="partner_fingerprint">عوامی کلید کا فنگر پرنٹ</string>
+    <string name="partner_share">دوسری ایپ سے شیئر کریں</string>
+    <string name="partner_request">درخواست ٹوکن</string>
+    <string name="partner_sign">درخواست کا جائزہ اور دستخط</string>
+    <string name="partner_review">یہ ایک DNS قاعدے کی تبدیلی منظور کرتا ہے۔ رازداری کے لیے ڈومین نہیں دکھتے۔ پہلے ساتھی اور مطلوبہ تبدیلی کی تصدیق کریں۔ غیر متوقع درخواست پر دستخط نہ کریں۔</string>
+    <string name="commitment_wrong">پاس ورڈ غلط ہے۔ قواعد نہیں بدلے۔</string>
+    <string name="commitment_wait">زیادہ کوششیں۔ دوبارہ کوشش سے پہلے انتظار کریں؛ مالک کی بحالی دستیاب ہے۔</string>
+    <string name="g_intro">پاس ورڈ اور فون کے اسکرین لاک کے ذریعے Nooteen+ کے DNS قواعد میں تبدیلی کی آف لائن منظوری دیں۔</string>
+    <string name="g_limits">Guardian فون کو لاک نہیں کرتا، ان انسٹال نہیں روکتا، براؤزنگ کی نگرانی نہیں کرتا اور خودکار اطلاع نہیں بھیجتا۔ اسے کسی بھی وقت ہٹا سکتے ہیں۔</string>
+    <string name="g_screen_lock">پہلے اینڈرائیڈ ترتیبات میں PIN، پیٹرن یا پاس ورڈ مقرر کریں۔</string>
+    <string name="g_configured">منظوری کا پاس ورڈ مقرر ہے</string>
+    <string name="g_setup">منظوری کا پاس ورڈ مقرر کریں</string>
+    <string name="g_pair">اپنی عوامی کلید Nooteen+ صارف کے ساتھ شیئر کریں۔ جوڑنے سے پہلے پوری فنگر پرنٹ کا موازنہ کریں۔</string>
+    <string name="g_device_auth">درخواست دیکھیں، منظوری کا پاس ورڈ درج کریں اور اینڈرائیڈ اسکرین لاک کی تصدیق کریں۔</string>
+    <string name="g_approved">منظوری پر دستخط ہو گئے۔ جواب درخواست گزار کو بھیجیں۔</string>
+    <string name="g_cancelled">منظوری منسوخ ہو گئی۔</string>
+    <string name="g_error">عمل ناکام رہا۔ پاس ورڈ، ڈیوائس لاک اور درخواست دیکھ کر دوبارہ کوشش کریں۔</string>
+    <string name="g_reset_body">ری سیٹ سے مقامی پاس ورڈ اور دستخط کی کلید حذف ہو جائیں گے۔ Nooteen+ میں دوبارہ جوڑنا ہوگا۔ DNS تحفظ اور اینڈرائیڈ ترتیبات نہیں بدلیں گی۔</string>
+    <string name="g_reset">Guardian ری سیٹ کریں</string>
+    <string name="g_reset_done">Guardian ری سیٹ ہو گیا۔ نئی کلید کے ساتھ دوبارہ جوڑیں۔</string>
+</resources>

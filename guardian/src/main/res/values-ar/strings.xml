@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Nooteen+ Guardian</string>
+    <string name="language">اللغة</string>
+    <string name="confirm">تأكيد</string>
+    <string name="cancel">إلغاء</string>
+    <string name="commitment_password_hint">اطلب من شخص موثوق إدخال كلمة مرور من 8 إلى 64 حرفاً مرتين بموافقتك. لا تستخدم كلمة مرور الهاتف أو الحساب.</string>
+    <string name="commitment_secret">كلمة مرور الالتزام</string>
+    <string name="commitment_confirm_secret">كرر كلمة المرور</string>
+    <string name="partner_identity">عرض مفتاحي العام</string>
+    <string name="partner_fingerprint">بصمة المفتاح العام</string>
+    <string name="partner_share">المشاركة عبر تطبيق آخر</string>
+    <string name="partner_request">رمز الطلب</string>
+    <string name="partner_sign">مراجعة الطلب وتوقيعه</string>
+    <string name="partner_review">يوافق هذا على طلب تعديل واحد لقواعد DNS. تخفى تغييرات النطاقات الدقيقة للخصوصية. تحقق أولاً من الشخص والتغييرات المقصودة معه. لا توقع طلبات غير متوقعة.</string>
+    <string name="commitment_wrong">كلمة المرور غير صحيحة. لم تتغير القواعد.</string>
+    <string name="commitment_wait">محاولات كثيرة. انتظر قبل إعادة المحاولة؛ يبقى استرداد المالك متاحاً.</string>
+    <string name="g_intro">وافق على تعديلات قواعد DNS في Nooteen+ دون اتصال باستخدام كلمة مرور وقفل شاشة الهاتف.</string>
+    <string name="g_limits">لا يقفل Guardian الجهاز ولا يمنع إلغاء التثبيت ولا يراقب التصفح أو يرسل تنبيهات تلقائية. يمكنك إزالته في أي وقت.</string>
+    <string name="g_screen_lock">عيّن أولاً رمز PIN أو نمطاً أو كلمة مرور في إعدادات Android.</string>
+    <string name="g_configured">تم إعداد كلمة مرور الموافقة</string>
+    <string name="g_setup">إعداد كلمة مرور الموافقة</string>
+    <string name="g_pair">شارك مفتاحك العام مع مستخدم Nooteen+. قارن البصمة الكاملة قبل الربط.</string>
+    <string name="g_device_auth">راجع الطلب وأدخل كلمة مرور الموافقة وأكد قفل شاشة Android.</string>
+    <string name="g_approved">تم توقيع الموافقة. شارك الرد مع مقدم الطلب.</string>
+    <string name="g_cancelled">ألغيت الموافقة.</string>
+    <string name="g_error">فشلت العملية. تحقق من كلمة المرور وقفل الجهاز والطلب ثم حاول مجدداً.</string>
+    <string name="g_reset_body">تحذف إعادة الضبط كلمة مرور الموافقة المحلية ومفتاح التوقيع. يجب استبدال الربط في Nooteen+. لا تتغير حماية DNS أو إعدادات Android.</string>
+    <string name="g_reset">إعادة ضبط Guardian</string>
+    <string name="g_reset_done">تمت إعادة الضبط. أعد الربط بمفتاح جديد.</string>
+</resources>
