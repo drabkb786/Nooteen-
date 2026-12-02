@@ -6,7 +6,13 @@ enum class Shield { NETWORK, VISUAL, AUDIO }
 enum class ShieldState { NOT_IMPLEMENTED, INACTIVE, ACTIVE, UNAVAILABLE, ERROR }
 data class ShieldStatus(val shield: Shield, val state: ShieldState)
 enum class Appearance { SYSTEM, LIGHT, DARK }
-enum class UiLanguage { ENGLISH, ROMAN_URDU, URDU }
+enum class UiLanguage(val tag: String, val label: String, val rtl: Boolean = false) {
+    ENGLISH("en", "English"),
+    ROMAN_URDU("ur-Latn", "Roman Urdu"),
+    URDU("ur-PK", "اردو", true),
+    ARABIC("ar", "العربية", true),
+    HINDI("hi", "हिन्दी")
+}
 enum class SetupMode { SELF, FAMILY }
 data class UiPreferences(
     val appearance: Appearance = Appearance.SYSTEM,

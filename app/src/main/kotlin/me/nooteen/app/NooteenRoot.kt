@@ -202,7 +202,7 @@ private fun LanguageOptions(language: UiLanguage, change: (UiLanguage) -> Unit) 
         Text(copy(R.string.language), style = MaterialTheme.typography.titleMedium)
         Column(Modifier.selectableGroup()) {
             UiLanguage.entries.forEach { value ->
-                ChoiceRow(when(value) { UiLanguage.ENGLISH -> "English"; UiLanguage.ROMAN_URDU -> "Roman Urdu"; UiLanguage.URDU -> "اردو" },
+                ChoiceRow(value.label,
                     language == value) { change(value) }
             }
         }

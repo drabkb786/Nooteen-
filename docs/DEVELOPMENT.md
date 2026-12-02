@@ -77,3 +77,7 @@ The current published APKs are debug-signed testing artifacts. Production signin
 - [OWASP transaction authorization](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html)
 - [WHO stress-management guide](https://www.who.int/publications/i/item/9789240003927)
 - [Quran 39:53](https://quran.com/39/53) and [24:30–31](https://quran.com/24/30-31)
+
+## Localization
+
+Interface language is selected during onboarding or in Settings and saved locally. Each supported language has a complete string resource set; new keys must be added to all translations. Urdu and Arabic use right-to-left layout. Roman Urdu uses Latin script. Android system dialogs and service notifications follow the device language; in-app text follows the selected language. Translations require native-speaker review before production release.

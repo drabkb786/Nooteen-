@@ -17,17 +17,13 @@ private val UiResources = staticCompositionLocalOf<Resources> { error("Localized
 fun LocalizedUi(language: UiLanguage, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
-    val locale = when(language) {
-        UiLanguage.ENGLISH -> Locale.ENGLISH
-        UiLanguage.ROMAN_URDU -> Locale.forLanguageTag("ur-Latn")
-        UiLanguage.URDU -> Locale.forLanguageTag("ur-PK")
-    }
+    val locale = Locale.forLanguageTag(language.tag)
     val resources = remember(context, configuration, locale) {
         context.createConfigurationContext(Configuration(configuration).apply { setLocale(locale) }).resources
     }
     CompositionLocalProvider(
         UiResources provides resources,
-        LocalLayoutDirection provides if(language == UiLanguage.URDU) LayoutDirection.Rtl else LayoutDirection.Ltr,
+        LocalLayoutDirection provides if(language.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
         content = content
     )
 }
