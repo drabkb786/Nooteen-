@@ -1,6 +1,7 @@
 package me.nooteen.app.network
 
 import android.net.VpnService
+import android.os.SystemClock
 import me.nooteen.network.DnsWire
 import java.io.DataInputStream
 import java.io.DataOutputStream
@@ -18,7 +19,8 @@ internal class FamilyResolver(private val vpn: VpnService) : AutoCloseable {
     private val host="family.cloudflare-dns.com"
     private val endpoints=listOf("1.1.1.3","1.0.0.3","2606:4700:4700::1113","2606:4700:4700::1003")
     // Single worker owns the TLS stream. Reuse a live connection; retry on link changes.
-    private var tls: SSLSocket?=null
+    @Volatile private var tls: SSLSocket?=null
+    private var retryAfter=0L
     private fun exchange(socket: SSLSocket, query: ByteArray): ByteArray {
         val output=DataOutputStream(socket.outputStream)
         output.writeShort(query.size);output.write(query);output.flush()
@@ -31,7 +33,7 @@ internal class FamilyResolver(private val vpn: VpnService) : AutoCloseable {
         return result
     }
     fun resolve(query: ByteArray): ByteArray? {
-        if(closed)return null
+        if(closed || SystemClock.elapsedRealtime()<retryAfter)return null
         tls?.let { existing ->
             try{return exchange(existing,query)}catch(_:Exception){disconnect()}
         }
@@ -55,6 +57,7 @@ internal class FamilyResolver(private val vpn: VpnService) : AutoCloseable {
                 return exchange(ssl,query)
             }catch(_:Exception){disconnect()}
         }
+        retryAfter=SystemClock.elapsedRealtime()+5000L
         return null
     }
     private fun disconnect(){

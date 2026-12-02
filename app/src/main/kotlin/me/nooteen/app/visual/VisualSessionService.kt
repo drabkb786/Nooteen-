@@ -32,9 +32,15 @@ class VisualSessionService : Service() {
     private var model:LocalVisualModel?=null
     private var lastSample=-1L
     private var gate=TemporalGate()
+    private var gateGeneration=-1
     private var registered=false
     private val expiry=Runnable{stopSelf()}
-    private val heartbeat=object:Runnable{override fun run(){if(running){if(lastFrameElapsed>=0 && SystemClock.elapsedRealtime()-lastFrameElapsed>5000)VisualRuntime.phase(VisualPhase.WAITING_FRAME);main.postDelayed(this,2000)}}}
+    private val heartbeat=object:Runnable{override fun run(){if(running){
+        val manager=getSystemService(NotificationManager::class.java)
+        if(!manager.areNotificationsEnabled() || manager.getNotificationChannel("visual_preview")?.importance==NotificationManager.IMPORTANCE_NONE){stopSelf();return}
+        if(lastFrameElapsed>=0 && SystemClock.elapsedRealtime()-lastFrameElapsed>5000)VisualRuntime.phase(VisualPhase.WAITING_FRAME)
+        main.postDelayed(this,2000)
+    }}}
     @Volatile private var lastFrameElapsed=-1L
     private val screenOff=object:BroadcastReceiver(){
         override fun onReceive(context:Context?,intent:Intent?){if(intent?.action==Intent.ACTION_SCREEN_OFF)stopSelf()}
@@ -61,7 +67,10 @@ class VisualSessionService : Service() {
             VisualRuntime.phase(VisualPhase.UNAVAILABLE);failed=true;stopSelf();return START_NOT_STICKY
         }
         try{
-            startForeground(NOTIFICATION,notification(false),ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+            val notice=notification(false)
+            val manager=getSystemService(NotificationManager::class.java)
+            check(manager.areNotificationsEnabled() && manager.getNotificationChannel("visual_preview")?.importance!=NotificationManager.IMPORTANCE_NONE)
+            startForeground(NOTIFICATION,notice,ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
             ContextCompat.registerReceiver(this,screenOff,IntentFilter(Intent.ACTION_SCREEN_OFF),ContextCompat.RECEIVER_NOT_EXPORTED)
             registered=true
         }catch(_:Exception){fail();return START_NOT_STICKY}
@@ -127,6 +136,7 @@ class VisualSessionService : Service() {
         try{
             image=source.acquireLatestImage()?:return
             if(!running || token!=generation)return
+            if(gateGeneration!=token){gate.resetSequence();gateGeneration=token;lastSample=-1L}
             val now=SystemClock.elapsedRealtime()
             if(lastSample>=0 && now-lastSample<1000)return
             lastSample=now
@@ -146,6 +156,8 @@ class VisualSessionService : Service() {
                 }
             }
         }catch(_:Exception){
+            main.post{if(running && token==generation)fail()}
+        }catch(_:LinkageError){
             main.post{if(running && token==generation)fail()}
         }finally{image?.close()}
     }

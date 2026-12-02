@@ -3,7 +3,7 @@ package me.nooteen.app.network
 import android.app.*
 import android.content.Intent
 import android.net.VpnService
-import android.os.IBinder
+import android.os.SystemClock
 import android.os.ParcelFileDescriptor
 import android.system.Os
 import android.system.OsConstants
@@ -25,7 +25,7 @@ class DnsShieldService : VpnService() {
     @Volatile private var tunnel: ParcelFileDescriptor?=null
     @Volatile private var resolver: FamilyResolver?=null
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if(intent?.action==STOP){stopSelf();return START_NOT_STICKY}
+        if(intent?.action==STOP){running=false;stopSelf();return START_NOT_STICKY}
         if(intent?.action!=START){stopSelf();return START_NOT_STICKY}
         if(running)return START_NOT_STICKY
         running=true;failed=false;NetworkRuntime.start()
@@ -54,11 +54,19 @@ class DnsShieldService : VpnService() {
         // Test encrypted resolver health without using any user browsing information.
         val probe=upstream.resolve(DnsWire.makeQuery("example.org",0x3412))
         if(running) NetworkRuntime.phase(if(probe!=null)NetworkPhase.ACTIVE else NetworkPhase.DEGRADED)
+        var lastCheck=SystemClock.elapsedRealtime()
         val buffer=ByteArray(8192)
         try{
             while(running && scope.isActive){
                 val p=StructPollfd().apply{this.fd=fd.fileDescriptor;events=OsConstants.POLLIN.toShort()}
-                if(Os.poll(arrayOf(p),500)<=0)continue
+                if(Os.poll(arrayOf(p),500)<=0){
+                    if(SystemClock.elapsedRealtime()-lastCheck>=30000){
+                        val reply=upstream.resolve(DnsWire.makeQuery("example.org",0x3412))
+                        if(running)NetworkRuntime.phase(if(reply==null)NetworkPhase.DEGRADED else NetworkPhase.ACTIVE)
+                        lastCheck=SystemClock.elapsedRealtime()
+                    }
+                    continue
+                }
                 if((p.revents.toInt() and OsConstants.POLLIN)==0)error("Tunnel closed")
                 val length=Os.read(fd.fileDescriptor,buffer,0,buffer.size)
                 if(length<=0)error("Tunnel EOF")
@@ -71,6 +79,7 @@ class DnsShieldService : VpnService() {
                     RuleDecision.FORWARD -> {
                         val response=upstream.resolve(query)
                         if(!running)break
+                        lastCheck=SystemClock.elapsedRealtime()
                         if(response==null){NetworkRuntime.phase(NetworkPhase.DEGRADED);DnsWire.failure(query,question)}
                         else{NetworkRuntime.phase(NetworkPhase.ACTIVE);NetworkRuntime.forwarded();response}
                     }
@@ -93,7 +102,7 @@ class DnsShieldService : VpnService() {
             .setContentText(getString(R.string.vpn_notification_body))
             .setContentIntent(open).setOngoing(true).addAction(0,getString(R.string.vpn_stop),stop).build()
     }
-    override fun onRevoke(){stopSelf();super.onRevoke()}
+    override fun onRevoke(){running=false;stopSelf();super.onRevoke()}
     override fun onDestroy(){
         running=false;scope.cancel()
         resolver?.close()

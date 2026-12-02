@@ -1,6 +1,7 @@
 package me.nooteen.app
 
 import android.os.Bundle
+import android.view.WindowManager
 import me.nooteen.app.recovery.RecoveryStore
 import me.nooteen.recovery.CheckIn
 import java.time.LocalDate
@@ -58,7 +59,7 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
             .catch { emit(SettingsState(loading = false, error = true)) }
     }
     val state = combine(loaded, writeError) { value, failed -> value.copy(error = value.error || failed) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SettingsState())
+        .stateIn(viewModelScope, SharingStarted.Eagerly, SettingsState())
     val network = NetworkRuntime.state
     private val _rules = MutableStateFlow<UserRules?>(null)
     val rules = _rules.asStateFlow()
@@ -77,14 +78,17 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
     private val _recovery=MutableStateFlow(RecoveryUi())
     val recovery=_recovery.asStateFlow()
     init { loadRules(); loadCommitment() }
+    private var recoveryJob:Job?=null
+    private var recoveryGeneration=0L
     private fun recoveryWork(action:suspend ()->me.nooteen.recovery.RecoveryData){
         if(_recovery.value.busy || state.value.preferences?.mode!=SetupMode.SELF)return
         _recovery.update{it.copy(busy=true,failed=false)}
-        viewModelScope.launch{
-            try{val data=action();_recovery.value=if(state.value.preferences?.mode==SetupMode.SELF)RecoveryUi(data)else RecoveryUi()}
+        val generation=++recoveryGeneration
+        recoveryJob=viewModelScope.launch{
+            try{val data=action();if(generation==recoveryGeneration && state.value.preferences?.mode==SetupMode.SELF)_recovery.value=RecoveryUi(data)}
             catch(e:CancellationException){throw e}
-            catch(_:Exception){_recovery.update{it.copy(busy=false,failed=true)}}
-            finally{_recovery.update{it.copy(busy=false)}}
+            catch(_:Exception){if(generation==recoveryGeneration)_recovery.update{it.copy(busy=false,failed=true)}}
+            finally{if(generation==recoveryGeneration)_recovery.update{it.copy(busy=false)}}
         }
     }
     fun loadRecovery()=recoveryWork{recoveryStore.snapshot()}
@@ -92,7 +96,7 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
     fun recoveryPrefs(motivation:String,faith:Boolean)=recoveryWork{recoveryStore.preferences(motivation,faith)}
     fun deleteCheckIn(day:LocalDate)=recoveryWork{recoveryStore.delete(day)}
     fun clearRecovery()=recoveryWork{recoveryStore.clear()}
-    fun hideRecovery(){_recovery.value=RecoveryUi()}
+    fun hideRecovery(){recoveryGeneration++;recoveryJob?.cancel();recoveryJob=null;_recovery.value=RecoveryUi()}
     private fun partnerWork(action:suspend ()->Unit)=commitmentWork{
         _partner.update{it.copy(failed=false)}
         try{action()}catch(e:CancellationException){throw e}
@@ -141,10 +145,11 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
     }
     fun endCommitment()=commitmentWork{_commitment.value=commitmentStore.end();_editResult.value=null;partnerStore.cancel();_partner.update{it.copy(request=null)}}
     fun loadRules() {
+        if(_commitmentBusy.value)return
         viewModelScope.launch {
             try { _rules.value = rulesStore.read(); _ruleError.value = false }
             catch(e: CancellationException){throw e}
-            catch(_:Exception){_ruleError.value=true}
+            catch(_:Exception){_rules.value=null;_ruleError.value=true}
         }
     }
     fun saveRules(blocked:String,allowed:String,safe:Boolean,secret:CharArray?)=saveInternal(blocked,allowed,safe,secret,null)
@@ -184,7 +189,7 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
     fun changeAppearance(value: Appearance) = write { repo.setAppearance(value) }
     fun changeLanguage(value: UiLanguage) = write { repo.setLanguage(value) }
     fun completeSetup(mode: SetupMode) = write { repo.completeSetup(mode) }
-    fun resetSetup() = write { repo.resetSetup() }
+    fun resetSetup() { hideRecovery(); write { repo.resetSetup() } }
 }
 
 @AndroidEntryPoint
@@ -245,16 +250,21 @@ class MainActivity : ComponentActivity() {
     private fun cancelAudio(){audioJob?.cancel();audioJob=null;audioState.value=AudioSnapshot()}
     override fun onStop(){cancelAudio();super.onStop()}
     private fun startShield(){
+        if(vm.commitmentBusy.value || vm.rules.value==null || vm.ruleError.value || vm.state.value.preferences?.setupComplete!=true || vm.network.value.phase !in setOf(NetworkPhase.OFF,NetworkPhase.ERROR))return
+        NetworkRuntime.start()
         try{startForegroundService(Intent(this,DnsShieldService::class.java).setAction(DnsShieldService.START))}
         catch(_:Exception){NetworkRuntime.phase(NetworkPhase.ERROR)}
     }
     private fun requestShield(){
+        if(vm.commitmentBusy.value || vm.rules.value==null || vm.ruleError.value)return
         try{val intent=VpnService.prepare(this);if(intent==null)startShield()else consent.launch(intent)}
         catch(_:Exception){NetworkRuntime.phase(NetworkPhase.ERROR)}
     }
     private fun stopShield(){stopService(Intent(this,DnsShieldService::class.java))}
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Protect Nooteen+ private UI only; does not affect system controls or other apps.
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         enableEdgeToEdge()
         setContent {
             val state by vm.state.collectAsStateWithLifecycle()

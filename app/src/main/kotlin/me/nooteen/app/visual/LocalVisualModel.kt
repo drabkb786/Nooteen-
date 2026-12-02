@@ -61,7 +61,7 @@ internal class LocalVisualModel private constructor(private val engine: Interpre
         private const val META="visual/reviewed.json"
         fun packaged(context: Context): Boolean = try {
             val items=context.assets.list("visual").orEmpty()
-            "reviewed.tflite" in items && "reviewed.json" in items
+            listOf("reviewed.tflite","reviewed.json","MODEL-LICENSE.txt","MODEL-REVIEW.txt").all{it in items}
         } catch(_:Exception){false}
         fun open(context: Context): LocalVisualModel {
             val meta=JSONObject(context.assets.open(META).bufferedReader().use { it.readText() })

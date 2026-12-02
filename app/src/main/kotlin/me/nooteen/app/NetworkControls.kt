@@ -31,7 +31,7 @@ fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
         Text(copy(R.string.vpn_scope))
         Text(copy(R.string.vpn_local_count)+" "+state.blocked)
         Text(copy(R.string.vpn_forward_count)+" "+state.forwarded)
-        Button(onClick={if(running){if(commitment?.goal!=null)confirmStop=true else stop()}else consent=true},enabled=running || (rules!=null && !error),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
+        Button(onClick={if(running){if(commitment?.goal!=null)confirmStop=true else stop()}else consent=true},enabled=running || (rules!=null && !error && !busy),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
             Text(copy(if(running)R.string.vpn_stop else R.string.vpn_start))
         }
         if(error){Text(copy(R.string.rule_error),color=MaterialTheme.colorScheme.error)
@@ -48,13 +48,13 @@ fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
         Panel{
             Text(copy(R.string.rule_title),style=MaterialTheme.typography.titleLarge)
             Text(copy(R.string.rule_intro))
-            OutlinedTextField(blocked,{if(it.length<=16384)blocked=it},enabled=!running,
+            OutlinedTextField(blocked,{if(it.length<=16384)blocked=it},enabled=!running && !busy,
                 label={Text(copy(R.string.rule_block))},minLines=2,maxLines=5,modifier=Modifier.fillMaxWidth())
-            OutlinedTextField(allowed,{if(it.length<=16384)allowed=it},enabled=!running,
+            OutlinedTextField(allowed,{if(it.length<=16384)allowed=it},enabled=!running && !busy,
                 label={Text(copy(R.string.rule_allow))},minLines=2,maxLines=5,modifier=Modifier.fillMaxWidth())
             Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
                 Text(copy(R.string.rule_safe),Modifier.weight(1f))
-                Switch(checked=safe,onCheckedChange={safe=it},enabled=!running)
+                Switch(checked=safe,onCheckedChange={safe=it},enabled=!running && !busy)
             }
             Text(copy(R.string.rule_allow_note),color=MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedButton(onClick={if(commitment?.hasCredential==true)passwordDialog=true else save(blocked,allowed,safe,null)},enabled=!running && changed && !busy && commitment!=null,modifier=Modifier.fillMaxWidth()){
