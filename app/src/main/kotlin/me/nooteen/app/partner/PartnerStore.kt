@@ -42,18 +42,20 @@ class PartnerStore @Inject constructor(private val records:PrivateRecordStore){
     suspend fun pair(token:String):String=withContext(Dispatchers.IO){mutex.withLock{
         val normalized=token.trim()
         val key=Protocol.publicKey(normalized)
-        val own=keyStore().getCertificate(alias)?.publicKey
-        require(own==null || Protocol.fingerprint(own)!=Protocol.fingerprint(key))
+        val own=ownKeys().public
+        require(Protocol.fingerprint(own)!=Protocol.fingerprint(key))
         records.put(record,normalized.toByteArray(Charsets.US_ASCII))
         pending.clear();Protocol.fingerprint(key)
     }}
     suspend fun unpair()=withContext(Dispatchers.IO){mutex.withLock{records.delete(record);pending.clear()}}
     suspend fun issue(blocked:String,allowed:String,safe:Boolean):String=withContext(Dispatchers.IO){mutex.withLock{
         val key=Protocol.publicKey(requireNotNull(paired()))
+        require(Protocol.fingerprint(key)!=Protocol.fingerprint(ownKeys().public))
         pending.issue(key,blocked,allowed,safe,SystemClock.elapsedRealtime())
     }}
     suspend fun consume(approval:String,blocked:String,allowed:String,safe:Boolean):Boolean=withContext(Dispatchers.IO){mutex.withLock{
         val key=paired()?.let{Protocol.publicKey(it)}?:return@withLock false
+        if(Protocol.fingerprint(key)==Protocol.fingerprint(ownKeys().public)){pending.clear();return@withLock false}
         pending.consume(key,approval.trim(),blocked,allowed,safe,SystemClock.elapsedRealtime())
     }}
     suspend fun cancel()=withContext(Dispatchers.IO){mutex.withLock{pending.clear()}}

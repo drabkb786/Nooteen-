@@ -25,7 +25,7 @@ fun ShareToken(token:String,showQr:Boolean=true){
     val matrix=remember(token,showQr){
         if(showQr)runCatching{QRCodeWriter().encode(token,BarcodeFormat.QR_CODE,240,240)}.getOrNull()else null
     }
-    if(matrix!=null)Canvas(Modifier.size(240.dp)){
+    if(matrix!=null)Canvas(Modifier.widthIn(max=240.dp).fillMaxWidth().aspectRatio(1f)){
         drawRect(Color.White)
         val step=minOf(size.width/matrix.width,size.height/matrix.height)
         for(y in 0 until matrix.height)for(x in 0 until matrix.width)if(matrix.get(x,y))
@@ -65,6 +65,7 @@ fun PartnerControls(ui:PartnerUi,busy:Boolean,self:Boolean,identity:()->Unit,pai
         }
         Text(copy(R.string.partner_signer),style=MaterialTheme.typography.titleMedium)
         Text(copy(R.string.partner_signer_hint))
+        Text(copy(R.string.partner_device_auth))
         OutlinedButton(onClick=identity,enabled=!busy){Text(copy(R.string.partner_identity))}
         ui.identity?.let{token->
             Text(copy(R.string.partner_fingerprint))

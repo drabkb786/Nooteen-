@@ -1,6 +1,7 @@
 package me.nooteen.app
 
 import android.os.Bundle
+import android.app.KeyguardManager
 import android.view.WindowManager
 import me.nooteen.app.recovery.RecoveryStore
 import me.nooteen.recovery.CheckIn
@@ -111,6 +112,7 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
         val fp=partnerStore.pair(token);_partner.update{it.copy(fingerprint=fp,request=null)}
     }
     fun unpairPartner()=partnerWork{partnerStore.unpair();_partner.update{it.copy(fingerprint=null,request=null)}}
+    fun rejectPartnerApproval(){_partner.update{it.copy(response=null,failed=true)}}
     fun approvePartner(token:String)=partnerWork{
         _partner.update{it.copy(response=null)}
         val response=partnerStore.approve(token);_partner.update{it.copy(response=response)}
@@ -195,6 +197,21 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private val vm: FoundationViewModel by viewModels()
+    private var pendingPartnerSign:Pair<String,Long>?=null
+    private val partnerCredential=registerForActivityResult(ActivityResultContracts.StartActivityForResult()){ result ->
+        val pending=pendingPartnerSign;pendingPartnerSign=null
+        if(result.resultCode==Activity.RESULT_OK && pending!=null && SystemClock.elapsedRealtime()-pending.second in 0L..120000L)vm.approvePartner(pending.first)
+        else vm.rejectPartnerApproval()
+    }
+    @Suppress("DEPRECATION")
+    private fun confirmPartnerSign(token:String){
+        if(vm.commitmentBusy.value || pendingPartnerSign!=null)return
+        val guard=getSystemService(KeyguardManager::class.java)
+        val prompt=guard.createConfirmDeviceCredentialIntent(getString(R.string.partner_sign),getString(R.string.partner_device_auth))
+        if(!guard.isDeviceSecure || prompt==null){vm.rejectPartnerApproval();return}
+        pendingPartnerSign=token to SystemClock.elapsedRealtime()
+        try{partnerCredential.launch(prompt)}catch(_:Exception){pendingPartnerSign=null;vm.rejectPartnerApproval()}
+    }
     private val consent = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if(result.resultCode==Activity.RESULT_OK) startShield()
     }
@@ -322,7 +339,7 @@ class MainActivity : ComponentActivity() {
                             stopVisual(); cancelAudio(); vm.startPause(length)
                         }}, commitmentControls={CommitmentControls(commitment,prefs?.mode==SetupMode.SELF,
                             commitmentBusy,commitmentError,vm::boot,vm::startCommitment,vm::endCommitment,vm::loadCommitment)},
-                        partnerControls={PartnerControls(partner,commitmentBusy,prefs?.mode==SetupMode.SELF,vm::ownIdentity,vm::pairPartner,vm::unpairPartner,vm::approvePartner,vm::loadPartner)},
+                        partnerControls={PartnerControls(partner,commitmentBusy,prefs?.mode==SetupMode.SELF,vm::ownIdentity,vm::pairPartner,vm::unpairPartner,::confirmPartnerSign,vm::loadPartner)},
                         recoveryControls={RecoveryControls(recovery,prefs?.mode==SetupMode.SELF,vm::saveCheckIn,vm::recoveryPrefs,vm::clearRecovery,vm::loadRecovery)},
                         progressControls={RecoveryProgress(recovery,prefs?.mode==SetupMode.SELF,vm::deleteCheckIn,vm::loadRecovery)},
                         supportControls={if(prefs?.mode==SetupMode.SELF)ExercisePanel(motivation=recovery.data?.motivation.orEmpty())})

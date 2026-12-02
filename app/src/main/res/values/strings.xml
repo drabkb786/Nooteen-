@@ -118,7 +118,7 @@
     <string name="audio_title">Audio Shield preview</string>
     <string name="audio_model_ready">Packaged model found; verification required on use.</string>
     <string name="audio_model_missing">No trained audio model included. WAV format check only.</string>
-    <string name="audio_scope">Choose a local PCM16 WAV (16, 32 or 48 kHz; mono or stereo). Checks up to 30 seconds, locally. No live listening.</string>
+    <string name="audio_scope">Choose a local PCM16 WAV (16, 22.05, 24, 32, 44.1 or 48 kHz; mono or stereo). Checks up to 30 seconds locally. No live listening.</string>
     <string name="audio_self_only">Voluntary adult self-use only.</string>
     <string name="audio_idle">No file selected.</string>
     <string name="audio_checking">Checking selected file…</string>
@@ -253,4 +253,5 @@
     <string name="r_clear">Delete all recovery data</string>
     <string name="r_clear_confirm">Removes recovery entries, personal motivation and faith preference. DNS rules and commitment are unchanged.</string>
     <string name="r_error">Unable to load or save recovery data. Retry, or explicitly delete recovery data to recover.</string>
+    <string name="partner_device_auth">Phone screen lock confirmation is required before signing. Set a device PIN, pattern or password if needed. This is an app-level check, not a biometric-bound signing key.</string>
 </resources>

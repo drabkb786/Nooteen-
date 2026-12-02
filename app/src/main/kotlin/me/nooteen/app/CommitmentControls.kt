@@ -26,7 +26,7 @@ fun CommitmentControls(snapshot:CommitmentSnapshot?,self:Boolean,busy:Boolean,er
     val remaining by produceState(initialValue=goal?.durationMs ?: 0L,goal){
         if(goal!=null)while(true){
             value=goal.remaining(System.currentTimeMillis(),SystemClock.elapsedRealtime(),boot())
-            delay(1000)
+            delay(30000)
         }
     }
     Panel{

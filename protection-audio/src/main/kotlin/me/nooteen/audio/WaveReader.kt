@@ -40,15 +40,14 @@ object WaveReader {
                     val fmt=ByteArray(16);read(input,fmt)
                     require(u16(fmt,0)==1 && u16(fmt,14)==16)
                     channels=u16(fmt,2);rate=u32(fmt,4).toInt();align=u16(fmt,12)
-                    require(channels in 1..2 && rate in setOf(16000,32000,48000) && align==channels*2)
+                    require(channels in 1..2 && rate in setOf(16000,22050,24000,32000,44100,48000) && align==channels*2)
                     require(u32(fmt,8)==rate.toLong()*align)
                     skip(input,padded-16,check)
                 }
                 "data" -> {
                     require(rate>0 && size%align==0L)
                     val frames=size/align
-                    val ratio=rate/RATE
-                    val available=frames/ratio/WINDOW
+                    val available=frames/rate
                     require(available>=1){"Need at least one full second"}
                     val count=minOf(available,MAX_SECONDS.toLong()).toInt()
                     val raw=ByteArray(rate*align)
@@ -57,12 +56,18 @@ object WaveReader {
                         repeat(count){
                             check();read(input,raw)
                             for(i in window.indices){
-                                var sum=0
-                                for(j in 0 until ratio)for(c in 0 until channels){
-                                    val offset=((i*ratio+j)*channels+c)*2
-                                    sum+=u16(raw,offset).toShort().toInt()
+                                // Area-weighted box average for integer and fractional ratios.
+                                val from=i.toLong()*rate; val to=(i+1L)*rate
+                                val first=(from/RATE).toInt(); val last=((to-1)/RATE).toInt()
+                                var weighted=0L
+                                for(j in first..last){
+                                    val weight=minOf(to,(j+1L)*RATE)-maxOf(from,j.toLong()*RATE)
+                                    for(c in 0 until channels){
+                                        val offset=(j*channels+c)*2
+                                        weighted+=u16(raw,offset).toShort().toInt()*weight
+                                    }
                                 }
-                                window[i]=sum.toFloat()/(32768f*ratio*channels)
+                                window[i]=weighted.toFloat()/(32768f*rate*channels)
                             }
                             check();onWindow(window);window.fill(0f);raw.fill(0)
                         }

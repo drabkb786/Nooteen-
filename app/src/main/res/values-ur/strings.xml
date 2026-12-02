@@ -118,7 +118,7 @@
     <string name="audio_title">آڈیو حفاظت کا نمونہ</string>
     <string name="audio_model_ready">پیک شدہ ماڈل موجود ہے؛ استعمال پر جانچ ضروری ہے۔</string>
     <string name="audio_model_missing">تربیت یافتہ آڈیو ماڈل شامل نہیں۔ صرف WAV فارمیٹ کی جانچ۔</string>
-    <string name="audio_scope">مقامی PCM16 WAV منتخب کریں (16، 32 یا 48 kHz، مونو یا سٹیریو)۔ تیس سیکنڈ تک مقامی جانچ؛ براہ راست سماعت نہیں۔</string>
+    <string name="audio_scope">مقامی PCM16 WAV منتخب کریں (16، 22.05، 24، 32، 44.1 یا 48 kHz، مونو یا سٹیریو)۔ تیس سیکنڈ تک مقامی جانچ؛ براہ راست سماعت نہیں۔</string>
     <string name="audio_self_only">صرف بالغ افراد کا رضاکارانہ ذاتی استعمال۔</string>
     <string name="audio_idle">کوئی فائل منتخب نہیں۔</string>
     <string name="audio_checking">منتخب فائل کی جانچ ہو رہی ہے…</string>
@@ -253,4 +253,5 @@
     <string name="r_clear">تمام بحالی ڈیٹا حذف کریں</string>
     <string name="r_clear_confirm">بحالی اندراج، ذاتی ترغیب اور دینی ترجیح حذف ہوں گی۔ DNS قواعد اور عزم برقرار رہیں گے۔</string>
     <string name="r_error">بحالی ڈیٹا لوڈ یا محفوظ نہیں ہوا۔ دوبارہ کوشش کریں یا بحالی ڈیٹا حذف کریں۔</string>
+    <string name="partner_device_auth">دستخط سے پہلے فون لاک کی تصدیق ضروری ہے۔ ضرورت ہو تو PIN، پیٹرن یا پاس ورڈ مقرر کریں۔ یہ ایپ کی سطح کی جانچ ہے، بایومیٹرک کلید نہیں۔</string>
 </resources>

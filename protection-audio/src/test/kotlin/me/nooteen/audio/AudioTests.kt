@@ -17,7 +17,7 @@ class AudioTests {
         }.array()
     }
     @Test fun pcmConversion(){
-        for(rate in listOf(16000,32000,48000))for(channels in 1..2){
+        for(rate in listOf(16000,22050,24000,32000,44100,48000))for(channels in 1..2){
             val r=WaveReader.scan(ByteArrayInputStream(wave(rate,channels))){ window ->
                 assertEquals(16000,window.size);assertTrue(window.all{it==0.25f})
             }
@@ -29,7 +29,7 @@ class AudioTests {
         assertEquals(30,r.windows);assertTrue(r.truncated)
     }
     @Test fun rejectsBadInput(){
-        for(bytes in listOf(ByteArray(4),wave(44100),wave().copyOf(50))){
+        for(bytes in listOf(ByteArray(4),wave(11025),wave().copyOf(50))){
             assertTrue(runCatching{WaveReader.scan(ByteArrayInputStream(bytes)){}}.isFailure)
         }
     }

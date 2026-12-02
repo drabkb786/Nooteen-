@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import java.time.LocalDate
+import kotlin.math.roundToInt
 import me.nooteen.design.Panel
 import me.nooteen.recovery.*
 
@@ -54,7 +55,7 @@ private fun exerciseBody(v:Exercise)=when(v){Exercise.GROUNDING->R.string.r_grou
             RadioButton(selected=outcome==v,onClick={outcome=v},enabled=!ui.busy);Text(copy(outcomeLabel(v)))
         }}
         Text(copy(R.string.r_urge_level)+" "+(urge?.toString()?:copy(R.string.r_not_set)))
-        Slider(value=(urge?:0).toFloat(),onValueChange={urge=it.toInt()},valueRange=0f..5f,steps=4,enabled=!ui.busy)
+        Slider(value=(urge?:0).toFloat(),onValueChange={urge=it.roundToInt()},valueRange=0f..5f,steps=4,enabled=!ui.busy)
         TextButton(onClick={urge=null},enabled=!ui.busy){Text(copy(R.string.r_skip_urge))}
         Text(copy(R.string.r_triggers),style=MaterialTheme.typography.titleMedium)
         Trigger.entries.forEach{v->Row(verticalAlignment=Alignment.CenterVertically){
@@ -111,7 +112,7 @@ private fun exerciseBody(v:Exercise)=when(v){Exercise.GROUNDING->R.string.r_grou
         Text(copy(R.string.r_self_report))
         Text(copy(R.string.r_current)+" "+RecoveryStats.currentStreak(d,today),style=MaterialTheme.typography.headlineMedium)
         Text(copy(R.string.r_best)+" "+RecoveryStats.bestStreak(d,today))
-        Row{listOf(7,30,90,365).forEach{n->TextButton(onClick={period=n}){Text(n.toString(),color=if(period==n)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)}}}
+        Column{listOf(listOf(7,30),listOf(90,365)).forEach{group->Row(Modifier.fillMaxWidth()){group.forEach{n->TextButton(onClick={period=n},modifier=Modifier.weight(1f)){Text(n.toString(),color=if(period==n)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)}}}}}
         val p=RecoveryStats.period(d,today,period)
         Text(copy(R.string.r_checked)+" "+p.checked+" / "+period)
         LinearProgressIndicator(progress={p.checked.toFloat()/period},modifier=Modifier.fillMaxWidth())

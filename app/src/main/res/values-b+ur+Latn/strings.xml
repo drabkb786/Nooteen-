@@ -118,7 +118,7 @@
     <string name="audio_title">Audio Shield preview</string>
     <string name="audio_model_ready">Packaged model mila; use par verification hogi.</string>
     <string name="audio_model_missing">Trained audio model nahi hai. Sirf WAV format check.</string>
-    <string name="audio_scope">Local PCM16 WAV chunain (16, 32 ya 48 kHz; mono/stereo). Sirf 30 seconds tak local check. Live listening nahi.</string>
+    <string name="audio_scope">Local PCM16 WAV chunain (16, 22.05, 24, 32, 44.1 ya 48 kHz; mono/stereo). Sirf 30 seconds tak local check. Live listening nahi.</string>
     <string name="audio_self_only">Sirf voluntary adult self-use.</string>
     <string name="audio_idle">Koi file select nahi.</string>
     <string name="audio_checking">Selected file check ho rahi hai…</string>
@@ -253,4 +253,5 @@
     <string name="r_clear">Sara recovery data delete karein</string>
     <string name="r_clear_confirm">Recovery entries, motivation aur faith preference hat jayegi. DNS rules aur commitment same rahenge.</string>
     <string name="r_error">Recovery data load ya save nahi hua. Retry karein ya recovery data delete karein.</string>
+    <string name="partner_device_auth">Sign karne se pehle phone lock ki tasdeeq chahiye. Zaroorat par device PIN, pattern ya password set karein. Ye app-level check hai, biometric-bound key nahi.</string>
 </resources>
