@@ -16,7 +16,7 @@ import me.nooteen.storage.PrivateRecordStore
 import org.json.JSONObject
 
 data class CommitmentSnapshot(val goal:Goal?=null,val hasCredential:Boolean=false)
-enum class EditResult { SAVED, WRONG_SECRET, WAIT, FAILED }
+enum class EditResult { SAVED, WRONG_SECRET, WAIT, INVALID_APPROVAL, FAILED }
 @Singleton
 class CommitmentStore @Inject constructor(private val records:PrivateRecordStore,@ApplicationContext private val context:Context) {
     private val mutex=Mutex()
@@ -72,11 +72,13 @@ class CommitmentStore @Inject constructor(private val records:PrivateRecordStore
         records.delete(key);gate.reset();CommitmentSnapshot()
     }}
     // All in-app rule edits call this gate, including edits submitted from stale UI.
-    suspend fun authorizeEdit(secret:CharArray?,action:suspend ()->Unit):EditResult=withContext(Dispatchers.IO){mutex.withLock{
+    suspend fun authorizeEdit(secret:CharArray?,approval:(suspend ()->Boolean)?=null,action:suspend ()->Unit):EditResult=withContext(Dispatchers.IO){mutex.withLock{
         val r=read()
         try{
             val credential=r.credential
-            if(credential!=null){
+            if(approval!=null){
+                if(credential==null || !approval())return@withLock EditResult.INVALID_APPROVAL
+            }else if(credential!=null){
                 if(gate.remaining(SystemClock.elapsedRealtime())>0)return@withLock EditResult.WAIT
                 if(secret==null || !credential.matches(secret)){
                     gate.failure(SystemClock.elapsedRealtime());return@withLock EditResult.WRONG_SECRET

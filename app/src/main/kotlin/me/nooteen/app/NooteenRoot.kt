@@ -43,7 +43,8 @@ fun NooteenRoot(
     visualControls: (@Composable () -> Unit)? = null,
     audioControls: (@Composable () -> Unit)? = null,
     responseControls: (@Composable () -> Unit)? = null,
-    commitmentControls: (@Composable () -> Unit)? = null
+    commitmentControls: (@Composable () -> Unit)? = null,
+    partnerControls: (@Composable () -> Unit)? = null
 ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         val prefs = state.preferences
@@ -118,7 +119,7 @@ fun NooteenRoot(
                                             Page.PRIVACY -> InfoPage(R.string.privacy, R.string.privacy_body)
                                             Page.HELP -> InfoPage(R.string.help, R.string.help_body)
                                             Page.COMMITMENT -> if(commitmentControls!=null)commitmentControls() else InfoPage(R.string.commitment, R.string.commitment_body)
-                                            Page.PARTNER -> InfoPage(R.string.partner, R.string.partner_body)
+                                            Page.PARTNER -> if(partnerControls!=null)partnerControls() else InfoPage(R.string.partner, R.string.partner_body)
                                             Page.SUPPORT -> Support()
                                         }
                                     }

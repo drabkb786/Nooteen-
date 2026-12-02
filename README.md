@@ -1,8 +1,8 @@
 # Nooteen+ (N∞teen+)
-0.7.0 commitment preview. Voluntary local recovery goals and optional password verification for in-app DNS rule edits. No system uninstall restriction. Limited DNS protection, visual/audio AI adapters without trained weights, voluntary Black Shield. No developer backend.
+0.8.0 partner preview: limited DNS filtering, local recovery goals, optional trusted-person password or signed one-time approval for in-app rule edits. Both phones use the same app. No server, remote monitoring, system uninstall protection or automatic messages. Visual/audio models not bundled.
 ## Build
-JDK 17, Android SDK 36, Gradle 8.13:
+JDK 17, Android SDK 36, Gradle 8.13. Run CI or:
 ```sh
-gradle :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :protection-response:test :commitment:test :app:lintStandardDebug :app:assembleStandardDebug :app:assembleAdvancedDebug
+gradle :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :protection-response:test :commitment:test :accountability:test :app:lintStandardDebug :app:assembleStandardDebug :app:assembleAdvancedDebug
 ```
-[Phase 07](docs/PHASE-07.md) · [Phase 06](docs/PHASE-06.md) · [Privacy](docs/PRIVACY.md). Development preview, no production guarantee.
+[Phase 08](docs/PHASE-08.md) · [Phase 07](docs/PHASE-07.md) · [Privacy](docs/PRIVACY.md). Debug preview only.

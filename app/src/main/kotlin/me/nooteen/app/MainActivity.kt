@@ -1,6 +1,8 @@
 package me.nooteen.app
 
 import android.os.Bundle
+import me.nooteen.app.partner.PartnerStore
+import me.nooteen.network.DomainNames
 import me.nooteen.app.commitment.*
 import me.nooteen.commitment.*
 import android.os.SystemClock
@@ -43,7 +45,7 @@ import me.nooteen.domain.*
 data class SettingsState(val preferences: UiPreferences? = null, val loading: Boolean = true, val error: Boolean = false)
 
 @HiltViewModel
-class FoundationViewModel @Inject constructor(private val repo: PreferencesRepository, private val rulesStore: NetworkRuleStore, private val commitmentStore: CommitmentStore) : ViewModel() {
+class FoundationViewModel @Inject constructor(private val repo: PreferencesRepository, private val rulesStore: NetworkRuleStore, private val commitmentStore: CommitmentStore, private val partnerStore:PartnerStore) : ViewModel() {
     private val reload = MutableStateFlow(0)
     private val writeError = MutableStateFlow(false)
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -67,7 +69,39 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
     val commitmentError=_commitmentError.asStateFlow()
     private val _editResult=MutableStateFlow<EditResult?>(null)
     val editResult=_editResult.asStateFlow()
+    private val _partner=MutableStateFlow(PartnerUi())
+    val partner=_partner.asStateFlow()
     init { loadRules(); loadCommitment() }
+    private fun partnerWork(action:suspend ()->Unit)=commitmentWork{
+        _partner.update{it.copy(failed=false)}
+        try{action()}catch(e:CancellationException){throw e}
+        catch(_:Exception){_partner.update{it.copy(failed=true)}}
+    }
+    fun loadPartner()=partnerWork{_partner.update{it.copy(fingerprint=null,request=null)}
+        partnerStore.cancel()
+        val fp=partnerStore.fingerprint();_partner.update{it.copy(fingerprint=fp)}}
+    fun ownIdentity()=partnerWork{val token=partnerStore.identity();_partner.update{it.copy(identity=token,response=null)}}
+    fun pairPartner(token:String)=partnerWork{
+        check(state.value.preferences?.mode==SetupMode.SELF)
+        val fp=partnerStore.pair(token);_partner.update{it.copy(fingerprint=fp,request=null)}
+    }
+    fun unpairPartner()=partnerWork{partnerStore.unpair();_partner.update{it.copy(fingerprint=null,request=null)}}
+    fun approvePartner(token:String)=partnerWork{
+        _partner.update{it.copy(response=null)}
+        val response=partnerStore.approve(token);_partner.update{it.copy(response=response)}
+    }
+    fun requestApproval(blocked:String,allowed:String,safe:Boolean)=partnerWork{
+        check(state.value.preferences?.mode==SetupMode.SELF && _commitment.value?.hasCredential==true)
+        check(network.value.phase in setOf(NetworkPhase.OFF,NetworkPhase.ERROR))
+        DomainNames.parse(blocked);DomainNames.parse(allowed)
+        _partner.update{it.copy(request=null)}
+        val request=partnerStore.issue(blocked,allowed,safe);_partner.update{it.copy(request=request)}
+    }
+    fun cancelApproval()=partnerWork{partnerStore.cancel();_partner.update{it.copy(request=null)}}
+    fun saveApproved(blocked:String,allowed:String,safe:Boolean,approval:String){
+        if(state.value.preferences?.mode!=SetupMode.SELF)return
+        saveInternal(blocked,allowed,safe,null,approval)
+    }
     fun boot()=commitmentStore.boot()
     private fun commitmentWork(secret:CharArray?=null,action:suspend ()->Unit){
         if(_commitmentBusy.value){secret?.fill('\u0000');return}
@@ -79,12 +113,12 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
             finally{secret?.fill('\u0000');_commitmentBusy.value=false}
         }
     }
-    fun loadCommitment()=commitmentWork{_commitment.value=commitmentStore.snapshot()}
+    fun loadCommitment()=commitmentWork{_commitment.value=commitmentStore.snapshot();try{val fp=partnerStore.fingerprint();_partner.update{it.copy(fingerprint=fp)}}catch(e:CancellationException){throw e}catch(_:Exception){_partner.update{it.copy(failed=true)}}}
     fun startCommitment(length:GoalLength,secret:CharArray?){
         if(state.value.preferences?.mode!=SetupMode.SELF){secret?.fill('\u0000');return}
         commitmentWork(secret){_commitment.value=commitmentStore.start(length,secret)}
     }
-    fun endCommitment()=commitmentWork{_commitment.value=commitmentStore.end();_editResult.value=null}
+    fun endCommitment()=commitmentWork{_commitment.value=commitmentStore.end();_editResult.value=null;partnerStore.cancel();_partner.update{it.copy(request=null)}}
     fun loadRules() {
         viewModelScope.launch {
             try { _rules.value = rulesStore.read(); _ruleError.value = false }
@@ -92,18 +126,20 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
             catch(_:Exception){_ruleError.value=true}
         }
     }
-    fun saveRules(blocked:String,allowed:String,safe:Boolean,secret:CharArray?){
+    fun saveRules(blocked:String,allowed:String,safe:Boolean,secret:CharArray?)=saveInternal(blocked,allowed,safe,secret,null)
+    private fun saveInternal(blocked:String,allowed:String,safe:Boolean,secret:CharArray?,approval:String?){
         if(network.value.phase !in setOf(NetworkPhase.OFF,NetworkPhase.ERROR) || _commitmentBusy.value){
             secret?.fill('\u0000');return
         }
         _editResult.value=null
         commitmentWork(secret){
             try{
-                _editResult.value=commitmentStore.authorizeEdit(secret){
+                _editResult.value=commitmentStore.authorizeEdit(secret,approval?.let{ code -> suspend { partnerStore.consume(code,blocked,allowed,safe) } }){
                     check(network.value.phase in setOf(NetworkPhase.OFF,NetworkPhase.ERROR))
                     _rules.value=rulesStore.save(blocked,allowed,safe)
                     _ruleError.value=false
                 }
+                if(_editResult.value==EditResult.SAVED){partnerStore.cancel();_partner.update{it.copy(request=null)}}
             }catch(e:CancellationException){throw e}
             catch(_:Exception){_editResult.value=EditResult.FAILED;_ruleError.value=true;throw IllegalStateException("Rule edit failed")}
         }
@@ -204,6 +240,7 @@ class MainActivity : ComponentActivity() {
             val network by vm.network.collectAsStateWithLifecycle()
             val rules by vm.rules.collectAsStateWithLifecycle()
             val commitment by vm.commitment.collectAsStateWithLifecycle()
+            val partner by vm.partner.collectAsStateWithLifecycle()
             val commitmentBusy by vm.commitmentBusy.collectAsStateWithLifecycle()
             val commitmentError by vm.commitmentError.collectAsStateWithLifecycle()
             val editResult by vm.editResult.collectAsStateWithLifecycle()
@@ -245,13 +282,14 @@ class MainActivity : ComponentActivity() {
                     if(pauseVisible && session!=null) BlackShieldScreen(session,vm::endPause)
                     else NooteenRoot(state, shields, vm::changeAppearance, vm::changeLanguage,
                         vm::completeSetup, { stopShield(); stopVisual(); cancelAudio(); vm.endPause(); vm.resetSetup() }, vm::retry,
-                        networkControls = { NetworkControls(network,rules,ruleError,::requestShield,::stopShield,vm::saveRules,vm::loadRules,commitment,commitmentBusy,editResult) },
+                        networkControls = { NetworkControls(network,rules,ruleError,::requestShield,::stopShield,vm::saveRules,vm::loadRules,commitment,commitmentBusy,editResult,partner,prefs?.mode==SetupMode.SELF,vm::requestApproval,vm::saveApproved,vm::cancelApproval) },
                         visualControls={VisualControls(visual,hasVisualModel,prefs?.mode==SetupMode.SELF,::requestVisual,::stopVisual)},
                         audioControls={AudioControls(audio,hasAudioModel,prefs?.mode==SetupMode.SELF,::chooseAudio,::cancelAudio)},
                         responseControls={ResponseControls(advisories,prefs?.mode==SetupMode.SELF){length ->
                             stopVisual(); cancelAudio(); vm.startPause(length)
                         }}, commitmentControls={CommitmentControls(commitment,prefs?.mode==SetupMode.SELF,
-                            commitmentBusy,commitmentError,vm::boot,vm::startCommitment,vm::endCommitment,vm::loadCommitment)})
+                            commitmentBusy,commitmentError,vm::boot,vm::startCommitment,vm::endCommitment,vm::loadCommitment)},
+                        partnerControls={PartnerControls(partner,commitmentBusy,prefs?.mode==SetupMode.SELF,vm::ownIdentity,vm::pairPartner,vm::unpairPartner,vm::approvePartner,vm::loadPartner)})
                 }
             }
         }

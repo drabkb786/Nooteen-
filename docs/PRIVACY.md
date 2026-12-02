@@ -12,3 +12,6 @@ The optional recovery break uses only transient timer state and existing aggrega
 
 ## Commitment preview
 Optional adult goal and password verifier stored in local encrypted records. Salted adaptive hash, no plaintext password persistence. No account, remote access, partner notification or system lock. Owner may end and delete commitment at any time; filtering rules remain unchanged. Process-local throttling; no guarantees against device compromise or process reset.
+
+## Trusted partner preview
+Optional encrypted public-key pairing, Keystore signing key and temporary signed approval tokens. No contact information, history, media or automatic reports sent. Explicit Android sharing can disclose tokens or a generic support message to the chosen recipient/app; their own privacy policy applies. Owner can unpair and remove commitment; private signing key stays on device. No developer backend.

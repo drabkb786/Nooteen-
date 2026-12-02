@@ -14,7 +14,8 @@ import me.nooteen.app.commitment.*
 @Composable
 fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
     start: () -> Unit, stop: () -> Unit, save: (String,String,Boolean,CharArray?)->Unit, reload: () -> Unit,
-    commitment:CommitmentSnapshot?, busy:Boolean, editResult:EditResult?) {
+    commitment:CommitmentSnapshot?, busy:Boolean, editResult:EditResult?, partner:PartnerUi, self:Boolean,
+    requestApproval:(String,String,Boolean)->Unit, saveApproved:(String,String,Boolean,String)->Unit, cancelApproval:()->Unit) {
     var consent by remember { mutableStateOf(false) }
     var confirmStop by remember{mutableStateOf(false)}
     val running=state.phase in setOf(NetworkPhase.STARTING,NetworkPhase.ACTIVE,NetworkPhase.DEGRADED)
@@ -43,6 +44,7 @@ fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
         val changed=blocked!=rules.blocked.sorted().joinToString("\n") || allowed!=rules.allowed.sorted().joinToString("\n") || safe!=rules.safeSearch
         var passwordDialog by remember{mutableStateOf(false)}
         var password by remember{mutableStateOf("")}
+        var approval by remember{mutableStateOf("")}
         Panel{
             Text(copy(R.string.rule_title),style=MaterialTheme.typography.titleLarge)
             Text(copy(R.string.rule_intro))
@@ -58,6 +60,20 @@ fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
             OutlinedButton(onClick={if(commitment?.hasCredential==true)passwordDialog=true else save(blocked,allowed,safe,null)},enabled=!running && changed && !busy && commitment!=null,modifier=Modifier.fillMaxWidth()){
                 Text(copy(R.string.rule_save))
             }
+            if(self && commitment?.hasCredential==true && partner.fingerprint!=null && !running){
+                HorizontalDivider()
+                Text(copy(R.string.partner_approval_title))
+                Text(copy(R.string.partner_approval_hint))
+                OutlinedButton(onClick={requestApproval(blocked,allowed,safe)},enabled=changed && !busy){Text(copy(R.string.partner_request_create))}
+                if(partner.failed)Text(copy(R.string.partner_failed),color=MaterialTheme.colorScheme.error)
+                partner.request?.let{token->
+                    ShareToken(token)
+                    TextButton(onClick=cancelApproval,enabled=!busy){Text(copy(R.string.cancel))}
+                    OutlinedTextField(approval,{if(it.length<=512)approval=it},label={Text(copy(R.string.partner_response))},modifier=Modifier.fillMaxWidth())
+                    Button(onClick={val value=approval;approval="";saveApproved(blocked,allowed,safe,value)},enabled=changed && !busy && approval.isNotBlank()){Text(copy(R.string.partner_apply))}
+                }
+            }
+            if(editResult==EditResult.INVALID_APPROVAL)Text(copy(R.string.partner_invalid),color=MaterialTheme.colorScheme.error)
             if(editResult==EditResult.WRONG_SECRET)Text(copy(R.string.commitment_wrong),color=MaterialTheme.colorScheme.error)
             if(editResult==EditResult.WAIT)Text(copy(R.string.commitment_wait),color=MaterialTheme.colorScheme.error)
             if(editResult==EditResult.FAILED)Text(copy(R.string.rule_error),color=MaterialTheme.colorScheme.error)
