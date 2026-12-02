@@ -38,7 +38,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.nooteen.commitment.Credential
 import me.nooteen.design.*
 import me.nooteen.domain.UiLanguage
 import me.nooteen.partner.Protocol
@@ -130,7 +129,7 @@ class GuardianActivity : ComponentActivity() {
             withContext(Dispatchers.IO) { vault.configure(secret) }
             configured = true
             notice = R.string.g_configured
-        } finally { secret.fill(0) }
+        } finally { secret.fill('\u0000') }
     }
 
     @Suppress("DEPRECATION")
@@ -157,7 +156,7 @@ class GuardianActivity : ComponentActivity() {
                     }
                 }
             }
-        } finally { secret.fill(0) }
+        } finally { secret.fill('\u0000') }
     }
 
     private fun reset() = work {

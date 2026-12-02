@@ -76,7 +76,7 @@
     <string name="support_step_4">चाहें तो सहयोग के लिए किसी विश्वसनीय व्यक्ति से संपर्क करें।</string>
     <string name="support_note">सामान्य कल्याण मार्गदर्शन, चिकित्सा उपचार नहीं।</string>
     <string name="settings_error">सेटिंग्स सहेजी या लोड नहीं हो सकीं। फिर कोशिश करें।</string>
-    <string name="design_version">Nooteen+ · v0.10.0</string>
+    <string name="design_version">Nooteen+ · v0.11.0</string>
     <string name="network_only">DNS सुरक्षा सक्रिय; अन्य कवरेज सीमित</string>
     <string name="vpn_title">DNS सुरक्षा</string>
     <string name="vpn_start">DNS सुरक्षा शुरू करें</string>

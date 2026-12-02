@@ -76,7 +76,7 @@
     <string name="support_step_4">Si quieres, contacta con una persona de confianza para recibir apoyo.</string>
     <string name="support_note">Orientación general de bienestar, no tratamiento médico.</string>
     <string name="settings_error">No se pudieron cargar o guardar los ajustes. Reintenta.</string>
-    <string name="design_version">Nooteen+ · v0.10.0</string>
+    <string name="design_version">Nooteen+ · v0.11.0</string>
     <string name="network_only">Protección DNS activa; otras coberturas limitadas</string>
     <string name="vpn_title">Protección DNS</string>
     <string name="vpn_start">Iniciar protección DNS</string>

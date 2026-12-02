@@ -76,7 +76,7 @@
     <string name="support_step_4">İsterseniz destek için güvendiğiniz birine ulaşın.</string>
     <string name="support_note">Genel esenlik rehberliği, tıbbi tedavi değildir.</string>
     <string name="settings_error">Ayarlar kaydedilemedi veya yüklenemedi. Tekrar deneyin.</string>
-    <string name="design_version">Nooteen+ · v0.10.0</string>
+    <string name="design_version">Nooteen+ · v0.11.0</string>
     <string name="network_only">DNS koruması etkin; diğer kapsamlar sınırlı</string>
     <string name="vpn_title">DNS koruması</string>
     <string name="vpn_start">DNS korumasını başlat</string>

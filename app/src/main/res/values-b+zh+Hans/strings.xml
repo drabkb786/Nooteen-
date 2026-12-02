@@ -76,7 +76,7 @@
     <string name="support_step_4">如果愿意，可联系可信人士寻求支持。</string>
     <string name="support_note">一般健康指导，并非医疗治疗。</string>
     <string name="settings_error">无法保存或加载设置。请重试。</string>
-    <string name="design_version">Nooteen+ · v0.10.0</string>
+    <string name="design_version">Nooteen+ · v0.11.0</string>
     <string name="network_only">DNS 防护已启用；其他覆盖有限</string>
     <string name="vpn_title">DNS 防护</string>
     <string name="vpn_start">启动 DNS 防护</string>

@@ -170,3 +170,68 @@ jobs:
           name: release-audit-reports
           path: app/build/reports/
           if-no-files-found: warn
+
+  publish-preview:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v0.11.0-preview
+      SOURCE_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: debug-apks
+          path: incoming
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools build-tools;35.0.0"
+      - name: Verify installable APKs
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          mapfile -t main < <(find incoming -type f -name 'app-standard-debug.apk')
+          mapfile -t companion < <(find incoming -type f -name 'guardian-debug.apk')
+          test "${#main[@]}" -eq 1
+          test "${#companion[@]}" -eq 1
+          cp "${main[0]}" dist/Nooteen-v0.11.0-preview.apk
+          cp "${companion[0]}" dist/Nooteen-Guardian-v0.11.0-preview.apk
+          for apk in dist/*.apk; do
+            "$tools/apksigner" verify --verbose "$apk"
+            "$tools/aapt" dump badging "$apk" > metadata.txt
+            grep -F "sdkVersion:'28'" metadata.txt
+            grep -F "targetSdkVersion:'36'" metadata.txt
+            grep -F "versionCode='11'" metadata.txt
+            grep -F "application-debuggable" metadata.txt
+            if [[ "$apk" == *Guardian* ]]; then
+              grep -F "package: name='me.nooteen.guardian.debug'" metadata.txt
+            else
+              grep -F "package: name='me.nooteen.app.debug'" metadata.txt
+            fi
+          done
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+      - name: Publish testing prerelease
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Preview already exists; no assets will be overwritten."
+            exit 0
+          fi
+          cat > notes.md <<'NOTES'
+          ## Nooteen+ v0.11.0 — Testing Preview
+          - Nooteen+ includes the ten-language interface and local DNS protection, recovery and accountability features.
+          - Guardian is a separate offline companion for signed DNS-rule approvals with password and device authentication.
+          - Both APKs require Android 9 or later and target API 36.
+          - These debug-signed APKs passed the build job, JVM tests and lint. Device tests and production release audits are separate; physical-device verification remains pending.
+          - Guardian does not prevent uninstall, monitor browsing or send automatic alerts. Visual and audio AI models are not bundled.
+          - Debug signing keys may vary between runs. Existing debug installations may need to be removed before updating, which deletes local data.
+          - Verify file integrity using SHA256SUMS.txt.
+          NOTES
+          gh release create "$TAG" dist/*.apk dist/SHA256SUMS.txt --target "$SOURCE_SHA" --title "Nooteen+ v0.11.0 — Testing Preview" --prerelease --latest=false --notes-file notes.md
+          gh release view "$TAG" --json url,isPrerelease,assets

@@ -76,7 +76,7 @@
     <string name="support_step_4">إن أردت تواصل مع شخص موثوق للدعم.</string>
     <string name="support_note">إرشادات عامة للرفاه وليست علاجاً طبياً.</string>
     <string name="settings_error">تعذر حفظ الإعدادات أو تحميلها. حاول مجدداً.</string>
-    <string name="design_version">Nooteen+ · v0.10.0</string>
+    <string name="design_version">Nooteen+ · v0.11.0</string>
     <string name="network_only">حماية DNS نشطة والتغطية الأخرى محدودة</string>
     <string name="vpn_title">حماية DNS</string>
     <string name="vpn_start">تشغيل حماية DNS</string>

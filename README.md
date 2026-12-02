@@ -13,7 +13,7 @@ Local DNS protection · Personal recovery · Trusted accountability
 [![Release](https://img.shields.io/badge/Release-v0.10.0%20preview-37E8A0?labelColor=0B1019)](https://github.com/drabkb786/Nooteen-/releases/tag/v0.10.0-preview)
 [![Android CI](https://github.com/drabkb786/Nooteen-/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/drabkb786/Nooteen-/actions/workflows/android.yml)
 
-[Download APK](https://github.com/drabkb786/Nooteen-/releases/tag/v0.10.0-preview) · [Build from source](#getting-started) · [Privacy](docs/PRIVACY.md)
+[Download APK](https://github.com/drabkb786/Nooteen-/releases) · [Build from source](#getting-started) · [Privacy](docs/PRIVACY.md)
 
 </div>
 
@@ -43,13 +43,13 @@ The current release is a **debug-signed testing preview**, not a production secu
 
 Nooteen+ Guardian is a separate offline Android app for trusted-person approvals. It creates a public key compatible with Nooteen+, protects signing with a separate password and an Android Keystore device-authentication requirement, and exchanges approval tokens using QR display, copy/paste or explicit Android sharing. Both applications can run on one device or on separate devices. All ten interface languages are supported in the source.
 
-Guardian does not request administrator, accessibility, network or monitoring permissions; it cannot prevent uninstall or control Android settings. Resetting Guardian removes its local password and signing key. The main app must then be paired with the new key. The device owner retains normal removal and recovery access. This companion is not yet a published APK.
+Guardian does not request administrator, accessibility, network or monitoring permissions; it cannot prevent uninstall or control Android settings. Resetting Guardian removes its local password and signing key. The main app must then be paired with the new key. The device owner retains normal removal and recovery access. See the Releases page for published testing builds.
 
 ## Download
 
-[**Download Nooteen+ for Android**](https://github.com/drabkb786/Nooteen-/releases/download/v0.10.0-preview/Nooteen-Standard-v0.10.0-preview.apk)
+[**Download Nooteen+ and Guardian from Releases**](https://github.com/drabkb786/Nooteen-/releases)
 
-The published v0.10.0 APK predates the expanded language support. Use the Standard APK for testing. The Advanced APK in the same release is an alternative development variant with equivalent current functionality. Check the release notes and SHA-256 checksums before installing. Debug signing keys may vary between builds.
+Version 0.11.0 source includes ten languages and the Guardian companion. Version 0.10.0 predates these additions. Check the release tag and select the main app or Guardian APK as appropriate. The Advanced variant remains a development build. Check the release notes and SHA-256 checksums before installing. Debug signing keys may vary between builds.
 
 Requires Android 9 (API 28) or later. See [compatibility and test coverage](docs/COMPATIBILITY.md) for limitations.
 

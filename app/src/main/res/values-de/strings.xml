@@ -76,7 +76,7 @@
     <string name="support_step_4">Wenn du möchtest, bitte eine Vertrauensperson um Unterstützung.</string>
     <string name="support_note">Allgemeine Hinweise zum Wohlbefinden, keine medizinische Behandlung.</string>
     <string name="settings_error">Einstellungen konnten nicht gespeichert oder geladen werden. Erneut versuchen.</string>
-    <string name="design_version">Nooteen+ · v0.10.0</string>
+    <string name="design_version">Nooteen+ · v0.11.0</string>
     <string name="network_only">DNS-Schutz aktiv; andere Abdeckung begrenzt</string>
     <string name="vpn_title">DNS-Schutz</string>
     <string name="vpn_start">DNS-Schutz starten</string>

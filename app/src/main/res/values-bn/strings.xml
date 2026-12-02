@@ -76,7 +76,7 @@
     <string name="support_step_4">ইচ্ছা হলে সহায়তার জন্য বিশ্বস্ত কারও সঙ্গে যোগাযোগ করুন।</string>
     <string name="support_note">সাধারণ সুস্থতার নির্দেশনা, চিকিৎসা নয়।</string>
     <string name="settings_error">সেটিংস সংরক্ষণ বা লোড করা যায়নি। আবার চেষ্টা করুন।</string>
-    <string name="design_version">Nooteen+ · v0.10.0</string>
+    <string name="design_version">Nooteen+ · v0.11.0</string>
     <string name="network_only">DNS সুরক্ষা সক্রিয়; অন্যান্য কভারেজ সীমিত</string>
     <string name="vpn_title">DNS সুরক্ষা</string>
     <string name="vpn_start">DNS সুরক্ষা চালু করুন</string>

@@ -12,8 +12,8 @@ android {
         applicationId = "me.nooteen.app"
         minSdk = 28
         targetSdk = 36
-        versionCode = 10
-        versionName = "0.10.0-release-audit"
+        versionCode = 11
+        versionName = "0.11.0-preview"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     flavorDimensions += "edition"
