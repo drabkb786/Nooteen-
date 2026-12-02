@@ -13,7 +13,10 @@ enum class UiLanguage(val tag: String, val label: String, val rtl: Boolean = fal
     ARABIC("ar", "العربية", true),
     HINDI("hi", "हिन्दी"),
     SPANISH("es", "Español"),
-    TURKISH("tr", "Türkçe")
+    TURKISH("tr", "Türkçe"),
+    CHINESE_SIMPLIFIED("zh-Hans", "简体中文"),
+    GERMAN("de", "Deutsch"),
+    BENGALI("bn", "বাংলা")
 }
 enum class SetupMode { SELF, FAMILY }
 data class UiPreferences(

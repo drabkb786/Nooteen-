@@ -33,7 +33,7 @@ Nooteen+ is a native Android application for voluntary digital wellbeing and rec
 | **Commitment** | Personal goals and optional password verification for in-app rule changes. |
 | **Trusted Partner** | Offline public-key pairing, signed one-time approvals and user-directed support messages. |
 | **Personal guidance** | Offline rule-based exercises and optional Islamic reflections. |
-| **Languages** | English, Roman Urdu, Urdu, Arabic, Hindi, Spanish and Turkish (current source). |
+| **Languages** | English, Roman Urdu, Urdu, Arabic, Hindi, Spanish, Turkish, Simplified Chinese, German and Bengali (current source). |
 
 ### Availability
 

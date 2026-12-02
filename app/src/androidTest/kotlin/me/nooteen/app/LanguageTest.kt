@@ -38,5 +38,15 @@ class LanguageTest {
         compose.onNodeWithText("Ajustes").assertExists()
         compose.runOnIdle { language.value = UiLanguage.TURKISH }
         compose.onNodeWithText("Ayarlar").assertExists()
+        compose.runOnIdle { language.value = UiLanguage.CHINESE_SIMPLIFIED }
+        compose.onNodeWithText("设置").assertExists()
+        compose.runOnIdle { language.value = UiLanguage.GERMAN }
+        compose.onNodeWithText("Einstellungen").assertExists()
+        compose.runOnIdle { language.value = UiLanguage.BENGALI }
+        compose.onNodeWithText("সেটিংস").assertExists()
+        compose.runOnIdle { language.value = UiLanguage.URDU }
+        compose.onNodeWithText("Rtl").assertExists()
+        compose.runOnIdle { language.value = UiLanguage.ROMAN_URDU }
+        compose.onNodeWithText("Ltr").assertExists()
     }
 }
