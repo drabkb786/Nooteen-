@@ -32,11 +32,11 @@
     <string name="family_body">مجاز سرپرستوں کے لیے آئندہ سہولت۔ نگرانی فعال نہیں ہے۔</string>
     <string name="review">آپ کا انتخاب، آپ کی رازداری</string>
     <string name="review_body">آگے بڑھنے سے پہلے موجودہ ورژن دیکھیں۔</string>
-    <string name="local_privacy">ترتیبات اور قواعد مقامی ہیں۔ DNS فعال ہونے پر بتایا گیا ریزالور استعمال ہوتا ہے۔ اختیاری بصری تجزیہ شیئر کیے گئے فریم مقامی طور پر کرتا ہے، انہیں محفوظ نہیں کرتا۔</string>
-    <string name="build_warning">ابتدائی ورژن: DNS محدود ہے۔ بصری اور آڈیو AI کے لیے جانچے ہوئے ماڈل درکار ہیں۔ صرف منتخب فائلیں جانچی جاتی ہیں؛ خودکار بلاک نہیں۔</string>
+    <string name="local_privacy">ترتیبات اور قواعد ڈیوائس پر رہتے ہیں۔ DNS فعال ہونے پر بتایا گیا ریزالور استعمال ہوتا ہے۔ اختیاری بصری تجزیہ شیئر کیے گئے فریم مقامی طور پر استعمال کرتا ہے، محفوظ نہیں کرتا۔</string>
+    <string name="build_warning">DNS فلٹرنگ کی کوریج محدود ہے۔ موزوں ماڈلز کے بغیر بصری اور آڈیو AI دستیاب نہیں۔ آڈیو فائل کی جانچ دستیاب ہے۔</string>
     <string name="home_title">ایک نئی شروعات۔</string>
     <string name="self_selected">آپ کی ذاتی بحالی</string>
-    <string name="family_selected">خاندانی انٹرفیس کا ابتدائی نمونہ</string>
+    <string name="family_selected">فیملی موڈ (محدود)</string>
     <string name="status_title">حفاظت کی حالت</string>
     <string name="protection_off">فعال نہیں</string>
     <string name="not_implemented">ابھی دستیاب نہیں</string>
@@ -49,7 +49,7 @@
     <string name="visual_shield">بصری حفاظت</string>
     <string name="visual_body">اپنی شیئر کردہ ایپ کا اختیاری مقامی تجزیہ، واضح رضامندی کے ساتھ۔ فریم محفوظ نہیں ہوتے اور خودکار بلاک نہیں۔</string>
     <string name="audio_shield">آڈیو حفاظت</string>
-    <string name="audio_body">منتخب WAV فائل کا ابتدائی تجزیہ؛ مسلسل آڈیو یا مائیک کی نگرانی نہیں۔</string>
+    <string name="audio_body">منتخب WAV فائلوں کی مقامی جانچ۔ مسلسل آڈیو یا مائیک کی نگرانی نہیں۔</string>
     <string name="shields_intro">ہر حفاظتی سہولت اپنی اصل دستیابی دکھاتی ہے۔ DNS اور بصری شیئرنگ کے لیے الگ رضامندی ضروری ہے۔</string>
     <string name="support_intro">مشکل کا ایک لمحہ آپ کے اہداف ختم نہیں کرتا۔</string>
     <string name="open_support">سکون کی مشق کھولیں</string>
@@ -67,7 +67,7 @@
     <string name="restart_setup">سیٹ اپ دوبارہ کریں</string>
     <string name="reset_body">صرف منتخب سیٹ اپ موڈ صاف ہوگا۔ تھیم اور زبان برقرار رہیں گے۔</string>
     <string name="privacy_body">ترتیبات اور انکرپٹڈ قواعد مقامی ہیں۔ DNS فعال ہونے پر Cloudflare Families استعمال ہوتا ہے۔ اختیاری بصری شیئرنگ اور منتخب WAV کی مقامی جانچ ہوتی ہے؛ خام میڈیا محفوظ نہیں ہوتا۔ مائیک، مسلسل آڈیو ریکارڈنگ، ساتھی کو رپورٹ، اکاؤنٹ یا سرور نہیں۔ کسی بھی وقت روکیں۔</string>
-    <string name="help_body">DNS کا ابتدائی ورژن ہر براؤزر یا کنکشن کو شامل نہیں کرتا۔ کنکشن میں مسئلہ ہو تو حفاظت یا اینڈرائیڈ ترتیبات سے VPN بند کریں۔ ہنگامی کال اور ڈیوائس کنٹرول دستیاب ہیں۔</string>
+    <string name="help_body">DNS فلٹرنگ ہر براؤزر یا کنکشن کا احاطہ نہیں کرتی۔ کنکشن میں مسئلہ ہو تو حفاظت یا اینڈرائیڈ ترتیبات سے VPN بند کریں۔ ہنگامی رسائی دستیاب ہے۔</string>
     <string name="commitment_body">رضاکارانہ اہداف اور اختیاری قواعد کا پاس ورڈ۔ سسٹم ان انسٹال پابندی نہیں۔</string>
     <string name="partner_body">آف لائن عوامی کلید کا جوڑ اور صارف کی تصدیق سے مدد کا پیغام۔ خودکار اطلاع نہیں۔</string>
     <string name="support_step_1">مواد سے کچھ دیر دور ہو جائیں۔</string>
@@ -76,7 +76,7 @@
     <string name="support_step_4">اگر چاہیں تو کسی قابل اعتماد شخص سے بات کریں۔</string>
     <string name="support_note">عمومی فلاحی رہنمائی ہے، طبی علاج نہیں۔</string>
     <string name="settings_error">ترتیبات محفوظ یا لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔</string>
-    <string name="design_version">Nooteen+ · 0.10.0 release audit</string>
+    <string name="design_version">Nooteen+ · v0.10.0</string>
     <string name="network_only">DNS حفاظت فعال؛ باقی حفاظت محدود</string>
     <string name="vpn_title">DNS حفاظت</string>
     <string name="vpn_start">DNS حفاظت شروع کریں</string>
@@ -99,8 +99,8 @@
     <string name="rule_safe">گوگل SafeSearch (محدود)</string>
     <string name="rule_save">قواعد محفوظ کریں</string>
     <string name="rule_error">قواعد لوڈ یا محفوظ نہیں ہو سکے۔ ڈومین کی ساخت اور حد چیک کریں۔</string>
-    <string name="visual_title">بصری حفاظت کا نمونہ</string>
-    <string name="visual_missing">دستیاب نہیں: Android 14 یا جدید اور جانچا ہوا ماڈل درکار ہے۔ اس نمونے میں ماڈل شامل نہیں۔</string>
+    <string name="visual_title">بصری حفاظت</string>
+    <string name="visual_missing">اینڈرائیڈ 14 یا جدید اور جانچا ہوا موزوں ماڈل درکار ہے۔ ماڈل شامل نہیں ہے۔</string>
     <string name="visual_self_only">صرف بالغ افراد کی رضاکارانہ ذاتی بحالی کے لیے، دوسروں کی نگرانی نہیں۔</string>
     <string name="visual_scope">اینڈرائیڈ شیئرنگ میں صرف اپنی ایپ ونڈو منتخب کریں۔ سیشن دس منٹ یا اسکرین لاک پر ختم ہوگا۔ پوری ڈیوائس بلاک نہیں ہوگی۔ AI غلط ہو سکتی ہے۔</string>
     <string name="visual_start">بصری سیشن شروع کریں</string>
@@ -115,7 +115,7 @@
     <string name="visual_notification_title">Nooteen+ بصری سیشن</string>
     <string name="visual_notification_body">شیئر کردہ ایپ کا مقامی تجزیہ جاری ہے۔ جائزہ لیں یا روکیں۔</string>
     <string name="visual_notification_advisory">مختصر وقفہ لینے پر غور کریں۔ مدد کے لیے Nooteen+ کھولیں۔</string>
-    <string name="audio_title">آڈیو حفاظت کا نمونہ</string>
+    <string name="audio_title">آڈیو حفاظت</string>
     <string name="audio_model_ready">پیک شدہ ماڈل موجود ہے؛ استعمال پر جانچ ضروری ہے۔</string>
     <string name="audio_model_missing">تربیت یافتہ آڈیو ماڈل شامل نہیں۔ صرف WAV فارمیٹ کی جانچ۔</string>
     <string name="audio_scope">مقامی PCM16 WAV منتخب کریں (16، 22.05، 24، 32، 44.1 یا 48 kHz، مونو یا سٹیریو)۔ تیس سیکنڈ تک مقامی جانچ؛ براہ راست سماعت نہیں۔</string>

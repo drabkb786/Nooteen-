@@ -53,7 +53,7 @@ class DnsShieldService : VpnService() {
             .establish() ?: error("VPN consent unavailable")
         tunnel=fd
         if(!running){fd.close();upstream.close();return}
-        // Test encrypted resolver health without using any user browsing information.
+        // Use a fixed test query rather than browsing data.
         val probe=upstream.resolve(DnsWire.makeQuery("example.org",0x3412))
         if(running) NetworkRuntime.phase(if(probe!=null)NetworkPhase.ACTIVE else NetworkPhase.DEGRADED)
         var lastCheck=SystemClock.elapsedRealtime()
@@ -86,7 +86,7 @@ class DnsShieldService : VpnService() {
                         else{NetworkRuntime.phase(NetworkPhase.ACTIVE);NetworkRuntime.forwarded();response}
                     }
                 }
-                // Conservative UDP limit; large answers need DNS-over-TCP, deferred in this preview.
+                // Truncate oversized UDP answers; TCP DNS is not supported.
                 val bounded=if(answer.size>1232)DnsWire.truncated(query,question) else answer
                 val out=UdpPackets.reply(packet,bounded)
                 if(Os.write(fd.fileDescriptor,out,0,out.size)!=out.size)error("Short tunnel write")

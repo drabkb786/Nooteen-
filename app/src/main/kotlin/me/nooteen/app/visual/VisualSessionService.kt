@@ -17,7 +17,7 @@ import me.nooteen.app.R
 import me.nooteen.visual.TemporalGate
 import me.nooteen.visual.VisualVerdict
 
-/** Voluntary, time-bounded self-recovery preview. No automatic restart, storage or external sharing. */
+/** Consent-based, time-limited local visual analysis. */
 class VisualSessionService : Service() {
     private val main=Handler(Looper.getMainLooper())
     private val workerThread=HandlerThread("nooteen-visual")
@@ -78,7 +78,7 @@ class VisualSessionService : Service() {
         VisualRuntime.start()
         main.postDelayed(expiry,10*60*1000L)
         main.postDelayed(heartbeat,2000)
-        // Do not create a capture until the packaged model passes integrity and tensor checks.
+        // Validate the model before starting capture.
         worker.post{
             try{
                 model=LocalVisualModel.open(this)

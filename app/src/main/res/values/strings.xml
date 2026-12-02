@@ -32,14 +32,14 @@
     <string name="family_body">A future option for authorized caregivers. No monitoring is enabled.</string>
     <string name="review">Your choice, your privacy</string>
     <string name="review_body">Review the current build before continuing.</string>
-    <string name="local_privacy">Local preferences and rules. DNS uses the disclosed resolver when enabled. Optional visual preview processes shared frames locally without saving them.</string>
-    <string name="build_warning">Preview: DNS coverage is limited. Visual and audio AI need reviewed models. Audio only checks selected files; no automatic blocking.</string>
+    <string name="local_privacy">Preferences and rules stay on your device. DNS queries use the disclosed resolver when enabled. Optional visual analysis processes shared frames locally without saving them.</string>
+    <string name="build_warning">DNS filtering has limited coverage. Visual and audio AI are unavailable without compatible models. Audio file checking is available.</string>
     <string name="home_title">A fresh start.</string>
     <string name="self_selected">Your self-recovery space</string>
-    <string name="family_selected">Family interface preview</string>
+    <string name="family_selected">Family mode (limited)</string>
     <string name="status_title">Protection status</string>
     <string name="protection_off">Not active</string>
-    <string name="not_implemented">Not implemented</string>
+    <string name="not_implemented">Not available</string>
     <string name="active">Active</string>
     <string name="unavailable">Unavailable</string>
     <string name="shield_error">Needs attention</string>
@@ -49,7 +49,7 @@
     <string name="visual_shield">Visual shield</string>
     <string name="visual_body">Optional local visual analysis for your own shared app, with explicit consent. No saved frames or automatic blocking.</string>
     <string name="audio_shield">Audio shield</string>
-    <string name="audio_body">Selected WAV file analysis preview; no continuous playback or microphone monitoring.</string>
+    <string name="audio_body">Check selected WAV files locally. No continuous playback or microphone monitoring.</string>
     <string name="shields_intro">Each shield reports actual availability. DNS and optional visual sharing require separate consent.</string>
     <string name="support_intro">A moment of difficulty does not erase your goals.</string>
     <string name="open_support">Open a grounding exercise</string>
@@ -67,7 +67,7 @@
     <string name="restart_setup">Restart onboarding</string>
     <string name="reset_body">Clears only the selected setup mode. Your appearance and language remain unchanged.</string>
     <string name="privacy_body">Local settings and encrypted rules. DNS uses Cloudflare Families when enabled. Optional visual sharing and selected WAV checks process data locally without saving raw media. No microphone, continuous audio capture, partner reports, account or developer backend. Stop anytime.</string>
-    <string name="help_body">DNS preview does not cover every browser or connection. Stop the VPN in Shields or Android settings if it interferes with connectivity. Emergency calls and device controls remain available.</string>
+    <string name="help_body">DNS filtering does not cover every browser or connection. If connectivity is affected, stop the VPN in Shields or Android settings. Emergency access remains available.</string>
     <string name="commitment_body">Voluntary goals and an optional in-app rule password. No system uninstall restriction.</string>
     <string name="partner_body">Offline public-key pairing and user-confirmed support sharing. No automatic alerts.</string>
     <string name="support_step_1">Step away from the content.</string>
@@ -76,7 +76,7 @@
     <string name="support_step_4">If you want, contact a trusted person for support.</string>
     <string name="support_note">General wellbeing guidance, not medical treatment.</string>
     <string name="settings_error">Settings could not be saved or loaded. Please retry.</string>
-    <string name="design_version">Nooteen+ · 0.10.0 release audit</string>
+    <string name="design_version">Nooteen+ · v0.10.0</string>
     <string name="network_only">DNS shield active; other coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">Start DNS shield</string>
@@ -99,8 +99,8 @@
     <string name="rule_safe">Google SafeSearch (limited)</string>
     <string name="rule_save">Save rules</string>
     <string name="rule_error">Rules could not be loaded or saved. Check domain syntax and limits; retry.</string>
-    <string name="visual_title">Visual Shield preview</string>
-    <string name="visual_missing">Unavailable: requires Android 14+ and a reviewed packaged model. No model is shipped in this source preview.</string>
+    <string name="visual_title">Visual Shield</string>
+    <string name="visual_missing">Requires Android 14 or later and a compatible, reviewed model. No model is included.</string>
     <string name="visual_self_only">Available for voluntary adult self-recovery only, not monitoring others.</string>
     <string name="visual_scope">Choose only your own app window in Android sharing. Session ends after 10 minutes or screen lock. No full-device blocking. Scores may be wrong.</string>
     <string name="visual_start">Start visual session</string>
@@ -115,7 +115,7 @@
     <string name="visual_notification_title">Nooteen+ visual session</string>
     <string name="visual_notification_body">Shared app is being analyzed locally. Tap to review or stop.</string>
     <string name="visual_notification_advisory">Consider taking a short break. Open Nooteen+ for support.</string>
-    <string name="audio_title">Audio Shield preview</string>
+    <string name="audio_title">Audio Shield</string>
     <string name="audio_model_ready">Packaged model found; verification required on use.</string>
     <string name="audio_model_missing">No trained audio model included. WAV format check only.</string>
     <string name="audio_scope">Choose a local PCM16 WAV (16, 22.05, 24, 32, 44.1 or 48 kHz; mono or stereo). Checks up to 30 seconds locally. No live listening.</string>

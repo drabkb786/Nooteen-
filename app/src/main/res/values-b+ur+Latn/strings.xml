@@ -32,11 +32,11 @@
     <string name="family_body">Authorized caregivers ke liye future option. Monitoring active nahi.</string>
     <string name="review">Aapki choice, aapki privacy</string>
     <string name="review_body">Aage barhne se pehle current build dekhein.</string>
-    <string name="local_privacy">Settings aur rules local hain. DNS enabled ho to disclosed resolver use hota hai. Optional visual preview shared frames locally process karta hai, save nahi.</string>
-    <string name="build_warning">Preview: DNS limited hai. Visual aur audio AI ko reviewed models chahiye. Audio sirf selected files check karta hai; automatic blocking nahi.</string>
+    <string name="local_privacy">Settings aur rules device par rehte hain. DNS enabled ho to disclosed resolver use hota hai. Optional visual analysis shared frames locally process karta hai, save nahi.</string>
+    <string name="build_warning">DNS filtering ki coverage limited hai. Compatible models ke baghair visual aur audio AI available nahi. Audio file check available hai.</string>
     <string name="home_title">Nayi shuruaat.</string>
     <string name="self_selected">Aapki recovery ki jagah</string>
-    <string name="family_selected">Family interface preview</string>
+    <string name="family_selected">Family mode (limited)</string>
     <string name="status_title">Protection status</string>
     <string name="protection_off">Active nahi</string>
     <string name="not_implemented">Abhi available nahi</string>
@@ -49,7 +49,7 @@
     <string name="visual_shield">Visual shield</string>
     <string name="visual_body">Apni shared app ka optional local analysis, consent ke sath. Frames save ya automatic blocking nahi.</string>
     <string name="audio_shield">Audio shield</string>
-    <string name="audio_body">Selected WAV file analysis preview; continuous playback ya mic monitoring nahi.</string>
+    <string name="audio_body">Selected WAV files locally check karein. Continuous playback ya mic monitoring nahi.</string>
     <string name="shields_intro">Har shield asal availability dikhati hai. DNS aur visual sharing ki alag consent chahiye.</string>
     <string name="support_intro">Mushkil ka aik lamha aapke goals khatam nahi karta.</string>
     <string name="open_support">Aik support exercise kholein</string>
@@ -67,7 +67,7 @@
     <string name="restart_setup">Setup dobara karein</string>
     <string name="reset_body">Sirf setup mode reset hoga. Theme aur zabaan wahi rahengi.</string>
     <string name="privacy_body">Settings aur encrypted rules local. DNS enabled ho to Cloudflare Families use hota hai. Optional visual sharing aur selected WAV checks locally process hote hain; raw media save nahi. Mic, continuous audio capture, partner reports, account ya backend nahi. Kabhi bhi band karein.</string>
-    <string name="help_body">DNS preview har browser ya connection cover nahi karta. Connectivity issue ho to Shields ya Android settings se VPN band karein. Emergency calls aur device controls available hain.</string>
+    <string name="help_body">DNS filtering har browser ya connection cover nahi karti. Connectivity issue ho to Shields ya Android settings se VPN band karein. Emergency access available hai.</string>
     <string name="commitment_body">Voluntary goals aur optional in-app rules password. System uninstall restriction nahi.</string>
     <string name="partner_body">Offline public-key pairing aur user-confirmed support sharing. Automatic alerts nahi.</string>
     <string name="support_step_1">Content se door ho jaein.</string>
@@ -76,7 +76,7 @@
     <string name="support_step_4">Agar chahein to bharosemand dost se baat karein.</string>
     <string name="support_note">Aam wellbeing guidance hai, medical treatment nahi.</string>
     <string name="settings_error">Settings save ya load nahi ho sakin. Dobara koshish karein.</string>
-    <string name="design_version">Nooteen+ · 0.10.0 release audit</string>
+    <string name="design_version">Nooteen+ · v0.10.0</string>
     <string name="network_only">DNS shield active; baqi coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">DNS shield chalayen</string>
@@ -99,8 +99,8 @@
     <string name="rule_safe">Google SafeSearch (limited)</string>
     <string name="rule_save">Rules save karein</string>
     <string name="rule_error">Rules load ya save nahi ho sake. Domain syntax aur limit check karein.</string>
-    <string name="visual_title">Visual Shield preview</string>
-    <string name="visual_missing">Unavailable: Android 14+ aur reviewed packaged model chahiye. Is preview mein model nahi hai.</string>
+    <string name="visual_title">Visual Shield</string>
+    <string name="visual_missing">Android 14 ya newer aur compatible reviewed model chahiye. Model included nahi hai.</string>
     <string name="visual_self_only">Sirf baron ki voluntary self-recovery ke liye, doosron ki monitoring nahi.</string>
     <string name="visual_scope">Android sharing mein sirf apni app window choose karein. Session 10 minute ya screen lock par khatam. Pura mobile block nahi. AI galat ho sakti hai.</string>
     <string name="visual_start">Visual session shuru karein</string>
@@ -115,7 +115,7 @@
     <string name="visual_notification_title">Nooteen+ visual session</string>
     <string name="visual_notification_body">Shared app locally analyze ho rahi hai. Review ya stop karein.</string>
     <string name="visual_notification_advisory">Kuch dair ka break lein. Support ke liye Nooteen+ kholein.</string>
-    <string name="audio_title">Audio Shield preview</string>
+    <string name="audio_title">Audio Shield</string>
     <string name="audio_model_ready">Packaged model mila; use par verification hogi.</string>
     <string name="audio_model_missing">Trained audio model nahi hai. Sirf WAV format check.</string>
     <string name="audio_scope">Local PCM16 WAV chunain (16, 22.05, 24, 32, 44.1 ya 48 kHz; mono/stereo). Sirf 30 seconds tak local check. Live listening nahi.</string>
