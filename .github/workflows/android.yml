@@ -1,4 +1,4 @@
-name: Android recovery CI
+name: Android stabilization CI
 on:
   push:
     branches: [main, "phase/**"]
@@ -31,17 +31,64 @@ jobs:
       - name: Verify SDK
         run: sdkmanager --version
       - name: Compile, test, lint
-        run: gradle --no-daemon :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :protection-response:test :commitment:test :accountability:test :recovery:test :app:testStandardDebugUnitTest :app:lintStandardDebug :app:lintAdvancedDebug :app:assembleStandardDebug :app:assembleAdvancedDebug :app:assembleStandardDebugAndroidTest :core:storage:assembleDebugAndroidTest
+        run: gradle --no-daemon :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :protection-response:test :commitment:test :accountability:test :recovery:test :app:testStandardDebugUnitTest :app:testAdvancedDebugUnitTest :app:lintStandardDebug :app:lintAdvancedDebug :app:assembleStandardDebug :app:assembleAdvancedDebug :app:assembleStandardDebugAndroidTest :core:storage:assembleDebugAndroidTest
       - uses: actions/upload-artifact@v4
         with:
-          name: recovery-preview-debug-apks
+          name: stabilization-debug-apks
           path: app/build/outputs/apk/*/debug/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: recovery-preview-reports
+          name: stabilization-reports
           path: |
             **/build/reports/
             core/storage/schemas/
+          if-no-files-found: ignore
+
+  instrumentation:
+    if: github.event_name != 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 36]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-read-only: true
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;35.0.0"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: gradle --no-daemon :app:connectedStandardDebugAndroidTest :core:storage:connectedDebugAndroidTest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: instrumentation-api-${{ matrix.api }}
+          path: |
+            **/build/reports/androidTests/
+            **/build/outputs/androidTest-results/
           if-no-files-found: ignore

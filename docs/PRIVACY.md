@@ -18,3 +18,6 @@ Optional encrypted public-key pairing, Keystore signing key and temporary signed
 
 ## Recovery preview
 Optional daily self-reports, trigger/habit choices, notes, motivation and faith preference stored in a local encrypted payload; never automatically sent to a partner. Owner may delete entries or all recovery data. Shared unlocked devices and keyboards remain a privacy consideration. No background reminders or cloud AI. Only adult self-use interface.
+
+## Stabilization changes
+Nooteen+ own activity uses FLAG_SECURE to reduce screenshots and recent-task exposure; OEM behavior varies. Other apps and Android controls are unaffected. Partner signing requests a device lock confirmation, an app-level step rather than a cryptographically authentication-bound key. Visual sessions stop if the visible notification channel is disabled. DNS sends an example.org health probe during idle periods, with the same disclosed encrypted resolver. No new permissions or developer backend.
