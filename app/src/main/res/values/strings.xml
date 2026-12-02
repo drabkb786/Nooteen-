@@ -254,4 +254,5 @@
     <string name="r_clear_confirm">Removes recovery entries, personal motivation and faith preference. DNS rules and commitment are unchanged.</string>
     <string name="r_error">Unable to load or save recovery data. Retry, or explicitly delete recovery data to recover.</string>
     <string name="partner_device_auth">Phone screen lock confirmation is required before signing. Set a device PIN, pattern or password if needed. This is an app-level check, not a biometric-bound signing key.</string>
+    <string name="vpn_bundled_count">Packaged adult domains:</string>
 </resources>

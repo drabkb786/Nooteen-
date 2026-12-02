@@ -29,6 +29,7 @@ fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
             NetworkPhase.ERROR -> R.string.shield_error
         }))
         Text(copy(R.string.vpn_scope))
+        if(running)Text(copy(R.string.vpn_bundled_count)+" "+state.bundledDomains)
         Text(copy(R.string.vpn_local_count)+" "+state.blocked)
         Text(copy(R.string.vpn_forward_count)+" "+state.forwarded)
         Button(onClick={if(running){if(commitment?.goal!=null)confirmStop=true else stop()}else consent=true},enabled=running || (rules!=null && !error && !busy),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){

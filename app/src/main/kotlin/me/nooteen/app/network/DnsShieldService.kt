@@ -40,7 +40,9 @@ class DnsShieldService : VpnService() {
         return START_NOT_STICKY
     }
     private suspend fun runTunnel(){
-        val rules=DomainRules(rulesStore.read())
+        val bundled=try{assets.open("network/adult-domains.txt").use{BundledDomainList.read(it)}}catch(_:java.io.FileNotFoundException){emptySet()}
+        val rules=DomainRules(rulesStore.read(),bundled)
+        NetworkRuntime.listLoaded(bundled.size)
         if(!running)return
         val upstream=FamilyResolver(this);resolver=upstream
         val fd=Builder().setSession("Nooteen+ DNS Shield")

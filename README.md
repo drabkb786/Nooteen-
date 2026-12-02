@@ -9,3 +9,6 @@ gradle :core:domain:test :protection-network:test :protection-visual:test :prote
 
 ## Stabilization before Phase 10
 See [stabilization report](docs/STABILIZATION-01-09.md). The latest changes require a fresh CI and connected-test pass. No production release or AI accuracy claims.
+
+## Packaged offline list
+Before local builds, run `python3 tools/stage_dns_list.py` (or `--source-file` with a previously saved exact pinned source). CI stages the MIT-licensed 61,157-domain list with both raw and normalized SHA-256 checks. No runtime list download or developer server. The UI shows the loaded count; unstaged local builds use the small starter list plus family resolver. List coverage and false-positive rates are not guaranteed.

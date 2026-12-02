@@ -30,6 +30,8 @@ jobs:
           packages: "platform-tools platforms;android-36 build-tools;35.0.0"
       - name: Verify SDK
         run: sdkmanager --version
+      - name: Stage pinned offline domain list
+        run: python3 tools/stage_dns_list.py
       - name: Compile, test, lint
         run: gradle --no-daemon :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :protection-response:test :commitment:test :accountability:test :recovery:test :app:testStandardDebugUnitTest :app:testAdvancedDebugUnitTest :app:lintStandardDebug :app:lintAdvancedDebug :app:assembleStandardDebug :app:assembleAdvancedDebug :app:assembleStandardDebugAndroidTest :core:storage:assembleDebugAndroidTest
       - uses: actions/upload-artifact@v4
@@ -70,6 +72,8 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: "platform-tools platforms;android-36 build-tools;35.0.0"
+      - name: Stage pinned offline domain list
+        run: python3 tools/stage_dns_list.py
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

@@ -18,3 +18,5 @@ https://github.com/hagezi/dns-blocklists
 https://developer.android.com/reference/android/app/KeyguardManager
 https://developer.android.com/privacy-and-security/risks/secure-flag
 https://github.com/ReactiveCircus/android-emulator-runner
+
+Additional fix: pinned Sinfonietta/hostfiles MIT list (61,157 normalized unique domains, 1,057,546 bytes) staged at build time; both hashes verified, source/license included in assets, local rule engine uses it and reports loaded count. CI stages before builds and instrumentation; no runtime network dependency for the list. Actual Android performance and filtering accuracy remain unverified. Other large lists and signed update mechanism are not yet integrated.

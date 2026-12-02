@@ -254,4 +254,5 @@
     <string name="r_clear_confirm">Recovery entries, motivation aur faith preference hat jayegi. DNS rules aur commitment same rahenge.</string>
     <string name="r_error">Recovery data load ya save nahi hua. Retry karein ya recovery data delete karein.</string>
     <string name="partner_device_auth">Sign karne se pehle phone lock ki tasdeeq chahiye. Zaroorat par device PIN, pattern ya password set karein. Ye app-level check hai, biometric-bound key nahi.</string>
+    <string name="vpn_bundled_count">Packaged adult domains:</string>
 </resources>

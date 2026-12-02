@@ -11,12 +11,13 @@ import javax.inject.Singleton
 import org.json.JSONObject
 
 enum class NetworkPhase { OFF, STARTING, ACTIVE, DEGRADED, ERROR }
-data class NetworkSnapshot(val phase: NetworkPhase=NetworkPhase.OFF, val blocked: Long=0, val forwarded: Long=0)
+data class NetworkSnapshot(val phase: NetworkPhase=NetworkPhase.OFF, val blocked: Long=0, val forwarded: Long=0, val bundledDomains:Int=0)
 object NetworkRuntime {
     private val mutable=MutableStateFlow(NetworkSnapshot())
     val state=mutable.asStateFlow()
     internal fun start(){mutable.value=NetworkSnapshot(NetworkPhase.STARTING)}
     internal fun phase(p: NetworkPhase){mutable.update{it.copy(phase=p)}}
+    internal fun listLoaded(count:Int){mutable.update{it.copy(bundledDomains=count)}}
     internal fun blocked(){mutable.update{it.copy(blocked=it.blocked+1)}}
     internal fun forwarded(){mutable.update{it.copy(forwarded=it.forwarded+1)}}
 }
