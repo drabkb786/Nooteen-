@@ -9,7 +9,7 @@ import urllib.request
 REV = "ebc26a55c012af6ffc6978374de4f633043304c7"
 URL = f"https://raw.githubusercontent.com/Sinfonietta/hostfiles/{REV}/pornography-hosts"
 RAW_SHA256 = "d017cacf564e80382c5bc659b7998f4bc07c32bfa0d0a1d084f99292529203a4"
-NORMAL_SHA256 = "c81e0b9db550941af949246ec15262d946d238b9828f75d3fbd76a52afb2c10"
+NORMAL_SHA256 = "c81e0b9db550941af949246ec15262d946d238b9828f75d35fbd76a52afb2c10"
 EXPECTED = 61157
 LIMIT = 2 * 1024 * 1024
 ROOT = pathlib.Path(__file__).resolve().parents[1]

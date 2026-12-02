@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "me.nooteen.design"
     compileSdk = 36
-    defaultConfig { minSdk = 29 }
+    defaultConfig { minSdk = 28 }
     buildFeatures { compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }

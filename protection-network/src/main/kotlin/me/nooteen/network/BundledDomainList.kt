@@ -7,7 +7,7 @@ import java.security.MessageDigest
 /** Pinned public source, normalized and hashed at build time. No runtime download. */
 object BundledDomainList {
     const val EXPECTED_COUNT = 61157
-    const val EXPECTED_SHA256 = "c81e0b9db550941af949246ec15262d946d238b9828f75d3fbd76a52afb2c10"
+    const val EXPECTED_SHA256 = "c81e0b9db550941af949246ec15262d946d238b9828f75d35fbd76a52afb2c10"
     private const val MAX_BYTES = 2 * 1024 * 1024
     fun read(input:InputStream, expectedCount:Int=EXPECTED_COUNT, expectedHash:String=EXPECTED_SHA256):Set<String>{
         require(expectedCount in 1..100000)

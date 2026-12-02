@@ -1,4 +1,4 @@
 Optional build-time asset adult-domains.txt is derived from the MIT-licensed Sinfonietta/hostfiles pornography-hosts at revision ebc26a55c012af6ffc6978374de4f633043304c7.
 https://github.com/Sinfonietta/hostfiles/tree/ebc26a55c012af6ffc6978374de4f633043304c7
-See LICENSE-Sinfonietta.txt. Normalized sorted unique domains: 61,157. SHA-256 c81e0b9db550941af949246ec15262d946d238b9828f75d3fbd76a52afb2c10.
+See LICENSE-Sinfonietta.txt. Normalized sorted unique domains: 61,157. SHA-256 c81e0b9db550941af949246ec15262d946d238b9828f75d35fbd76a52afb2c10.
 No list is comprehensive or independently verified for every domain. Runtime never fetches this file. Stage with tools/stage_dns_list.py.

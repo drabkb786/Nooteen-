@@ -267,7 +267,7 @@ class MainActivity : ComponentActivity() {
     private fun cancelAudio(){audioJob?.cancel();audioJob=null;audioState.value=AudioSnapshot()}
     override fun onStop(){cancelAudio();super.onStop()}
     private fun startShield(){
-        if(vm.commitmentBusy.value || vm.rules.value==null || vm.ruleError.value || vm.state.value.preferences?.setupComplete!=true || vm.network.value.phase !in setOf(NetworkPhase.OFF,NetworkPhase.ERROR))return
+        if(vm.commitmentBusy.value || vm.rules.value==null || vm.ruleError.value || vm.state.value.preferences?.onboardingComplete!=true || vm.network.value.phase !in setOf(NetworkPhase.OFF,NetworkPhase.ERROR))return
         NetworkRuntime.start()
         try{startForegroundService(Intent(this,DnsShieldService::class.java).setAction(DnsShieldService.START))}
         catch(_:Exception){NetworkRuntime.phase(NetworkPhase.ERROR)}

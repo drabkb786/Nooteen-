@@ -10,7 +10,7 @@ android {
     compileSdk = 36
     defaultConfig {
         applicationId = "me.nooteen.app"
-        minSdk = 29
+        minSdk = 28
         targetSdk = 36
         versionCode = 9
         versionName = "0.9.0-recovery-preview"
