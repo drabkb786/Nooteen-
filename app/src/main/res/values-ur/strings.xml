@@ -68,7 +68,7 @@
     <string name="reset_body">صرف منتخب سیٹ اپ موڈ صاف ہوگا۔ تھیم اور زبان برقرار رہیں گے۔</string>
     <string name="privacy_body">ترتیبات اور انکرپٹڈ قواعد مقامی ہیں۔ DNS فعال ہونے پر Cloudflare Families استعمال ہوتا ہے۔ اختیاری بصری شیئرنگ اور منتخب WAV کی مقامی جانچ ہوتی ہے؛ خام میڈیا محفوظ نہیں ہوتا۔ مائیک، مسلسل آڈیو ریکارڈنگ، ساتھی کو رپورٹ، اکاؤنٹ یا سرور نہیں۔ کسی بھی وقت روکیں۔</string>
     <string name="help_body">DNS کا ابتدائی ورژن ہر براؤزر یا کنکشن کو شامل نہیں کرتا۔ کنکشن میں مسئلہ ہو تو حفاظت یا اینڈرائیڈ ترتیبات سے VPN بند کریں۔ ہنگامی کال اور ڈیوائس کنٹرول دستیاب ہیں۔</string>
-    <string name="commitment_body">رضاکارانہ عزم اور منظوری آئندہ سہولت ہیں۔ ابھی کوئی لاک، ٹائمر یا ان انسٹال کی پابندی فعال نہیں۔</string>
+    <string name="commitment_body">رضاکارانہ اہداف اور اختیاری قواعد کا پاس ورڈ۔ سسٹم ان انسٹال پابندی نہیں۔</string>
     <string name="partner_body">ساتھی کی جوڑی بنانا منصوبے میں شامل ہے۔ ابھی کوئی نمبر یا ساتھی کی معلومات جمع نہیں ہوتیں اور پیغام نہیں بھیجا جاتا۔</string>
     <string name="support_step_1">مواد سے کچھ دیر دور ہو جائیں۔</string>
     <string name="support_step_2">پانچ چیزیں دیکھیں اور چار چیزیں محسوس کریں۔</string>
@@ -76,7 +76,7 @@
     <string name="support_step_4">اگر چاہیں تو کسی قابل اعتماد شخص سے بات کریں۔</string>
     <string name="support_note">عمومی فلاحی رہنمائی ہے، طبی علاج نہیں۔</string>
     <string name="settings_error">ترتیبات محفوظ یا لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔</string>
-    <string name="design_version">Nooteen+ · 0.6.0 ردعمل کا نمونہ</string>
+    <string name="design_version">Nooteen+ · 0.7.0 عزم کا نمونہ</string>
     <string name="network_only">DNS حفاظت فعال؛ باقی حفاظت محدود</string>
     <string name="vpn_title">DNS حفاظت</string>
     <string name="vpn_start">DNS حفاظت شروع کریں</string>
@@ -154,4 +154,25 @@
     <string name="black_exit">وقفہ ابھی ختم کریں</string>
     <string name="black_return">ڈیش بورڈ پر واپس</string>
     <string name="black_emergency">فون کے کنٹرول اور ہنگامی رسائی دستیاب ہیں۔ واپس جانے کے لیے بیک یا بٹن استعمال کریں۔</string>
+    <string name="commitment_scope">رضاکارانہ ہدف منتخب کریں۔ قابل اعتماد ساتھی کا اختیاری پاس ورڈ صرف ایپ کے ڈومین قواعد کی تبدیلی میں رکاوٹ بڑھاتا ہے۔</string>
+    <string name="commitment_system">یہ ان انسٹال کی حفاظت نہیں۔ اینڈرائیڈ ترتیبات، VPN روکنا اور ہنگامی رسائی دستیاب ہیں۔ پاس ورڈ کے بغیر عزم ختم کر سکتے ہیں۔</string>
+    <string name="commitment_goal">ہدف کی مدت:</string>
+    <string name="commitment_days">دن</string>
+    <string name="commitment_remaining">تقریباً باقی دن:</string>
+    <string name="commitment_clock">اسی بوٹ میں گزرا وقت؛ ری اسٹارٹ کے بعد ڈیوائس کا وقت تخمینی ہے۔ ہدف پرہیز کا ثبوت نہیں۔</string>
+    <string name="commitment_select">عزم کی مدت منتخب کریں</string>
+    <string name="commitment_password_option">قواعد کی تبدیلی کے لیے ساتھی کا پاس ورڈ</string>
+    <string name="commitment_password_hint">اپنی رضامندی سے ساتھی کو ۸ تا ۶۴ حروف کا پاس ورڈ دو بار درج کرنے دیں۔ فون یا اکاؤنٹ کا پاس ورڈ استعمال نہ کریں۔</string>
+    <string name="commitment_secret">عزم کا پاس ورڈ</string>
+    <string name="commitment_confirm_secret">پاس ورڈ دوبارہ</string>
+    <string name="commitment_start">عزم شروع کریں</string>
+    <string name="commitment_end">عزم ختم کریں / مالک کی بحالی</string>
+    <string name="commitment_recovery">عزم اور پاس ورڈ کی تصدیقی قدر حذف ہو جائے گی۔ موجودہ فلٹرنگ قواعد برقرار رہیں گے۔ بعد میں نیا ہدف منتخب کر سکتے ہیں۔</string>
+    <string name="commitment_password_on">ایپ کے ڈومین قواعد بدلنے کے لیے پاس ورڈ درکار ہے۔</string>
+    <string name="commitment_password_off">صرف ہدف؛ پاس ورڈ مقرر نہیں۔</string>
+    <string name="commitment_error">عزم کی ترتیبات دستیاب نہیں یا عمل ناکام ہوا۔ دوبارہ کوشش یا عزم کی ترتیبات میں مالک کی بحالی استعمال کریں۔</string>
+    <string name="commitment_wrong">پاس ورڈ غلط ہے۔ قواعد نہیں بدلے۔</string>
+    <string name="commitment_wait">زیادہ کوششیں۔ دوبارہ کوشش سے پہلے انتظار کریں؛ مالک کی بحالی دستیاب ہے۔</string>
+    <string name="commitment_stop_title">کچھ دیر غور کریں؟</string>
+    <string name="commitment_stop_body">آپ کا عزم درج رہے گا۔ DNS حفاظت جاری رکھیں یا ضرورت ہو تو ابھی روک دیں۔ فیصلہ آپ کا ہے۔</string>
 </resources>

@@ -68,7 +68,7 @@
     <string name="reset_body">Clears only the selected setup mode. Your appearance and language remain unchanged.</string>
     <string name="privacy_body">Local settings and encrypted rules. DNS uses Cloudflare Families when enabled. Optional visual sharing and selected WAV checks process data locally without saving raw media. No microphone, continuous audio capture, partner reports, account or developer backend. Stop anytime.</string>
     <string name="help_body">DNS preview does not cover every browser or connection. Stop the VPN in Shields or Android settings if it interferes with connectivity. Emergency calls and device controls remain available.</string>
-    <string name="commitment_body">Voluntary commitments and approval features are planned. No lock, timer or uninstall restriction is enabled.</string>
+    <string name="commitment_body">Voluntary goals and an optional in-app rule password. No system uninstall restriction.</string>
     <string name="partner_body">Partner pairing is planned. No phone number or partner information is collected, and no messages are sent.</string>
     <string name="support_step_1">Step away from the content.</string>
     <string name="support_step_2">Notice five things you can see and four things you can feel.</string>
@@ -76,7 +76,7 @@
     <string name="support_step_4">If you want, contact a trusted person for support.</string>
     <string name="support_note">General wellbeing guidance, not medical treatment.</string>
     <string name="settings_error">Settings could not be saved or loaded. Please retry.</string>
-    <string name="design_version">Nooteen+ · 0.6.0 response preview</string>
+    <string name="design_version">Nooteen+ · 0.7.0 commitment preview</string>
     <string name="network_only">DNS shield active; other coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">Start DNS shield</string>
@@ -154,4 +154,25 @@
     <string name="black_exit">End break now</string>
     <string name="black_return">Return to dashboard</string>
     <string name="black_emergency">Your phone controls and emergency access remain available. Use Back or the button to leave.</string>
+    <string name="commitment_scope">Choose a voluntary goal. An optional trusted-person password adds friction to in-app domain-rule changes only.</string>
+    <string name="commitment_system">This is not uninstall protection. Android settings, VPN stop and emergency access remain available. You can end the commitment without the password.</string>
+    <string name="commitment_goal">Goal duration:</string>
+    <string name="commitment_days">days</string>
+    <string name="commitment_remaining">Approximate days remaining:</string>
+    <string name="commitment_clock">Goal timing uses elapsed time on the same boot; after reboot, device date/time is approximate. The goal is not proof of abstinence.</string>
+    <string name="commitment_select">Choose your commitment duration</string>
+    <string name="commitment_password_option">Use a trusted-person password for rule edits</string>
+    <string name="commitment_password_hint">Ask a trusted person to enter an 8–64 character password twice, with your consent. Do not use your phone or account password.</string>
+    <string name="commitment_secret">Commitment password</string>
+    <string name="commitment_confirm_secret">Repeat password</string>
+    <string name="commitment_start">Start commitment</string>
+    <string name="commitment_end">End commitment / owner recovery</string>
+    <string name="commitment_recovery">This removes the commitment and its stored password verifier. Your current filtering rules remain unchanged. You can choose a new goal later.</string>
+    <string name="commitment_password_on">Password required for in-app domain-rule changes.</string>
+    <string name="commitment_password_off">Goal only; no password configured.</string>
+    <string name="commitment_error">Commitment settings unavailable or operation failed. Retry or use owner recovery in Commitment settings.</string>
+    <string name="commitment_wrong">Password incorrect. Rules were not changed.</string>
+    <string name="commitment_wait">Too many attempts. Wait before trying again; owner recovery remains available.</string>
+    <string name="commitment_stop_title">Pause and reconsider?</string>
+    <string name="commitment_stop_body">Your commitment is still recorded. You may keep DNS protection running or stop now if you need to. This is always your choice.</string>
 </resources>

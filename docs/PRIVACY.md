@@ -9,3 +9,6 @@ Only user-selected media in adult self-use mode. No microphone or playback captu
 
 ## Black Shield
 The optional recovery break uses only transient timer state and existing aggregate session advisory signals; no new data collection or storage, permissions, remote reports, device lock, overlays or browser control. Owner can leave at any time. No automatic start from signals.
+
+## Commitment preview
+Optional adult goal and password verifier stored in local encrypted records. Salted adaptive hash, no plaintext password persistence. No account, remote access, partner notification or system lock. Owner may end and delete commitment at any time; filtering rules remain unchanged. Process-local throttling; no guarantees against device compromise or process reset.

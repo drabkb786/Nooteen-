@@ -1,6 +1,8 @@
 package me.nooteen.app
 
 import android.os.Bundle
+import me.nooteen.app.commitment.*
+import me.nooteen.commitment.*
 import android.os.SystemClock
 import me.nooteen.response.*
 import androidx.lifecycle.lifecycleScope
@@ -41,7 +43,7 @@ import me.nooteen.domain.*
 data class SettingsState(val preferences: UiPreferences? = null, val loading: Boolean = true, val error: Boolean = false)
 
 @HiltViewModel
-class FoundationViewModel @Inject constructor(private val repo: PreferencesRepository, private val rulesStore: NetworkRuleStore) : ViewModel() {
+class FoundationViewModel @Inject constructor(private val repo: PreferencesRepository, private val rulesStore: NetworkRuleStore, private val commitmentStore: CommitmentStore) : ViewModel() {
     private val reload = MutableStateFlow(0)
     private val writeError = MutableStateFlow(false)
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -57,7 +59,32 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
     val rules = _rules.asStateFlow()
     private val _ruleError = MutableStateFlow(false)
     val ruleError = _ruleError.asStateFlow()
-    init { loadRules() }
+    private val _commitment=MutableStateFlow<CommitmentSnapshot?>(null)
+    val commitment=_commitment.asStateFlow()
+    private val _commitmentBusy=MutableStateFlow(false)
+    val commitmentBusy=_commitmentBusy.asStateFlow()
+    private val _commitmentError=MutableStateFlow(false)
+    val commitmentError=_commitmentError.asStateFlow()
+    private val _editResult=MutableStateFlow<EditResult?>(null)
+    val editResult=_editResult.asStateFlow()
+    init { loadRules(); loadCommitment() }
+    fun boot()=commitmentStore.boot()
+    private fun commitmentWork(secret:CharArray?=null,action:suspend ()->Unit){
+        if(_commitmentBusy.value){secret?.fill('\u0000');return}
+        _commitmentBusy.value=true
+        viewModelScope.launch {
+            try{action();_commitmentError.value=false}
+            catch(e:CancellationException){throw e}
+            catch(_:Exception){_commitmentError.value=true}
+            finally{secret?.fill('\u0000');_commitmentBusy.value=false}
+        }
+    }
+    fun loadCommitment()=commitmentWork{_commitment.value=commitmentStore.snapshot()}
+    fun startCommitment(length:GoalLength,secret:CharArray?){
+        if(state.value.preferences?.mode!=SetupMode.SELF){secret?.fill('\u0000');return}
+        commitmentWork(secret){_commitment.value=commitmentStore.start(length,secret)}
+    }
+    fun endCommitment()=commitmentWork{_commitment.value=commitmentStore.end();_editResult.value=null}
     fun loadRules() {
         viewModelScope.launch {
             try { _rules.value = rulesStore.read(); _ruleError.value = false }
@@ -65,12 +92,20 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
             catch(_:Exception){_ruleError.value=true}
         }
     }
-    fun saveRules(blocked: String, allowed: String, safe: Boolean) {
-        viewModelScope.launch {
-            if(network.value.phase !in setOf(NetworkPhase.OFF,NetworkPhase.ERROR)) return@launch
-            try{_rules.value=rulesStore.save(blocked,allowed,safe);_ruleError.value=false}
-            catch(e:CancellationException){throw e}
-            catch(_:Exception){_ruleError.value=true}
+    fun saveRules(blocked:String,allowed:String,safe:Boolean,secret:CharArray?){
+        if(network.value.phase !in setOf(NetworkPhase.OFF,NetworkPhase.ERROR) || _commitmentBusy.value){
+            secret?.fill('\u0000');return
+        }
+        _editResult.value=null
+        commitmentWork(secret){
+            try{
+                _editResult.value=commitmentStore.authorizeEdit(secret){
+                    check(network.value.phase in setOf(NetworkPhase.OFF,NetworkPhase.ERROR))
+                    _rules.value=rulesStore.save(blocked,allowed,safe)
+                    _ruleError.value=false
+                }
+            }catch(e:CancellationException){throw e}
+            catch(_:Exception){_editResult.value=EditResult.FAILED;_ruleError.value=true;throw IllegalStateException("Rule edit failed")}
         }
     }
     val shields = FoundationStatus.shields()
@@ -168,6 +203,10 @@ class MainActivity : ComponentActivity() {
             val state by vm.state.collectAsStateWithLifecycle()
             val network by vm.network.collectAsStateWithLifecycle()
             val rules by vm.rules.collectAsStateWithLifecycle()
+            val commitment by vm.commitment.collectAsStateWithLifecycle()
+            val commitmentBusy by vm.commitmentBusy.collectAsStateWithLifecycle()
+            val commitmentError by vm.commitmentError.collectAsStateWithLifecycle()
+            val editResult by vm.editResult.collectAsStateWithLifecycle()
             val ruleError by vm.ruleError.collectAsStateWithLifecycle()
             val visual by VisualRuntime.state.collectAsStateWithLifecycle()
             val audio by audioState.collectAsStateWithLifecycle()
@@ -206,12 +245,13 @@ class MainActivity : ComponentActivity() {
                     if(pauseVisible && session!=null) BlackShieldScreen(session,vm::endPause)
                     else NooteenRoot(state, shields, vm::changeAppearance, vm::changeLanguage,
                         vm::completeSetup, { stopShield(); stopVisual(); cancelAudio(); vm.endPause(); vm.resetSetup() }, vm::retry,
-                        networkControls = { NetworkControls(network,rules,ruleError,::requestShield,::stopShield,vm::saveRules,vm::loadRules) },
+                        networkControls = { NetworkControls(network,rules,ruleError,::requestShield,::stopShield,vm::saveRules,vm::loadRules,commitment,commitmentBusy,editResult) },
                         visualControls={VisualControls(visual,hasVisualModel,prefs?.mode==SetupMode.SELF,::requestVisual,::stopVisual)},
                         audioControls={AudioControls(audio,hasAudioModel,prefs?.mode==SetupMode.SELF,::chooseAudio,::cancelAudio)},
                         responseControls={ResponseControls(advisories,prefs?.mode==SetupMode.SELF){length ->
                             stopVisual(); cancelAudio(); vm.startPause(length)
-                        }})
+                        }}, commitmentControls={CommitmentControls(commitment,prefs?.mode==SetupMode.SELF,
+                            commitmentBusy,commitmentError,vm::boot,vm::startCommitment,vm::endCommitment,vm::loadCommitment)})
                 }
             }
         }

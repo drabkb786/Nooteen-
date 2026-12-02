@@ -68,7 +68,7 @@
     <string name="reset_body">Sirf setup mode reset hoga. Theme aur zabaan wahi rahengi.</string>
     <string name="privacy_body">Settings aur encrypted rules local. DNS enabled ho to Cloudflare Families use hota hai. Optional visual sharing aur selected WAV checks locally process hote hain; raw media save nahi. Mic, continuous audio capture, partner reports, account ya backend nahi. Kabhi bhi band karein.</string>
     <string name="help_body">DNS preview har browser ya connection cover nahi karta. Connectivity issue ho to Shields ya Android settings se VPN band karein. Emergency calls aur device controls available hain.</string>
-    <string name="commitment_body">Voluntary commitment aur approval future mein honge. Abhi lock, timer ya uninstall restriction nahi.</string>
+    <string name="commitment_body">Voluntary goals aur optional in-app rules password. System uninstall restriction nahi.</string>
     <string name="partner_body">Partner pairing planned hai. Abhi number ya partner information collect nahi hoti aur message nahi jata.</string>
     <string name="support_step_1">Content se door ho jaein.</string>
     <string name="support_step_2">Paanch cheezein dekhein aur chaar cheezein mehsoos karein.</string>
@@ -76,7 +76,7 @@
     <string name="support_step_4">Agar chahein to bharosemand dost se baat karein.</string>
     <string name="support_note">Aam wellbeing guidance hai, medical treatment nahi.</string>
     <string name="settings_error">Settings save ya load nahi ho sakin. Dobara koshish karein.</string>
-    <string name="design_version">Nooteen+ · 0.6.0 response preview</string>
+    <string name="design_version">Nooteen+ · 0.7.0 commitment preview</string>
     <string name="network_only">DNS shield active; baqi coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">DNS shield chalayen</string>
@@ -154,4 +154,25 @@
     <string name="black_exit">Break abhi khatam karein</string>
     <string name="black_return">Dashboard par wapas</string>
     <string name="black_emergency">Phone controls aur emergency access available hain. Back ya button se bahar aa sakte hain.</string>
+    <string name="commitment_scope">Apna goal chunain. Trusted dost ka optional password sirf app ke domain rules ki tabdeeli mein madad karta hai.</string>
+    <string name="commitment_system">Ye uninstall protection nahi. Android settings, VPN stop aur emergency access available hain. Password ke baghair commitment end kar sakte hain.</string>
+    <string name="commitment_goal">Goal ka waqt:</string>
+    <string name="commitment_days">din</string>
+    <string name="commitment_remaining">Taqreeban baqi din:</string>
+    <string name="commitment_clock">Same boot mein elapsed time; restart ke baad date/time approximate hai. Goal abstinence ka proof nahi.</string>
+    <string name="commitment_select">Commitment ka waqt chunain</string>
+    <string name="commitment_password_option">Rules edit ke liye dost ka password</string>
+    <string name="commitment_password_hint">Apni consent se dost ko 8–64 characters ka password do baar enter karne dein. Phone ya account password use na karein.</string>
+    <string name="commitment_secret">Commitment password</string>
+    <string name="commitment_confirm_secret">Password dobara</string>
+    <string name="commitment_start">Commitment shuru karein</string>
+    <string name="commitment_end">Commitment end / owner recovery</string>
+    <string name="commitment_recovery">Commitment aur password verifier remove ho jayega. Current filtering rules same rahenge. Baad mein naya goal chun sakte hain.</string>
+    <string name="commitment_password_on">Domain rules change karne ke liye password chahiye.</string>
+    <string name="commitment_password_off">Sirf goal; password set nahi.</string>
+    <string name="commitment_error">Commitment settings unavailable ya operation fail. Retry ya Commitment settings mein owner recovery use karein.</string>
+    <string name="commitment_wrong">Password galat. Rules change nahi hue.</string>
+    <string name="commitment_wait">Zyada attempts. Dobara try se pehle intezar karein; owner recovery available hai.</string>
+    <string name="commitment_stop_title">Thora soch lein?</string>
+    <string name="commitment_stop_body">Commitment record rahega. DNS protection chalne dein ya zaroorat ho to abhi stop karein. Faisla aapka hai.</string>
 </resources>

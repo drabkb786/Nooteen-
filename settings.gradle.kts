@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "Nooteen"
-include(":app", ":core:domain", ":core:storage", ":design-system", ":protection-network", ":protection-visual", ":protection-audio", ":protection-response")
+include(":app", ":core:domain", ":core:storage", ":design-system", ":protection-network", ":protection-visual", ":protection-audio", ":protection-response", ":commitment")

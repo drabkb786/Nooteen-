@@ -9,11 +9,14 @@ import androidx.compose.ui.unit.dp
 import me.nooteen.app.network.*
 import me.nooteen.design.Panel
 import me.nooteen.network.UserRules
+import me.nooteen.app.commitment.*
 
 @Composable
 fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
-    start: () -> Unit, stop: () -> Unit, save: (String,String,Boolean)->Unit, reload: () -> Unit) {
+    start: () -> Unit, stop: () -> Unit, save: (String,String,Boolean,CharArray?)->Unit, reload: () -> Unit,
+    commitment:CommitmentSnapshot?, busy:Boolean, editResult:EditResult?) {
     var consent by remember { mutableStateOf(false) }
+    var confirmStop by remember{mutableStateOf(false)}
     val running=state.phase in setOf(NetworkPhase.STARTING,NetworkPhase.ACTIVE,NetworkPhase.DEGRADED)
     Panel {
         Text(copy(R.string.vpn_title), style=MaterialTheme.typography.titleLarge)
@@ -27,7 +30,7 @@ fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
         Text(copy(R.string.vpn_scope))
         Text(copy(R.string.vpn_local_count)+" "+state.blocked)
         Text(copy(R.string.vpn_forward_count)+" "+state.forwarded)
-        Button(onClick={if(running)stop()else consent=true},enabled=running || (rules!=null && !error),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
+        Button(onClick={if(running){if(commitment?.goal!=null)confirmStop=true else stop()}else consent=true},enabled=running || (rules!=null && !error),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
             Text(copy(if(running)R.string.vpn_stop else R.string.vpn_start))
         }
         if(error){Text(copy(R.string.rule_error),color=MaterialTheme.colorScheme.error)
@@ -38,6 +41,8 @@ fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
         var allowed by remember(rules){mutableStateOf(rules.allowed.sorted().joinToString("\n"))}
         var safe by remember(rules){mutableStateOf(rules.safeSearch)}
         val changed=blocked!=rules.blocked.sorted().joinToString("\n") || allowed!=rules.allowed.sorted().joinToString("\n") || safe!=rules.safeSearch
+        var passwordDialog by remember{mutableStateOf(false)}
+        var password by remember{mutableStateOf("")}
         Panel{
             Text(copy(R.string.rule_title),style=MaterialTheme.typography.titleLarge)
             Text(copy(R.string.rule_intro))
@@ -50,11 +55,23 @@ fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
                 Switch(checked=safe,onCheckedChange={safe=it},enabled=!running)
             }
             Text(copy(R.string.rule_allow_note),color=MaterialTheme.colorScheme.onSurfaceVariant)
-            OutlinedButton(onClick={save(blocked,allowed,safe)},enabled=!running && changed,modifier=Modifier.fillMaxWidth()){
+            OutlinedButton(onClick={if(commitment?.hasCredential==true)passwordDialog=true else save(blocked,allowed,safe,null)},enabled=!running && changed && !busy && commitment!=null,modifier=Modifier.fillMaxWidth()){
                 Text(copy(R.string.rule_save))
             }
+            if(editResult==EditResult.WRONG_SECRET)Text(copy(R.string.commitment_wrong),color=MaterialTheme.colorScheme.error)
+            if(editResult==EditResult.WAIT)Text(copy(R.string.commitment_wait),color=MaterialTheme.colorScheme.error)
+            if(editResult==EditResult.FAILED)Text(copy(R.string.rule_error),color=MaterialTheme.colorScheme.error)
+            if(commitment==null)Text(copy(R.string.commitment_error))
         }
+        if(passwordDialog)AlertDialog(onDismissRequest={password="";passwordDialog=false},title={Text(copy(R.string.commitment_secret))},
+            text={SecretField(password,{password=it},copy(R.string.commitment_secret))},
+            confirmButton={TextButton(onClick={val value=password.toCharArray();password="";passwordDialog=false;save(blocked,allowed,safe,value)},enabled=password.length in 8..64){Text(copy(R.string.confirm))}},
+            dismissButton={TextButton(onClick={password="";passwordDialog=false}){Text(copy(R.string.cancel))}})
     }
+    if(confirmStop)AlertDialog(onDismissRequest={confirmStop=false},title={Text(copy(R.string.commitment_stop_title))},
+        text={Text(copy(R.string.commitment_stop_body))},
+        confirmButton={TextButton(onClick={confirmStop=false;stop()}){Text(copy(R.string.vpn_stop))}},
+        dismissButton={TextButton(onClick={confirmStop=false}){Text(copy(R.string.cancel))}})
     if(consent)AlertDialog(onDismissRequest={consent=false},title={Text(copy(R.string.vpn_consent_title))},
         text={Text(copy(R.string.vpn_consent_body))},
         confirmButton={TextButton(onClick={consent=false;start()}){Text(copy(R.string.confirm))}},
