@@ -12,3 +12,6 @@ See [stabilization report](docs/STABILIZATION-01-09.md). The latest changes requ
 
 ## Packaged offline list
 Before local builds, run `python3 tools/stage_dns_list.py` (or `--source-file` with a previously saved exact pinned source). CI stages the MIT-licensed 61,157-domain list with both raw and normalized SHA-256 checks. No runtime list download or developer server. The UI shows the loaded count; unstaged local builds use the small starter list plus family resolver. List coverage and false-positive rates are not guaranteed.
+
+## Android 9–17 release audit
+Minimum SDK 28; compile/target 36. Runtime tests configured for API 28–37. See [compatibility](docs/ANDROID-COMPATIBILITY.md) and [release gates](docs/PHASE-10.md). 0.10.0 is a development candidate, not a released APK. CI builds unsigned minified artifacts after compatibility gates; no release keys in repository. AI weights still absent.

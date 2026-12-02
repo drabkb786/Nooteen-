@@ -12,6 +12,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <service android:name=".network.DnsShieldService" android:exported="true"
             android:permission="android.permission.BIND_VPN_SERVICE" android:foregroundServiceType="specialUse">

@@ -76,7 +76,7 @@
     <string name="support_step_4">اگر چاہیں تو کسی قابل اعتماد شخص سے بات کریں۔</string>
     <string name="support_note">عمومی فلاحی رہنمائی ہے، طبی علاج نہیں۔</string>
     <string name="settings_error">ترتیبات محفوظ یا لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔</string>
-    <string name="design_version">Nooteen+ · 0.9.0 بحالی نمونہ</string>
+    <string name="design_version">Nooteen+ · 0.10.0 release audit</string>
     <string name="network_only">DNS حفاظت فعال؛ باقی حفاظت محدود</string>
     <string name="vpn_title">DNS حفاظت</string>
     <string name="vpn_start">DNS حفاظت شروع کریں</string>

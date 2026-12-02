@@ -1,4 +1,4 @@
-name: Android stabilization CI
+name: Android compatibility and release audit
 on:
   push:
     branches: [main, "phase/**"]
@@ -96,3 +96,49 @@ jobs:
             **/build/reports/androidTests/
             **/build/outputs/androidTest-results/
           if-no-files-found: ignore
+
+  release-audit:
+    if: github.event_name != 'push'
+    needs: [build, instrumentation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-read-only: true
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;35.0.0"
+      - name: Stage verified domain asset
+        run: python3 tools/stage_dns_list.py
+      - name: Build unsigned minified release APKs and bundles
+        run: gradle --no-daemon :app:lintStandardRelease :app:lintAdvancedRelease :app:assembleStandardRelease :app:assembleAdvancedRelease :app:bundleStandardRelease :app:bundleAdvancedRelease :app:exportReleaseDependencies
+      - name: Known vulnerability audit
+        run: python3 tools/audit_release_dependencies.py app/build/reports/release-audit/maven-runtime.tsv app/build/reports/release-audit/osv.json
+      - name: Inspect APKs, SDK and native alignment
+        run: |
+          set -euo pipefail
+          python3 tools/audit_apk.py --build-tools "$ANDROID_HOME/build-tools/35.0.0" app/build/outputs/apk/*/release/*.apk
+          sha256sum app/build/outputs/apk/*/release/*.apk app/build/outputs/bundle/*Release/*.aab > app/build/reports/release-audit/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-release-candidates
+          path: |
+            app/build/outputs/apk/*/release/*.apk
+            app/build/outputs/bundle/*Release/*.aab
+            app/build/outputs/mapping/*Release/mapping.txt
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-audit-reports
+          path: app/build/reports/
+          if-no-files-found: warn

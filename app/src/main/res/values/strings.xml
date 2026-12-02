@@ -76,7 +76,7 @@
     <string name="support_step_4">If you want, contact a trusted person for support.</string>
     <string name="support_note">General wellbeing guidance, not medical treatment.</string>
     <string name="settings_error">Settings could not be saved or loaded. Please retry.</string>
-    <string name="design_version">Nooteen+ · 0.9.0 recovery preview</string>
+    <string name="design_version">Nooteen+ · 0.10.0 release audit</string>
     <string name="network_only">DNS shield active; other coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">Start DNS shield</string>

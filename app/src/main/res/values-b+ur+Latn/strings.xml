@@ -76,7 +76,7 @@
     <string name="support_step_4">Agar chahein to bharosemand dost se baat karein.</string>
     <string name="support_note">Aam wellbeing guidance hai, medical treatment nahi.</string>
     <string name="settings_error">Settings save ya load nahi ho sakin. Dobara koshish karein.</string>
-    <string name="design_version">Nooteen+ · 0.9.0 recovery preview</string>
+    <string name="design_version">Nooteen+ · 0.10.0 release audit</string>
     <string name="network_only">DNS shield active; baqi coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">DNS shield chalayen</string>

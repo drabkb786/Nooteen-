@@ -12,8 +12,8 @@ android {
         applicationId = "me.nooteen.app"
         minSdk = 28
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.9.0-recovery-preview"
+        versionCode = 10
+        versionName = "0.10.0-release-audit"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     flavorDimensions += "edition"
@@ -64,4 +64,22 @@ dependencies {
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.ui.test)
     debugImplementation(libs.compose.test.manifest)
+}
+
+// Export resolved release runtime modules, including transitives, for an independent advisory check.
+tasks.register("exportReleaseDependencies") {
+    val output = layout.buildDirectory.file("reports/release-audit/maven-runtime.tsv")
+    outputs.file(output)
+    outputs.upToDateWhen { false }
+    doLast {
+        val modules = sortedSetOf<String>()
+        for (name in listOf("standardReleaseRuntimeClasspath", "advancedReleaseRuntimeClasspath")) {
+            configurations.getByName(name).incoming.resolutionResult.allComponents.forEach { component ->
+                val id = component.id as? org.gradle.api.artifacts.component.ModuleComponentIdentifier
+                if (id != null) modules.add("${id.group}:${id.module}\t${id.version}")
+            }
+        }
+        check(modules.isNotEmpty())
+        output.get().asFile.apply { parentFile.mkdirs(); writeText(modules.joinToString("\n", postfix = "\n")) }
+    }
 }
