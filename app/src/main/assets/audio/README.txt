@@ -1,0 +1,1 @@
+No trained audio model shipped. A reviewed build-time artifact must match [1,16000] float32 normalized mono waveform, [1,2] softmax order other/adult-associated acoustic signal, SHA-256 manifest, license and evaluation review. General audio event models are not explicit-content classifiers. WAV format checks are available without weights.

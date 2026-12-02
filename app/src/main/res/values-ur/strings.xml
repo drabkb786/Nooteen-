@@ -33,7 +33,7 @@
     <string name="review">آپ کا انتخاب، آپ کی رازداری</string>
     <string name="review_body">آگے بڑھنے سے پہلے موجودہ ورژن دیکھیں۔</string>
     <string name="local_privacy">ترتیبات اور قواعد مقامی ہیں۔ DNS فعال ہونے پر بتایا گیا ریزالور استعمال ہوتا ہے۔ اختیاری بصری تجزیہ شیئر کیے گئے فریم مقامی طور پر کرتا ہے، انہیں محفوظ نہیں کرتا۔</string>
-    <string name="build_warning">ابتدائی ورژن: DNS کی حفاظت محدود ہے۔ بصری تجزیہ صرف تنبیہ کے لیے ہے اور جانچا ہوا ماڈل درکار ہے؛ آڈیو ابھی دستیاب نہیں۔</string>
+    <string name="build_warning">ابتدائی ورژن: DNS محدود ہے۔ بصری اور آڈیو AI کے لیے جانچے ہوئے ماڈل درکار ہیں۔ صرف منتخب فائلیں جانچی جاتی ہیں؛ خودکار بلاک نہیں۔</string>
     <string name="home_title">ایک نئی شروعات۔</string>
     <string name="self_selected">آپ کی ذاتی بحالی</string>
     <string name="family_selected">خاندانی انٹرفیس کا ابتدائی نمونہ</string>
@@ -49,7 +49,7 @@
     <string name="visual_shield">بصری حفاظت</string>
     <string name="visual_body">اپنی شیئر کردہ ایپ کا اختیاری مقامی تجزیہ، واضح رضامندی کے ساتھ۔ فریم محفوظ نہیں ہوتے اور خودکار بلاک نہیں۔</string>
     <string name="audio_shield">آڈیو حفاظت</string>
-    <string name="audio_body">میڈیا آڈیو کا تجزیہ منصوبے میں شامل ہے۔ ابھی آڈیو کیپچر نہیں۔</string>
+    <string name="audio_body">منتخب WAV فائل کا ابتدائی تجزیہ؛ مسلسل آڈیو یا مائیک کی نگرانی نہیں۔</string>
     <string name="shields_intro">ہر حفاظتی سہولت اپنی اصل دستیابی دکھاتی ہے۔ DNS اور بصری شیئرنگ کے لیے الگ رضامندی ضروری ہے۔</string>
     <string name="support_intro">مشکل کا ایک لمحہ آپ کے اہداف ختم نہیں کرتا۔</string>
     <string name="open_support">سکون کی مشق کھولیں</string>
@@ -66,7 +66,7 @@
     <string name="setup_mode">سیٹ اپ موڈ</string>
     <string name="restart_setup">سیٹ اپ دوبارہ کریں</string>
     <string name="reset_body">صرف منتخب سیٹ اپ موڈ صاف ہوگا۔ تھیم اور زبان برقرار رہیں گے۔</string>
-    <string name="privacy_body">ظاہری ترتیبات اور انکرپٹڈ قواعد مقامی ہیں۔ DNS فلٹرنگ میں اجازت یافتہ سوالات TLS سے Cloudflare Families کو جاتے ہیں۔ اختیاری بصری سیشن واضح رضامندی سے شیئر کیے گئے فریم صرف میموری میں استعمال کرتا ہے۔ تصاویر، آڈیو، سرور، اکاؤنٹ، ہسٹری یا ساتھی سے شیئرنگ نہیں۔ سیشن کسی بھی وقت بند کریں؛ ڈیٹا صاف کرنے سے ترتیبات حذف ہو جاتی ہیں۔</string>
+    <string name="privacy_body">ترتیبات اور انکرپٹڈ قواعد مقامی ہیں۔ DNS فعال ہونے پر Cloudflare Families استعمال ہوتا ہے۔ اختیاری بصری شیئرنگ اور منتخب WAV کی مقامی جانچ ہوتی ہے؛ خام میڈیا محفوظ نہیں ہوتا۔ مائیک، مسلسل آڈیو ریکارڈنگ، ساتھی کو رپورٹ، اکاؤنٹ یا سرور نہیں۔ کسی بھی وقت روکیں۔</string>
     <string name="help_body">DNS کا ابتدائی ورژن ہر براؤزر یا کنکشن کو شامل نہیں کرتا۔ کنکشن میں مسئلہ ہو تو حفاظت یا اینڈرائیڈ ترتیبات سے VPN بند کریں۔ ہنگامی کال اور ڈیوائس کنٹرول دستیاب ہیں۔</string>
     <string name="commitment_body">رضاکارانہ عزم اور منظوری آئندہ سہولت ہیں۔ ابھی کوئی لاک، ٹائمر یا ان انسٹال کی پابندی فعال نہیں۔</string>
     <string name="partner_body">ساتھی کی جوڑی بنانا منصوبے میں شامل ہے۔ ابھی کوئی نمبر یا ساتھی کی معلومات جمع نہیں ہوتیں اور پیغام نہیں بھیجا جاتا۔</string>
@@ -76,7 +76,7 @@
     <string name="support_step_4">اگر چاہیں تو کسی قابل اعتماد شخص سے بات کریں۔</string>
     <string name="support_note">عمومی فلاحی رہنمائی ہے، طبی علاج نہیں۔</string>
     <string name="settings_error">ترتیبات محفوظ یا لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔</string>
-    <string name="design_version">Nooteen+ · 0.4.0 بصری نمونہ</string>
+    <string name="design_version">Nooteen+ · 0.5.0 آڈیو نمونہ</string>
     <string name="network_only">DNS حفاظت فعال؛ باقی حفاظت محدود</string>
     <string name="vpn_title">DNS حفاظت</string>
     <string name="vpn_start">DNS حفاظت شروع کریں</string>
@@ -115,4 +115,21 @@
     <string name="visual_notification_title">Nooteen+ بصری سیشن</string>
     <string name="visual_notification_body">شیئر کردہ ایپ کا مقامی تجزیہ جاری ہے۔ جائزہ لیں یا روکیں۔</string>
     <string name="visual_notification_advisory">مختصر وقفہ لینے پر غور کریں۔ مدد کے لیے Nooteen+ کھولیں۔</string>
+    <string name="audio_title">آڈیو حفاظت کا نمونہ</string>
+    <string name="audio_model_ready">پیک شدہ ماڈل موجود ہے؛ استعمال پر جانچ ضروری ہے۔</string>
+    <string name="audio_model_missing">تربیت یافتہ آڈیو ماڈل شامل نہیں۔ صرف WAV فارمیٹ کی جانچ۔</string>
+    <string name="audio_scope">مقامی PCM16 WAV منتخب کریں (16، 32 یا 48 kHz، مونو یا سٹیریو)۔ تیس سیکنڈ تک مقامی جانچ؛ براہ راست سماعت نہیں۔</string>
+    <string name="audio_self_only">صرف بالغ افراد کا رضاکارانہ ذاتی استعمال۔</string>
+    <string name="audio_idle">کوئی فائل منتخب نہیں۔</string>
+    <string name="audio_checking">منتخب فائل کی جانچ ہو رہی ہے…</string>
+    <string name="audio_format_checked">فارمیٹ جانچا گیا۔ AI درجہ بندی نہیں ہوئی۔</string>
+    <string name="audio_no_signal">قابل استعمال ماڈل سگنل نہیں۔ نتیجہ غیر واضح۔</string>
+    <string name="audio_advisory">مسلسل صوتی سگنل؛ وقفہ لینے پر غور کریں۔ نامناسب مواد کا ثبوت نہیں۔</string>
+    <string name="audio_no_advisory">جانچے گئے حصے میں تنبیہ نہیں۔ محفوظ مواد کی تصدیق نہیں۔</string>
+    <string name="audio_error">فائل یا ماڈل کی جانچ نہیں ہو سکی۔ معاون WAV استعمال کریں۔</string>
+    <string name="audio_seconds">جانچے گئے مکمل سیکنڈ:</string>
+    <string name="audio_partial">صرف جزوی جانچ؛ باقی آڈیو کا تجزیہ نہیں ہوا۔</string>
+    <string name="audio_choose">آڈیو فائل منتخب کریں</string>
+    <string name="audio_cancel">جانچ منسوخ کریں</string>
+    <string name="audio_consent">صرف اپنا مقامی میڈیا منتخب کریں۔ نجی کال، گفتگو یا دوسروں کی ریکارڈنگ منتخب نہ کریں۔ ایپ فائل کاپی، مائیک یا آڈیو اپ لوڈ نہیں کرتی۔ فائل فراہم کنندہ اپنا نیٹ ورک استعمال کر سکتا ہے۔ ایپ چھوڑنے پر نتیجہ ختم ہوگا۔</string>
 </resources>

@@ -33,7 +33,7 @@
     <string name="review">Your choice, your privacy</string>
     <string name="review_body">Review the current build before continuing.</string>
     <string name="local_privacy">Local preferences and rules. DNS uses the disclosed resolver when enabled. Optional visual preview processes shared frames locally without saving them.</string>
-    <string name="build_warning">Preview build: DNS has limited coverage. Visual analysis is advisory only and requires a reviewed model; audio is not implemented.</string>
+    <string name="build_warning">Preview: DNS coverage is limited. Visual and audio AI need reviewed models. Audio only checks selected files; no automatic blocking.</string>
     <string name="home_title">A fresh start.</string>
     <string name="self_selected">Your self-recovery space</string>
     <string name="family_selected">Family interface preview</string>
@@ -49,7 +49,7 @@
     <string name="visual_shield">Visual shield</string>
     <string name="visual_body">Optional local visual analysis for your own shared app, with explicit consent. No saved frames or automatic blocking.</string>
     <string name="audio_shield">Audio shield</string>
-    <string name="audio_body">Supported media audio analysis is planned. No audio is captured now.</string>
+    <string name="audio_body">Selected WAV file analysis preview; no continuous playback or microphone monitoring.</string>
     <string name="shields_intro">Each shield reports actual availability. DNS and optional visual sharing require separate consent.</string>
     <string name="support_intro">A moment of difficulty does not erase your goals.</string>
     <string name="open_support">Open a grounding exercise</string>
@@ -66,7 +66,7 @@
     <string name="setup_mode">Setup mode</string>
     <string name="restart_setup">Restart onboarding</string>
     <string name="reset_body">Clears only the selected setup mode. Your appearance and language remain unchanged.</string>
-    <string name="privacy_body">Local display settings and encrypted rules. During DNS filtering, allowed questions go to Cloudflare Families over TLS. Optional visual sessions process explicitly shared screen frames in memory only. No saved images, audio, developer backend, account, browsing history, or partner sharing. Stop sessions anytime; clear app data to remove settings.</string>
+    <string name="privacy_body">Local settings and encrypted rules. DNS uses Cloudflare Families when enabled. Optional visual sharing and selected WAV checks process data locally without saving raw media. No microphone, continuous audio capture, partner reports, account or developer backend. Stop anytime.</string>
     <string name="help_body">DNS preview does not cover every browser or connection. Stop the VPN in Shields or Android settings if it interferes with connectivity. Emergency calls and device controls remain available.</string>
     <string name="commitment_body">Voluntary commitments and approval features are planned. No lock, timer or uninstall restriction is enabled.</string>
     <string name="partner_body">Partner pairing is planned. No phone number or partner information is collected, and no messages are sent.</string>
@@ -76,7 +76,7 @@
     <string name="support_step_4">If you want, contact a trusted person for support.</string>
     <string name="support_note">General wellbeing guidance, not medical treatment.</string>
     <string name="settings_error">Settings could not be saved or loaded. Please retry.</string>
-    <string name="design_version">Nooteen+ · 0.4.0 visual preview</string>
+    <string name="design_version">Nooteen+ · 0.5.0 audio preview</string>
     <string name="network_only">DNS shield active; other coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">Start DNS shield</string>
@@ -115,4 +115,21 @@
     <string name="visual_notification_title">Nooteen+ visual session</string>
     <string name="visual_notification_body">Shared app is being analyzed locally. Tap to review or stop.</string>
     <string name="visual_notification_advisory">Consider taking a short break. Open Nooteen+ for support.</string>
+    <string name="audio_title">Audio Shield preview</string>
+    <string name="audio_model_ready">Packaged model found; verification required on use.</string>
+    <string name="audio_model_missing">No trained audio model included. WAV format check only.</string>
+    <string name="audio_scope">Choose a local PCM16 WAV (16, 32 or 48 kHz; mono or stereo). Checks up to 30 seconds, locally. No live listening.</string>
+    <string name="audio_self_only">Voluntary adult self-use only.</string>
+    <string name="audio_idle">No file selected.</string>
+    <string name="audio_checking">Checking selected file…</string>
+    <string name="audio_format_checked">Format checked. No AI classification performed.</string>
+    <string name="audio_no_signal">No usable model signal. Inconclusive.</string>
+    <string name="audio_advisory">Repeated acoustic signal; consider a short break. Not proof of explicit content.</string>
+    <string name="audio_no_advisory">No advisory triggered in the checked portion. This does not certify safe content.</string>
+    <string name="audio_error">Unable to check this file or model. Use a supported WAV.</string>
+    <string name="audio_seconds">Complete seconds checked:</string>
+    <string name="audio_partial">Partial check only; remaining audio not analyzed.</string>
+    <string name="audio_choose">Choose audio file</string>
+    <string name="audio_cancel">Cancel check</string>
+    <string name="audio_consent">Select only your own local media. Do not select private calls, conversations or other people\'s recordings. No file copy, microphone, or audio upload by Nooteen+. A document provider may have its own network behavior. Results disappear when you leave the app.</string>
 </resources>

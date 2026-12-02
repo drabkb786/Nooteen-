@@ -3,3 +3,6 @@ Nooteen+ stores display preferences, setup choice and encrypted custom domain ru
 
 ## Optional visual preview
 Only for voluntary adult self-use, with visible Android screen-sharing consent and notification. A reviewed model is not included in the preview, so screen analysis is disabled by default. If a reviewed model is packaged, shared frames are processed in temporary memory only, not saved, sent or shared. Select only an app window you own/use; avoid sensitive screens. Android may offer full-screen sharing, which this app cannot reliably distinguish. Session ends after ten minutes, screen off or explicit stop. No audio capture, partner reports or hidden monitoring. Model output is advisory, not a diagnosis or guaranteed filtering.
+
+## Optional audio file check
+Only user-selected media in adult self-use mode. No microphone or playback capture permission. File streamed in memory, no copy or persistent access; format check works without model. Audio classification requires reviewed packaged weights, not shipped. No raw audio or filename retained or sent, no partner reporting. Provider may use its own network. Results cleared when activity stops. No automatic device lock or browser closure.

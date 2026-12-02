@@ -1,6 +1,9 @@
 package me.nooteen.app
 
 import android.os.Bundle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Job
+import me.nooteen.app.audio.*
 import android.os.Build
 import android.Manifest
 import android.content.pm.PackageManager
@@ -117,6 +120,29 @@ class MainActivity : ComponentActivity() {
         catch(_:Exception){VisualRuntime.phase(VisualPhase.ERROR)}
     }
     private fun stopVisual(){stopService(Intent(this,VisualSessionService::class.java))}
+    private val audioState=MutableStateFlow(AudioSnapshot())
+    private var audioJob:Job?=null
+    private val audioPicker=registerForActivityResult(ActivityResultContracts.StartActivityForResult()){ result ->
+        val uri=result.data?.data
+        if(result.resultCode==Activity.RESULT_OK && uri!=null && vm.state.value.preferences?.mode==SetupMode.SELF){
+            cancelAudio()
+            audioState.value=AudioSnapshot(AudioPhase.CHECKING)
+            audioJob=lifecycleScope.launch {
+                try{audioState.value=AudioFileCheck.run(this@MainActivity,uri)}
+                catch(e:CancellationException){throw e}
+                catch(_:Exception){audioState.value=AudioSnapshot(AudioPhase.ERROR)}
+                catch(_:LinkageError){audioState.value=AudioSnapshot(AudioPhase.ERROR)}
+            }
+        }
+    }
+    private fun chooseAudio(){
+        if(vm.state.value.preferences?.mode!=SetupMode.SELF)return
+        try{audioPicker.launch(Intent(Intent.ACTION_GET_CONTENT).setType("audio/*")
+            .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_LOCAL_ONLY,true))}
+        catch(_:Exception){audioState.value=AudioSnapshot(AudioPhase.ERROR)}
+    }
+    private fun cancelAudio(){audioJob?.cancel();audioJob=null;audioState.value=AudioSnapshot()}
+    override fun onStop(){cancelAudio();super.onStop()}
     private fun startShield(){
         try{startForegroundService(Intent(this,DnsShieldService::class.java).setAction(DnsShieldService.START))}
         catch(_:Exception){NetworkRuntime.phase(NetworkPhase.ERROR)}
@@ -135,8 +161,10 @@ class MainActivity : ComponentActivity() {
             val rules by vm.rules.collectAsStateWithLifecycle()
             val ruleError by vm.ruleError.collectAsStateWithLifecycle()
             val visual by VisualRuntime.state.collectAsStateWithLifecycle()
+            val audio by audioState.collectAsStateWithLifecycle()
+            val hasAudioModel=remember{LocalAudioModel.packaged(this)}
             val hasVisualModel=remember{Build.VERSION.SDK_INT>=34 && LocalVisualModel.packaged(this)}
-            val shields = vm.shields.map { if(it.shield==Shield.VISUAL)it.copy(state=when {
+            val shields = vm.shields.map { if(it.shield==Shield.AUDIO)it.copy(state=ShieldState.UNAVAILABLE) else if(it.shield==Shield.VISUAL)it.copy(state=when {
                 !hasVisualModel || state.preferences?.mode!=SetupMode.SELF -> ShieldState.UNAVAILABLE
                 visual.phase==VisualPhase.ANALYZING -> ShieldState.ACTIVE
                 visual.phase==VisualPhase.ERROR -> ShieldState.ERROR
@@ -163,9 +191,10 @@ class MainActivity : ComponentActivity() {
             NooteenTheme(dark) {
                 LocalizedUi(prefs?.language ?: UiLanguage.ENGLISH) {
                     NooteenRoot(state, shields, vm::changeAppearance, vm::changeLanguage,
-                        vm::completeSetup, { stopShield(); stopVisual(); vm.resetSetup() }, vm::retry,
+                        vm::completeSetup, { stopShield(); stopVisual(); cancelAudio(); vm.resetSetup() }, vm::retry,
                         networkControls = { NetworkControls(network,rules,ruleError,::requestShield,::stopShield,vm::saveRules,vm::loadRules) },
-                        visualControls={VisualControls(visual,hasVisualModel,prefs?.mode==SetupMode.SELF,::requestVisual,::stopVisual)})
+                        visualControls={VisualControls(visual,hasVisualModel,prefs?.mode==SetupMode.SELF,::requestVisual,::stopVisual)},
+                        audioControls={AudioControls(audio,hasAudioModel,prefs?.mode==SetupMode.SELF,::chooseAudio,::cancelAudio)})
                 }
             }
         }

@@ -12,8 +12,8 @@ android {
         applicationId = "me.nooteen.app"
         minSdk = 29
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.4.0-visual-preview"
+        versionCode = 5
+        versionName = "0.5.0-audio-preview"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     flavorDimensions += "edition"
@@ -39,6 +39,7 @@ dependencies {
     implementation(project(":design-system"))
     implementation(project(":protection-network"))
     implementation(project(":protection-visual"))
+    implementation(project(":protection-audio"))
     implementation("com.google.ai.edge.litert:litert:1.4.1")
     implementation("com.google.ai.edge.litert:litert-api:1.4.1")
     implementation(platform(libs.compose.bom))

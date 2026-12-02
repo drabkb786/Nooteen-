@@ -33,7 +33,7 @@
     <string name="review">Aapki choice, aapki privacy</string>
     <string name="review_body">Aage barhne se pehle current build dekhein.</string>
     <string name="local_privacy">Settings aur rules local hain. DNS enabled ho to disclosed resolver use hota hai. Optional visual preview shared frames locally process karta hai, save nahi.</string>
-    <string name="build_warning">Preview build: DNS ki coverage limited hai. Visual analysis sirf warning ke liye hai aur reviewed model chahiye; audio abhi nahi.</string>
+    <string name="build_warning">Preview: DNS limited hai. Visual aur audio AI ko reviewed models chahiye. Audio sirf selected files check karta hai; automatic blocking nahi.</string>
     <string name="home_title">Nayi shuruaat.</string>
     <string name="self_selected">Aapki recovery ki jagah</string>
     <string name="family_selected">Family interface preview</string>
@@ -49,7 +49,7 @@
     <string name="visual_shield">Visual shield</string>
     <string name="visual_body">Apni shared app ka optional local analysis, consent ke sath. Frames save ya automatic blocking nahi.</string>
     <string name="audio_shield">Audio shield</string>
-    <string name="audio_body">Supported media audio analysis planned hai. Abhi audio capture nahi.</string>
+    <string name="audio_body">Selected WAV file analysis preview; continuous playback ya mic monitoring nahi.</string>
     <string name="shields_intro">Har shield asal availability dikhati hai. DNS aur visual sharing ki alag consent chahiye.</string>
     <string name="support_intro">Mushkil ka aik lamha aapke goals khatam nahi karta.</string>
     <string name="open_support">Aik support exercise kholein</string>
@@ -66,7 +66,7 @@
     <string name="setup_mode">Setup mode</string>
     <string name="restart_setup">Setup dobara karein</string>
     <string name="reset_body">Sirf setup mode reset hoga. Theme aur zabaan wahi rahengi.</string>
-    <string name="privacy_body">Display settings aur encrypted rules local. DNS filtering mein allowed queries TLS se Cloudflare Families ko jati hain. Optional visual session consent se shared screen frames RAM mein process karta hai. Images, audio, backend, account, history ya partner sharing nahi. Session kabhi bhi band karein; data clear se settings hat jati hain.</string>
+    <string name="privacy_body">Settings aur encrypted rules local. DNS enabled ho to Cloudflare Families use hota hai. Optional visual sharing aur selected WAV checks locally process hote hain; raw media save nahi. Mic, continuous audio capture, partner reports, account ya backend nahi. Kabhi bhi band karein.</string>
     <string name="help_body">DNS preview har browser ya connection cover nahi karta. Connectivity issue ho to Shields ya Android settings se VPN band karein. Emergency calls aur device controls available hain.</string>
     <string name="commitment_body">Voluntary commitment aur approval future mein honge. Abhi lock, timer ya uninstall restriction nahi.</string>
     <string name="partner_body">Partner pairing planned hai. Abhi number ya partner information collect nahi hoti aur message nahi jata.</string>
@@ -76,7 +76,7 @@
     <string name="support_step_4">Agar chahein to bharosemand dost se baat karein.</string>
     <string name="support_note">Aam wellbeing guidance hai, medical treatment nahi.</string>
     <string name="settings_error">Settings save ya load nahi ho sakin. Dobara koshish karein.</string>
-    <string name="design_version">Nooteen+ · 0.4.0 visual preview</string>
+    <string name="design_version">Nooteen+ · 0.5.0 audio preview</string>
     <string name="network_only">DNS shield active; baqi coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">DNS shield chalayen</string>
@@ -115,4 +115,21 @@
     <string name="visual_notification_title">Nooteen+ visual session</string>
     <string name="visual_notification_body">Shared app locally analyze ho rahi hai. Review ya stop karein.</string>
     <string name="visual_notification_advisory">Kuch dair ka break lein. Support ke liye Nooteen+ kholein.</string>
+    <string name="audio_title">Audio Shield preview</string>
+    <string name="audio_model_ready">Packaged model mila; use par verification hogi.</string>
+    <string name="audio_model_missing">Trained audio model nahi hai. Sirf WAV format check.</string>
+    <string name="audio_scope">Local PCM16 WAV chunain (16, 32 ya 48 kHz; mono/stereo). Sirf 30 seconds tak local check. Live listening nahi.</string>
+    <string name="audio_self_only">Sirf voluntary adult self-use.</string>
+    <string name="audio_idle">Koi file select nahi.</string>
+    <string name="audio_checking">Selected file check ho rahi hai…</string>
+    <string name="audio_format_checked">Format check hua. AI classification nahi hui.</string>
+    <string name="audio_no_signal">Usable model signal nahi. Nateeja unclear.</string>
+    <string name="audio_advisory">Repeated acoustic signal; break lene par ghour karein. Explicit content ka proof nahi.</string>
+    <string name="audio_no_advisory">Checked portion mein warning nahi. Is se safe content confirm nahi hota.</string>
+    <string name="audio_error">File ya model check nahi ho saka. Supported WAV use karein.</string>
+    <string name="audio_seconds">Seconds check hue:</string>
+    <string name="audio_partial">Sirf partial check; baqi audio analyze nahi hui.</string>
+    <string name="audio_choose">Audio file chunain</string>
+    <string name="audio_cancel">Check cancel karein</string>
+    <string name="audio_consent">Sirf apna local media chunain. Private calls, conversations ya doosron ki recordings nahi. Nooteen+ file copy, mic ya audio upload nahi karta. File provider ka apna network behavior ho sakta hai. App se jane par result mit jata hai.</string>
 </resources>
