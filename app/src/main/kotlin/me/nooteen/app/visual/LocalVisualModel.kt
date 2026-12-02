@@ -12,7 +12,6 @@ import java.security.MessageDigest
 import me.nooteen.visual.VisualDecision
 import me.nooteen.visual.VisualVerdict
 
-/** A reviewed, build-time packaged model only. Never imports a runtime downloaded model. */
 internal class LocalVisualModel private constructor(private val engine: Interpreter,
     private val modelBytes: ByteBuffer) : AutoCloseable {
     private val input=ByteBuffer.allocateDirect(SIDE*SIDE*3*4).order(ByteOrder.nativeOrder())
@@ -41,7 +40,6 @@ internal class LocalVisualModel private constructor(private val engine: Interpre
                 low=minOf(low,r,g,b); high=maxOf(high,r,g,b)
                 input.putFloat(r/255f);input.putFloat(g/255f);input.putFloat(b/255f)
             }
-            // Uniform/blank frames may be protected content. Never treat them as safe evidence.
             if(high-low<3) return VisualVerdict.INVALID
             input.rewind()
             engine.run(input,output)

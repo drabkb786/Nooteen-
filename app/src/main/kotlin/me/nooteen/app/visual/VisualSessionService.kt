@@ -17,7 +17,6 @@ import me.nooteen.app.R
 import me.nooteen.visual.TemporalGate
 import me.nooteen.visual.VisualVerdict
 
-/** Consent-based, time-limited local visual analysis. */
 class VisualSessionService : Service() {
     private val main=Handler(Looper.getMainLooper())
     private val workerThread=HandlerThread("nooteen-visual")
@@ -28,7 +27,6 @@ class VisualSessionService : Service() {
     private var projection:MediaProjection?=null
     private var display:VirtualDisplay?=null
     private var reader:ImageReader?=null
-    // Model is created and closed on the worker thread only.
     private var model:LocalVisualModel?=null
     private var lastSample=-1L
     private var gate=TemporalGate()
@@ -78,7 +76,6 @@ class VisualSessionService : Service() {
         VisualRuntime.start()
         main.postDelayed(expiry,10*60*1000L)
         main.postDelayed(heartbeat,2000)
-        // Validate the model before starting capture.
         worker.post{
             try{
                 model=LocalVisualModel.open(this)

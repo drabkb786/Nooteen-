@@ -1,7 +1,4 @@
 #!/usr/bin/env python3
-"""Check resolved Maven runtime coordinates against the public OSV database.
-No device/user data is sent. Any advisory or incomplete query blocks the audit.
-This is not a full security or license assessment."""
 import argparse
 import json
 import pathlib

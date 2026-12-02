@@ -17,7 +17,6 @@ object DnsWire {
                 return Question(labels.joinToString(".").lowercase(Locale.ROOT), u16(b,p), u16(b,p+2), p+4)
             }
             if (n > 63 || p+n > b.size || p+n-12 > 254) return null
-            // Only printable DNS labels; underscores are legitimate service labels.
             if ((p until p+n).any { (b[it].toInt() and 255) !in 33..126 || b[it] == '.'.code.toByte() }) return null
             labels.add(String(b,p,n,Charsets.US_ASCII)); p += n
         }
@@ -44,7 +43,6 @@ object DnsWire {
     fun failure(query: ByteArray, q: Question) = local(query,q,2)
     fun truncated(query: ByteArray, q: Question) = local(query,q,0,truncated=true)
     fun safeSearch(query: ByteArray, q: Question): ByteArray {
-        // Google's documented SafeSearch IPv4 VIP. Other types return no data for selected hosts.
         if (q.type != 1 || q.klass != 1) return local(query,q,0)
         val head = local(query,q,0,answers=1)
         return head + byteArrayOf(0xC0.toByte(), 12, 0,1, 0,1, 0,0,0,60, 0,4,

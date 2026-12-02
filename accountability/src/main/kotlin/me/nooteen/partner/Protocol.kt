@@ -34,7 +34,6 @@ object Protocol {
     fun keyToken(key:PublicKey):String="N8K1."+b64(key.encoded)
     fun fingerprint(key:PublicKey):String=b64(hash(key.encoded))
     fun fingerprint(token:String):String=fingerprint(publicKey(token))
-    // The random nonce salts the rule digest. The request contains no actual domains.
     private fun digest(nonce:ByteArray,blocked:String,allowed:String,safe:Boolean):String {
         require(blocked.length<=16384 && allowed.length<=16384)
         val buffer=ByteArrayOutputStream()
@@ -76,7 +75,6 @@ object Protocol {
     }catch(_:Exception){false}
 }
 
-/** One request in RAM, monotonic expiry; consume before execution, even if the subsequent write fails. */
 class PendingApproval {
     private var request:Protocol.Request?=null
     private var created=0L

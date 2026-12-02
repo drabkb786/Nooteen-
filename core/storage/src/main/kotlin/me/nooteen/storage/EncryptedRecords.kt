@@ -30,7 +30,6 @@ abstract class LocalDatabase : RoomDatabase() {
     }
 }
 
-/** Versioned AES-GCM envelope. IDs must be opaque, non-sensitive, caller-owned identifiers. */
 class RecordCipher(private val alias: String = "nooteen.record.aes.v1") {
     private fun existingKey(): SecretKey? =
         (KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.getKey(alias, null) as? SecretKey)

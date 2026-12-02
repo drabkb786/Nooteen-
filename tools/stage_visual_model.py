@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Stage a separately reviewed local TFLite artifact. No download or automatic trust."""
 import argparse
 import hashlib
 import json

@@ -2,7 +2,6 @@ package me.nooteen.visual
 
 enum class VisualVerdict { LOW_SIGNAL, UNCERTAIN, HIGH_SIGNAL, INVALID }
 
-/** Validates five-class softmax output in the documented model class order. */
 object VisualDecision {
     fun classify(scores: FloatArray): VisualVerdict {
         if (scores.size != 5 || scores.any { !it.isFinite() || it !in 0f..1f } ||
@@ -17,7 +16,6 @@ object VisualDecision {
     }
 }
 
-/** Conservative advisory trigger. No irreversible enforcement. Times use elapsedRealtime. */
 class TemporalGate {
     private var consecutive = 0
     private var previous = -1L

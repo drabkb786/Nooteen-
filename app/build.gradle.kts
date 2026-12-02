@@ -66,7 +66,6 @@ dependencies {
     debugImplementation(libs.compose.test.manifest)
 }
 
-// Export resolved release runtime modules, including transitives, for an independent advisory check.
 tasks.register("exportReleaseDependencies") {
     val output = layout.buildDirectory.file("reports/release-audit/maven-runtime.tsv")
     outputs.file(output)

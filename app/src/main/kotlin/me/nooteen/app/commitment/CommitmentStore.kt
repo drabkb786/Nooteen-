@@ -67,11 +67,9 @@ class CommitmentStore @Inject constructor(private val records:PrivateRecordStore
             try{write(r);gate.reset();r.snapshot()}finally{r.clear()}
         }finally{old.clear()}
     }}
-    // Always available owner-directed recovery, independent of password or clock.
     suspend fun end():CommitmentSnapshot=withContext(Dispatchers.IO){mutex.withLock{
         records.delete(key);gate.reset();CommitmentSnapshot()
     }}
-    // All in-app rule edits call this gate, including edits submitted from stale UI.
     suspend fun authorizeEdit(secret:CharArray?,approval:(suspend ()->Boolean)?=null,action:suspend ()->Unit):EditResult=withContext(Dispatchers.IO){mutex.withLock{
         val r=read()
         try{

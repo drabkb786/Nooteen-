@@ -12,13 +12,11 @@ import java.util.concurrent.atomic.AtomicReference
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
 
-/** DNS over TLS; no plaintext fallback, hostname and CA verification are mandatory. */
 internal class FamilyResolver(private val vpn: VpnService) : AutoCloseable {
     private val current=AtomicReference<Socket?>(null)
     @Volatile private var closed=false
     private val host="family.cloudflare-dns.com"
     private val endpoints=listOf("1.1.1.3","1.0.0.3","2606:4700:4700::1113","2606:4700:4700::1003")
-    // Single worker owns the TLS stream. Reuse a live connection; retry on link changes.
     @Volatile private var tls: SSLSocket?=null
     private var retryAfter=0L
     private fun exchange(socket: SSLSocket, query: ByteArray): ByteArray {
@@ -37,7 +35,6 @@ internal class FamilyResolver(private val vpn: VpnService) : AutoCloseable {
         tls?.let { existing ->
             try{return exchange(existing,query)}catch(_:Exception){disconnect()}
         }
-        // Bound connection time per candidate. No query names or payloads are logged.
         for(ip in endpoints){
             if(closed)return null
             try {

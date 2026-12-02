@@ -8,7 +8,6 @@ object AudioDecision {
         require(samples.size==WaveReader.WINDOW && samples.all{it.isFinite() && it in -1f..1f})
         return sqrt(samples.sumOf{(it*it).toDouble()}/samples.size)<0.003
     }
-    /** Custom reviewed binary classifier: [other, adult-associated acoustic signal]. Not a diagnosis. */
     fun classify(scores:FloatArray):AudioSignal {
         if(scores.size!=2 || scores.any{!it.isFinite() || it !in 0f..1f} ||
             scores.sum() !in 0.98f..1.02f)return AudioSignal.INVALID
@@ -27,7 +26,6 @@ class AudioGate {
         consecutive=0;return true
     }
 }
-/** Combines only time-aligned signals from the same media; not connected to screen sessions. */
 enum class CombinedAdvisory { NONE, REVIEW, SUPPORT }
 object EvidenceFusion {
     fun decide(sameSelectedMedia:Boolean, audioHigh:Boolean, visualHigh:Boolean,

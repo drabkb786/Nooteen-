@@ -3,7 +3,6 @@ package me.nooteen.audio
 import java.io.InputStream
 import java.io.EOFException
 
-/** Strict bounded PCM WAV parser. No compressed audio, metadata persistence, or capture. */
 object WaveReader {
     const val RATE = 16000
     const val WINDOW = 16000
@@ -56,7 +55,6 @@ object WaveReader {
                         repeat(count){
                             check();read(input,raw)
                             for(i in window.indices){
-                                // Area-weighted box average for integer and fractional ratios.
                                 val from=i.toLong()*rate; val to=(i+1L)*rate
                                 val first=(from/RATE).toInt(); val last=((to-1)/RATE).toInt()
                                 var weighted=0L

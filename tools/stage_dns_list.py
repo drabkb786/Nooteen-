@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Stage a pinned, integrity-checked MIT-licensed adult domain list. Build time only."""
 import argparse
 import hashlib
 import pathlib

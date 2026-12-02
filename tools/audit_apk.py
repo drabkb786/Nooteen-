@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Inspect release APK metadata, 16 KiB native alignment and bundled domain data.
-Requires Android SDK build-tools 35+ and readelf. Not an install/runtime test."""
 import argparse
 import hashlib
 import pathlib
@@ -38,7 +36,6 @@ def audit(apk,tools):
             loads=[line.split() for line in segments.splitlines() if line.strip().startswith("LOAD ")]
             if not loads:
                 raise ValueError("No ELF load segments: "+entry)
-            # 64-bit Android libraries are required to support 16 KiB page sizes.
             if entry.split("/")[1] in ("arm64-v8a","x86_64") and any(int(line[-1],0)<16384 for line in loads):
                 raise ValueError("16 KiB ELF alignment failure: "+entry)
         print(f"{apk.name}: {len(native)} native libraries checked; {apk.stat().st_size} bytes")

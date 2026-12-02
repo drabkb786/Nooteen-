@@ -9,6 +9,5 @@ local.properties
 *.aab
 .env
 
-# Generated from integrity-pinned upstream list by tools/stage_dns_list.py
 /app/src/main/assets/network/adult-domains.txt
 /app/src/main/assets/network/adult-domains.tmp

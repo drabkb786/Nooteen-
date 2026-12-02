@@ -48,7 +48,6 @@ object RecoveryStats{
 }
 enum class Exercise { GROUNDING, URGE, VALUES, RESET, SLEEP }
 object Coach{
-    // Suggestions, never medical diagnoses or proof of a lapse.
     fun suggest(entry:CheckIn?):Exercise=when{
         entry?.outcome==DayOutcome.SETBACK -> Exercise.RESET
         (entry?.urge ?: 0)>=4 -> Exercise.URGE

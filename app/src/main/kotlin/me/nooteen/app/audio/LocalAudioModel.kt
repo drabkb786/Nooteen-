@@ -9,7 +9,6 @@ import java.nio.ByteOrder
 import java.security.MessageDigest
 import me.nooteen.audio.*
 
-/** Validates and executes a packaged waveform classifier. */
 internal class LocalAudioModel private constructor(private val engine:Interpreter,
     private val model:ByteBuffer):AutoCloseable {
     private val input=ByteBuffer.allocateDirect(WaveReader.WINDOW*4).order(ByteOrder.nativeOrder())

@@ -280,7 +280,6 @@ class MainActivity : ComponentActivity() {
     private fun stopShield(){stopService(Intent(this,DnsShieldService::class.java))}
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Protect Nooteen+ private UI only; does not affect system controls or other apps.
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         enableEdgeToEdge()
         setContent {

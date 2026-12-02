@@ -106,7 +106,6 @@ fun NooteenRoot(
                         }
                     ) { insets ->
                         Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
-                            // Finite state transition; Compose honors platform animator duration scale.
                             AnimatedContent(targetState = page, label = "page") { selected ->
                                 key(selected) {
                                     Column(Modifier.widthIn(max = 720.dp).fillMaxWidth()

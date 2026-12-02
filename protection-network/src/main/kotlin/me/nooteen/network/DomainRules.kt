@@ -35,7 +35,6 @@ object DomainNames {
 data class UserRules(val blocked: Set<String> = emptySet(), val allowed: Set<String> = emptySet(), val safeSearch: Boolean = true)
 enum class RuleDecision { BLOCK, SAFE_SEARCH, FORWARD }
 class DomainRules(private val custom: UserRules, private val bundled:Set<String> = emptySet()) {
-    // Fallback rules when the packaged list is unavailable.
     private val starter = setOf("pornhub.com", "xvideos.com", "xnxx.com", "redtube.com",
         "youporn.com", "xhamster.com", "tube8.com", "spankbang.com", "youjizz.com", "tnaflix.com")
     private val google = setOf("google.com", "www.google.com", "google.com.pk", "www.google.com.pk",

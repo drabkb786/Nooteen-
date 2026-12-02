@@ -9,7 +9,6 @@ enum class GoalLength(val days:Int) { WEEK(7), MONTH(30), QUARTER(90), HALF_YEAR
 data class Goal(val startedWall:Long,val startedElapsed:Long,val boot:Int,val length:GoalLength) {
     init { require(startedWall>=0 && startedElapsed>=0 && boot>=-1) }
     val durationMs:Long get()=length.days*86400000L
-    // Goal tracking only, not an access-control deadline. Reboot fallback is explicitly approximate.
     fun remaining(nowWall:Long,nowElapsed:Long,nowBoot:Int):Long {
         val elapsed=if(boot>=0 && nowBoot==boot && nowElapsed>=startedElapsed)
             nowElapsed-startedElapsed
@@ -43,7 +42,6 @@ class Credential private constructor(val salt:ByteArray,val digest:ByteArray) {
     }
     fun clear(){salt.fill(0);digest.fill(0)}
 }
-/** Process-local throttling. Reopening the process resets it; not a tamper-proof lock. */
 class AttemptGate {
     private var failures=0
     private var until=0L
