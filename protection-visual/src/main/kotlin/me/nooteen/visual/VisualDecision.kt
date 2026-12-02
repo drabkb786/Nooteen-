@@ -2,7 +2,7 @@ package me.nooteen.visual
 
 enum class VisualVerdict { LOW_SIGNAL, UNCERTAIN, HIGH_SIGNAL, INVALID }
 
-/** Contract for five-class, calibrated softmax output in documented MobileNet class order. */
+/** Validates five-class softmax output in the documented model class order. */
 object VisualDecision {
     fun classify(scores: FloatArray): VisualVerdict {
         if (scores.size != 5 || scores.any { !it.isFinite() || it !in 0f..1f } ||

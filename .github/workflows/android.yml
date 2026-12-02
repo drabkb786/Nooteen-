@@ -36,13 +36,13 @@ jobs:
         run: gradle --no-daemon :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :protection-response:test :commitment:test :accountability:test :recovery:test :app:testStandardDebugUnitTest :app:testAdvancedDebugUnitTest :app:lintStandardDebug :app:lintAdvancedDebug :app:assembleStandardDebug :app:assembleAdvancedDebug :app:assembleStandardDebugAndroidTest :core:storage:assembleDebugAndroidTest
       - uses: actions/upload-artifact@v4
         with:
-          name: stabilization-debug-apks
+          name: debug-apks
           path: app/build/outputs/apk/*/debug/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stabilization-reports
+          name: build-reports
           path: |
             **/build/reports/
             core/storage/schemas/

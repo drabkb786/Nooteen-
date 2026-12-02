@@ -27,9 +27,7 @@ class AudioGate {
         consecutive=0;return true
     }
 }
-/** Future use: only join signals from the same explicitly selected media and timeline.
- * Not wired to the independent screen session; never combine unrelated sources.
- */
+/** Combines only time-aligned signals from the same media; not connected to screen sessions. */
 enum class CombinedAdvisory { NONE, REVIEW, SUPPORT }
 object EvidenceFusion {
     fun decide(sameSelectedMedia:Boolean, audioHigh:Boolean, visualHigh:Boolean,

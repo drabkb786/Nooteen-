@@ -30,7 +30,7 @@ class DesignNavigationTest {
         compose.onNodeWithText("Open dashboard").performScrollTo().performClick()
         compose.onNodeWithText("Not active").assertExists()
         compose.onNodeWithText("View shields").performScrollTo().performClick()
-        compose.onAllNodesWithText("Not implemented").assertCountEquals(3)
+        compose.onAllNodesWithText("Not available").assertCountEquals(3)
         compose.onNodeWithText("Network shield").assertExists()
     }
 }
