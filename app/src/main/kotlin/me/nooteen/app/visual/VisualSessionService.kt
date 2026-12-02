@@ -94,6 +94,7 @@ class VisualSessionService : Service() {
         }
     }
     private fun beginCapture(code:Int,data:Intent){
+        if(Build.VERSION.SDK_INT < 34){ fail(); return }
         val manager=getSystemService(MediaProjectionManager::class.java)
         val mp=manager.getMediaProjection(code,data)?:error("No consent")
         projection=mp

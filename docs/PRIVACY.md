@@ -6,3 +6,6 @@ Only for voluntary adult self-use, with visible Android screen-sharing consent a
 
 ## Optional audio file check
 Only user-selected media in adult self-use mode. No microphone or playback capture permission. File streamed in memory, no copy or persistent access; format check works without model. Audio classification requires reviewed packaged weights, not shipped. No raw audio or filename retained or sent, no partner reporting. Provider may use its own network. Results cleared when activity stops. No automatic device lock or browser closure.
+
+## Black Shield
+The optional recovery break uses only transient timer state and existing aggregate session advisory signals; no new data collection or storage, permissions, remote reports, device lock, overlays or browser control. Owner can leave at any time. No automatic start from signals.

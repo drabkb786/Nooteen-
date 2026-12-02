@@ -76,7 +76,7 @@
     <string name="support_step_4">اگر چاہیں تو کسی قابل اعتماد شخص سے بات کریں۔</string>
     <string name="support_note">عمومی فلاحی رہنمائی ہے، طبی علاج نہیں۔</string>
     <string name="settings_error">ترتیبات محفوظ یا لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔</string>
-    <string name="design_version">Nooteen+ · 0.5.0 آڈیو نمونہ</string>
+    <string name="design_version">Nooteen+ · 0.6.0 ردعمل کا نمونہ</string>
     <string name="network_only">DNS حفاظت فعال؛ باقی حفاظت محدود</string>
     <string name="vpn_title">DNS حفاظت</string>
     <string name="vpn_start">DNS حفاظت شروع کریں</string>
@@ -132,4 +132,26 @@
     <string name="audio_choose">آڈیو فائل منتخب کریں</string>
     <string name="audio_cancel">جانچ منسوخ کریں</string>
     <string name="audio_consent">صرف اپنا مقامی میڈیا منتخب کریں۔ نجی کال، گفتگو یا دوسروں کی ریکارڈنگ منتخب نہ کریں۔ ایپ فائل کاپی، مائیک یا آڈیو اپ لوڈ نہیں کرتی۔ فائل فراہم کنندہ اپنا نیٹ ورک استعمال کر سکتا ہے۔ ایپ چھوڑنے پر نتیجہ ختم ہوگا۔</string>
+    <string name="black_title">بلیک شیلڈ</string>
+    <string name="black_scope">Nooteen+ کے اندر اختیاری تاریک بحالی اسکرین۔ فون یا دیگر ایپس لاک نہیں ہوتیں۔</string>
+    <string name="black_self_only">صرف بالغ افراد کی رضاکارانہ ذاتی بحالی کے لیے۔</string>
+    <string name="black_review">حالیہ سیشن کے سگنلز</string>
+    <string name="black_dns">مقامی DNS قاعدے نے درخواست روکی۔ یہ مخصوص قاعدہ یا پس منظر کی درخواست ہو سکتی ہے۔</string>
+    <string name="black_visual">بصری سیشن میں تنبیہ آئی۔</string>
+    <string name="black_audio">منتخب آڈیو کی جانچ میں تنبیہ آئی۔</string>
+    <string name="black_uncertain">یہ سگنلز غیر متعلق یا غلط ہو سکتے ہیں۔ یہ دیکھے گئے مواد کا ثبوت نہیں۔</string>
+    <string name="black_dismiss">اطلاع ہٹائیں</string>
+    <string name="black_duration">وقفے کا وقت منتخب کریں</string>
+    <string name="pause_30">30 سیکنڈ</string>
+    <string name="pause_60">1 منٹ</string>
+    <string name="pause_300">5 منٹ</string>
+    <string name="pause_900">15 منٹ</string>
+    <string name="black_start">بحالی کا وقفہ شروع کریں</string>
+    <string name="black_confirm">تاریک اسکرین کھلے گی اور Nooteen+ کا بصری و آڈیو تجزیہ رک جائے گا۔ DNS فلٹرنگ برقرار رہے گی۔ کسی بھی وقت باہر جا سکتے ہیں۔</string>
+    <string name="black_message">خود کو کچھ وقت دیں۔ اگلا فیصلہ آپ کا ہے۔</string>
+    <string name="black_done">آپ کا منتخب وقفہ مکمل ہو گیا ہے۔</string>
+    <string name="black_ground">آرام سے سانس لیں۔ کندھوں کو ڈھیلا چھوڑیں۔ اپنے مقصد کے لیے ایک چھوٹی سرگرمی منتخب کریں۔</string>
+    <string name="black_exit">وقفہ ابھی ختم کریں</string>
+    <string name="black_return">ڈیش بورڈ پر واپس</string>
+    <string name="black_emergency">فون کے کنٹرول اور ہنگامی رسائی دستیاب ہیں۔ واپس جانے کے لیے بیک یا بٹن استعمال کریں۔</string>
 </resources>

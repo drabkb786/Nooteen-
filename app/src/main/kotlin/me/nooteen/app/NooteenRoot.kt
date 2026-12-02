@@ -41,7 +41,8 @@ fun NooteenRoot(
     completeSetup: (SetupMode) -> Unit, resetSetup: () -> Unit, retry: () -> Unit,
     networkControls: (@Composable () -> Unit)? = null,
     visualControls: (@Composable () -> Unit)? = null,
-    audioControls: (@Composable () -> Unit)? = null
+    audioControls: (@Composable () -> Unit)? = null,
+    responseControls: (@Composable () -> Unit)? = null
 ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         val prefs = state.preferences
@@ -108,9 +109,9 @@ fun NooteenRoot(
                                         verticalArrangement = Arrangement.spacedBy(16.dp)) {
                                         if (state.error) ErrorPanel(retry)
                                         when(selected) {
-                                            Page.HOME -> Home(prefs, shields, go)
-                                            Page.SHIELDS -> { Shields(shields); visualControls?.invoke(); audioControls?.invoke(); networkControls?.invoke() }
-                                            Page.RECOVERY -> Recovery(go)
+                                            Page.HOME -> { Home(prefs, shields, go); responseControls?.invoke() }
+                                            Page.SHIELDS -> { Shields(shields); visualControls?.invoke(); audioControls?.invoke(); networkControls?.invoke(); responseControls?.invoke() }
+                                            Page.RECOVERY -> { Recovery(go); responseControls?.invoke() }
                                             Page.PROGRESS -> Progress()
                                             Page.SETTINGS -> Settings(prefs, changeAppearance, changeLanguage, resetSetup, go)
                                             Page.PRIVACY -> InfoPage(R.string.privacy, R.string.privacy_body)

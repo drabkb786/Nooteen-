@@ -1,6 +1,8 @@
 package me.nooteen.app
 
 import android.os.Bundle
+import android.os.SystemClock
+import me.nooteen.response.*
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Job
 import me.nooteen.app.audio.*
@@ -72,6 +74,13 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
         }
     }
     val shields = FoundationStatus.shields()
+    private val _pause = MutableStateFlow<PauseSession?>(null)
+    val pause = _pause.asStateFlow()
+    fun startPause(length:PauseLength){
+        if(state.value.preferences?.mode==SetupMode.SELF && _pause.value==null)
+            _pause.value=PauseSession.start(SystemClock.elapsedRealtime(),length)
+    }
+    fun endPause(){_pause.value=null}
     fun retry() { writeError.value = false; reload.update { it + 1 } }
     private fun write(action: suspend () -> Unit) {
         viewModelScope.launch {
@@ -162,6 +171,9 @@ class MainActivity : ComponentActivity() {
             val ruleError by vm.ruleError.collectAsStateWithLifecycle()
             val visual by VisualRuntime.state.collectAsStateWithLifecycle()
             val audio by audioState.collectAsStateWithLifecycle()
+            val pause by vm.pause.collectAsStateWithLifecycle()
+            val advisories=ResponsePolicy.advisories(network.blocked,visual.advisories,audio.phase==AudioPhase.COMPLETE && audio.advisory)
+            val pauseVisible=pause!=null && state.preferences?.mode==SetupMode.SELF
             val hasAudioModel=remember{LocalAudioModel.packaged(this)}
             val hasVisualModel=remember{Build.VERSION.SDK_INT>=34 && LocalVisualModel.packaged(this)}
             val shields = vm.shields.map { if(it.shield==Shield.AUDIO)it.copy(state=ShieldState.UNAVAILABLE) else if(it.shield==Shield.VISUAL)it.copy(state=when {
@@ -184,17 +196,22 @@ class MainActivity : ComponentActivity() {
             }
             SideEffect {
                 WindowCompat.getInsetsController(window, window.decorView).apply {
-                    isAppearanceLightStatusBars = !dark
-                    isAppearanceLightNavigationBars = !dark
+                    isAppearanceLightStatusBars = !dark && !pauseVisible
+                    isAppearanceLightNavigationBars = !dark && !pauseVisible
                 }
             }
-            NooteenTheme(dark) {
+            NooteenTheme(dark || pauseVisible) {
                 LocalizedUi(prefs?.language ?: UiLanguage.ENGLISH) {
-                    NooteenRoot(state, shields, vm::changeAppearance, vm::changeLanguage,
-                        vm::completeSetup, { stopShield(); stopVisual(); cancelAudio(); vm.resetSetup() }, vm::retry,
+                    val session=pause
+                    if(pauseVisible && session!=null) BlackShieldScreen(session,vm::endPause)
+                    else NooteenRoot(state, shields, vm::changeAppearance, vm::changeLanguage,
+                        vm::completeSetup, { stopShield(); stopVisual(); cancelAudio(); vm.endPause(); vm.resetSetup() }, vm::retry,
                         networkControls = { NetworkControls(network,rules,ruleError,::requestShield,::stopShield,vm::saveRules,vm::loadRules) },
                         visualControls={VisualControls(visual,hasVisualModel,prefs?.mode==SetupMode.SELF,::requestVisual,::stopVisual)},
-                        audioControls={AudioControls(audio,hasAudioModel,prefs?.mode==SetupMode.SELF,::chooseAudio,::cancelAudio)})
+                        audioControls={AudioControls(audio,hasAudioModel,prefs?.mode==SetupMode.SELF,::chooseAudio,::cancelAudio)},
+                        responseControls={ResponseControls(advisories,prefs?.mode==SetupMode.SELF){length ->
+                            stopVisual(); cancelAudio(); vm.startPause(length)
+                        }})
                 }
             }
         }

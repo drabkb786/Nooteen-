@@ -1,8 +1,8 @@
 # Nooteen+ (N∞teen+)
-0.5.0 audio preview. Limited DNS protection; visual AI requires reviewed model; user-selected PCM WAV format checks and offline audio inference adapter (no trained audio weights). No live audio capture, no full-device locking or developer backend.
+0.6.0 response preview. Voluntary adult self-recovery with limited DNS filtering, local AI adapters requiring reviewed weights, selected WAV format checking, and an in-app Black Shield break. No live audio classification or full-device locking. No developer backend.
 ## Build
-JDK 17, Android SDK 36, Gradle 8.13:
+JDK 17, SDK 36, Gradle 8.13:
 ```sh
-gradle :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :app:lintStandardDebug :app:assembleStandardDebug :app:assembleAdvancedDebug
+gradle :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :protection-response:test :app:lintStandardDebug :app:assembleStandardDebug :app:assembleAdvancedDebug
 ```
-[Phase 05](docs/PHASE-05.md) · [Phase 04](docs/PHASE-04.md) · [Phase 03](docs/PHASE-03.md) · [Privacy](docs/PRIVACY.md). Development only; no verified production release.
+[Phase 06](docs/PHASE-06.md) · [Phase 05](docs/PHASE-05.md) · [Phase 04](docs/PHASE-04.md) · [Privacy](docs/PRIVACY.md). Debug preview only.

@@ -76,7 +76,7 @@
     <string name="support_step_4">If you want, contact a trusted person for support.</string>
     <string name="support_note">General wellbeing guidance, not medical treatment.</string>
     <string name="settings_error">Settings could not be saved or loaded. Please retry.</string>
-    <string name="design_version">Nooteen+ · 0.5.0 audio preview</string>
+    <string name="design_version">Nooteen+ · 0.6.0 response preview</string>
     <string name="network_only">DNS shield active; other coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">Start DNS shield</string>
@@ -132,4 +132,26 @@
     <string name="audio_choose">Choose audio file</string>
     <string name="audio_cancel">Cancel check</string>
     <string name="audio_consent">Select only your own local media. Do not select private calls, conversations or other people\'s recordings. No file copy, microphone, or audio upload by Nooteen+. A document provider may have its own network behavior. Results disappear when you leave the app.</string>
+    <string name="black_title">Black Shield</string>
+    <string name="black_scope">An optional dark recovery screen inside Nooteen+. Never locks your phone or other apps.</string>
+    <string name="black_self_only">Available for voluntary adult self-recovery.</string>
+    <string name="black_review">Recent session signals</string>
+    <string name="black_dns">A local DNS rule blocked a request. It may be a custom rule or a background request.</string>
+    <string name="black_visual">The visual session generated an advisory.</string>
+    <string name="black_audio">The selected audio check generated an advisory.</string>
+    <string name="black_uncertain">These signals may be unrelated or mistaken. They do not prove what you viewed.</string>
+    <string name="black_dismiss">Dismiss notice</string>
+    <string name="black_duration">Choose a break duration</string>
+    <string name="pause_30">30 seconds</string>
+    <string name="pause_60">1 minute</string>
+    <string name="pause_300">5 minutes</string>
+    <string name="pause_900">15 minutes</string>
+    <string name="black_start">Start a recovery break</string>
+    <string name="black_confirm">This opens a dark screen and stops Nooteen+ visual and audio analysis. DNS filtering is unchanged. You can leave anytime.</string>
+    <string name="black_message">Give yourself a little space. Your next choice is yours.</string>
+    <string name="black_done">Your chosen break is complete.</string>
+    <string name="black_ground">Breathe comfortably. Relax your shoulders. Choose one small activity that supports your goal.</string>
+    <string name="black_exit">End break now</string>
+    <string name="black_return">Return to dashboard</string>
+    <string name="black_emergency">Your phone controls and emergency access remain available. Use Back or the button to leave.</string>
 </resources>

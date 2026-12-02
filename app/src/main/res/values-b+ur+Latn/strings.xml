@@ -76,7 +76,7 @@
     <string name="support_step_4">Agar chahein to bharosemand dost se baat karein.</string>
     <string name="support_note">Aam wellbeing guidance hai, medical treatment nahi.</string>
     <string name="settings_error">Settings save ya load nahi ho sakin. Dobara koshish karein.</string>
-    <string name="design_version">Nooteen+ · 0.5.0 audio preview</string>
+    <string name="design_version">Nooteen+ · 0.6.0 response preview</string>
     <string name="network_only">DNS shield active; baqi coverage limited</string>
     <string name="vpn_title">DNS protection</string>
     <string name="vpn_start">DNS shield chalayen</string>
@@ -132,4 +132,26 @@
     <string name="audio_choose">Audio file chunain</string>
     <string name="audio_cancel">Check cancel karein</string>
     <string name="audio_consent">Sirf apna local media chunain. Private calls, conversations ya doosron ki recordings nahi. Nooteen+ file copy, mic ya audio upload nahi karta. File provider ka apna network behavior ho sakta hai. App se jane par result mit jata hai.</string>
+    <string name="black_title">Black Shield</string>
+    <string name="black_scope">Nooteen+ ke andar optional dark recovery screen. Phone ya doosri apps lock nahi hotin.</string>
+    <string name="black_self_only">Sirf voluntary adult self-recovery ke liye.</string>
+    <string name="black_review">Recent session signals</string>
+    <string name="black_dns">Local DNS rule ne request block ki. Custom rule ya background request bhi ho sakti hai.</string>
+    <string name="black_visual">Visual session mein advisory aayi.</string>
+    <string name="black_audio">Selected audio check mein advisory aayi.</string>
+    <string name="black_uncertain">Signals unrelated ya galat ho sakte hain. Ye dekhe gaye content ka proof nahi.</string>
+    <string name="black_dismiss">Notice hata dein</string>
+    <string name="black_duration">Break ka waqt chunain</string>
+    <string name="pause_30">30 seconds</string>
+    <string name="pause_60">1 minute</string>
+    <string name="pause_300">5 minutes</string>
+    <string name="pause_900">15 minutes</string>
+    <string name="black_start">Recovery break shuru karein</string>
+    <string name="black_confirm">Dark screen khulegi aur Nooteen+ visual/audio analysis band hoga. DNS filtering wahi rahegi. Kabhi bhi bahar aa sakte hain.</string>
+    <string name="black_message">Khud ko thora waqt dein. Agla faisla aapka hai.</string>
+    <string name="black_done">Aapka selected break complete hai.</string>
+    <string name="black_ground">Aaram se saans lein. Kandhay relax karein. Apne goal ke liye aik choti activity chunain.</string>
+    <string name="black_exit">Break abhi khatam karein</string>
+    <string name="black_return">Dashboard par wapas</string>
+    <string name="black_emergency">Phone controls aur emergency access available hain. Back ya button se bahar aa sakte hain.</string>
 </resources>
