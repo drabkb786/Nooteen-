@@ -1,3 +1,15 @@
-# Security and privacy
-Development preview; no production security guarantee. Report security issues privately to the repository owner via GitHub private vulnerability reporting if enabled or a private contact channel agreed with the owner. Never include private journal entries, media, passwords, signing keys or browsing data in public issues. 
-Supported preview: latest reviewed development branch only. User can stop VPN, end voluntary commitment and uninstall. No remote control, background microphone or device lock. See docs/PRIVACY.md and docs/PHASE-10.md. 
+# Security policy
+
+## Supported builds
+
+The current release is a testing preview. Review the [compatibility report](docs/COMPATIBILITY.md) and [developer guide](docs/DEVELOPMENT.md) before relying on its protection. Production signing, dependency review and physical-device validation are not complete.
+
+## Reporting vulnerabilities
+
+Use GitHub private vulnerability reporting if enabled for this repository, or contact the maintainer privately through an agreed channel. Include the affected version, Android version, reproduction steps and impact. Do not disclose private journal entries, media, browsing data, passwords or signing keys in public issues.
+
+## Security boundaries
+
+Nooteen+ does not guarantee protection on rooted or compromised devices. It preserves device-owner control, emergency access and ordinary removal. No system-level uninstall lock or remote control is implemented.
+
+See [privacy policy](docs/PRIVACY.md) for data handling.
