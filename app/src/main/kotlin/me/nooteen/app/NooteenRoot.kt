@@ -44,7 +44,10 @@ fun NooteenRoot(
     audioControls: (@Composable () -> Unit)? = null,
     responseControls: (@Composable () -> Unit)? = null,
     commitmentControls: (@Composable () -> Unit)? = null,
-    partnerControls: (@Composable () -> Unit)? = null
+    partnerControls: (@Composable () -> Unit)? = null,
+    recoveryControls: (@Composable () -> Unit)? = null,
+    progressControls: (@Composable () -> Unit)? = null,
+    supportControls: (@Composable () -> Unit)? = null
 ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         val prefs = state.preferences
@@ -113,14 +116,14 @@ fun NooteenRoot(
                                         when(selected) {
                                             Page.HOME -> { Home(prefs, shields, go); responseControls?.invoke() }
                                             Page.SHIELDS -> { Shields(shields); visualControls?.invoke(); audioControls?.invoke(); networkControls?.invoke(); responseControls?.invoke() }
-                                            Page.RECOVERY -> { Recovery(go); responseControls?.invoke() }
-                                            Page.PROGRESS -> Progress()
+                                            Page.RECOVERY -> { if(recoveryControls!=null){Heading(R.string.recovery); Button(onClick={go(Page.SUPPORT)}){Text(copy(R.string.open_support))};recoveryControls()}else Recovery(go); responseControls?.invoke() }
+                                            Page.PROGRESS -> if(progressControls!=null)progressControls() else Progress()
                                             Page.SETTINGS -> Settings(prefs, changeAppearance, changeLanguage, resetSetup, go)
                                             Page.PRIVACY -> InfoPage(R.string.privacy, R.string.privacy_body)
                                             Page.HELP -> InfoPage(R.string.help, R.string.help_body)
                                             Page.COMMITMENT -> if(commitmentControls!=null)commitmentControls() else InfoPage(R.string.commitment, R.string.commitment_body)
                                             Page.PARTNER -> if(partnerControls!=null)partnerControls() else InfoPage(R.string.partner, R.string.partner_body)
-                                            Page.SUPPORT -> Support()
+                                            Page.SUPPORT -> { Support(); supportControls?.invoke() }
                                         }
                                     }
                                 }

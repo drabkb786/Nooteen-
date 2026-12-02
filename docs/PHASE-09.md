@@ -1,0 +1,12 @@
+# Phase 09 — Private recovery preview
+Research: WHO stress-management concepts (grounding, values and kindness), systematic reviews of CBT/ACT for problematic pornography use, Loop Habit Tracker's consistency and history concepts. Original UI/text and logic; no copied source. Not clinical treatment, diagnosis, or a validated app intervention. Faith option is opt-in and uses original brief reflections referencing Quran 39:53 and 24:30–31, not a fatwa or full translation.
+Implemented: adult self-use daily self-report (goal met, setback, unsure), optional urge intensity, six possible triggers, four activities, private 240-character daily note, today-only upsert, individual delete, confirmed delete-all, private motivation, optional faith reflections, 7/30/90/365-day progress, current and best recorded streak, unknown days distinct from setbacks, trigger counts, activity counts, paginated local history, five rule-based exercises and support screen. No inferred abstinence or relapse from DNS or AI. Dates follow device calendar, not a secure clock. Future-dated rows excluded from stats. Max 400 rows, explicit deletion required at capacity. 
+Storage: AES-GCM encrypted payload through existing Room/Keystore record store, serialized read/update/write; no external backend, raw media, analytics or partner reports. Data not shown in family mode; this is not an authentication barrier on a shared unlocked device. OS data clear also removes records. Logical deletion is not guaranteed forensic erasure. No new permissions. Local text may remain in memory/IME; no guarantee of screenshot protection.
+Known gaps: no background notifications or bedtime scheduling, no generative AI, no separate faith/Hadith library, no clinical or linguistic review yet. Existing Part 07 challenge durations remain independent from self-reported streaks. Existing Part 08 compile error caused by copy() inside a non-composable click callback; moved message resolution to composable scope in this branch. New CI verification pending.
+Tests: date boundaries, no false setbacks from gaps, duplicate prevention, streaks, capacity, invalid values, deletion and coach suggestion. Device gates: persistence, failed writes, corrupt records, delete-all, rotate, date/time-zone change, family-mode transition, Urdu, font scaling and talkback. 
+References: https://www.who.int/publications/i/item/9789240003927
+https://pubmed.ncbi.nlm.nih.gov/40126561/
+https://pubmed.ncbi.nlm.nih.gov/42044011/
+https://github.com/isoron/uhabits
+https://quran.com/39/53
+https://quran.com/24/30-31

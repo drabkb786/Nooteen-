@@ -15,3 +15,6 @@ Optional adult goal and password verifier stored in local encrypted records. Sal
 
 ## Trusted partner preview
 Optional encrypted public-key pairing, Keystore signing key and temporary signed approval tokens. No contact information, history, media or automatic reports sent. Explicit Android sharing can disclose tokens or a generic support message to the chosen recipient/app; their own privacy policy applies. Owner can unpair and remove commitment; private signing key stays on device. No developer backend.
+
+## Recovery preview
+Optional daily self-reports, trigger/habit choices, notes, motivation and faith preference stored in a local encrypted payload; never automatically sent to a partner. Owner may delete entries or all recovery data. Shared unlocked devices and keyboards remain a privacy consideration. No background reminders or cloud AI. Only adult self-use interface.

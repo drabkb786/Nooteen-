@@ -1,6 +1,9 @@
 package me.nooteen.app
 
 import android.os.Bundle
+import me.nooteen.app.recovery.RecoveryStore
+import me.nooteen.recovery.CheckIn
+import java.time.LocalDate
 import me.nooteen.app.partner.PartnerStore
 import me.nooteen.network.DomainNames
 import me.nooteen.app.commitment.*
@@ -45,7 +48,7 @@ import me.nooteen.domain.*
 data class SettingsState(val preferences: UiPreferences? = null, val loading: Boolean = true, val error: Boolean = false)
 
 @HiltViewModel
-class FoundationViewModel @Inject constructor(private val repo: PreferencesRepository, private val rulesStore: NetworkRuleStore, private val commitmentStore: CommitmentStore, private val partnerStore:PartnerStore) : ViewModel() {
+class FoundationViewModel @Inject constructor(private val repo: PreferencesRepository, private val rulesStore: NetworkRuleStore, private val commitmentStore: CommitmentStore, private val partnerStore:PartnerStore, private val recoveryStore:RecoveryStore) : ViewModel() {
     private val reload = MutableStateFlow(0)
     private val writeError = MutableStateFlow(false)
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -71,7 +74,25 @@ class FoundationViewModel @Inject constructor(private val repo: PreferencesRepos
     val editResult=_editResult.asStateFlow()
     private val _partner=MutableStateFlow(PartnerUi())
     val partner=_partner.asStateFlow()
+    private val _recovery=MutableStateFlow(RecoveryUi())
+    val recovery=_recovery.asStateFlow()
     init { loadRules(); loadCommitment() }
+    private fun recoveryWork(action:suspend ()->me.nooteen.recovery.RecoveryData){
+        if(_recovery.value.busy || state.value.preferences?.mode!=SetupMode.SELF)return
+        _recovery.update{it.copy(busy=true,failed=false)}
+        viewModelScope.launch{
+            try{val data=action();_recovery.value=if(state.value.preferences?.mode==SetupMode.SELF)RecoveryUi(data)else RecoveryUi()}
+            catch(e:CancellationException){throw e}
+            catch(_:Exception){_recovery.update{it.copy(busy=false,failed=true)}}
+            finally{_recovery.update{it.copy(busy=false)}}
+        }
+    }
+    fun loadRecovery()=recoveryWork{recoveryStore.snapshot()}
+    fun saveCheckIn(entry:CheckIn)=recoveryWork{recoveryStore.save(entry)}
+    fun recoveryPrefs(motivation:String,faith:Boolean)=recoveryWork{recoveryStore.preferences(motivation,faith)}
+    fun deleteCheckIn(day:LocalDate)=recoveryWork{recoveryStore.delete(day)}
+    fun clearRecovery()=recoveryWork{recoveryStore.clear()}
+    fun hideRecovery(){_recovery.value=RecoveryUi()}
     private fun partnerWork(action:suspend ()->Unit)=commitmentWork{
         _partner.update{it.copy(failed=false)}
         try{action()}catch(e:CancellationException){throw e}
@@ -241,6 +262,8 @@ class MainActivity : ComponentActivity() {
             val rules by vm.rules.collectAsStateWithLifecycle()
             val commitment by vm.commitment.collectAsStateWithLifecycle()
             val partner by vm.partner.collectAsStateWithLifecycle()
+            val recovery by vm.recovery.collectAsStateWithLifecycle()
+            LaunchedEffect(state.preferences?.mode){if(state.preferences?.mode==SetupMode.SELF)vm.loadRecovery()else vm.hideRecovery()}
             val commitmentBusy by vm.commitmentBusy.collectAsStateWithLifecycle()
             val commitmentError by vm.commitmentError.collectAsStateWithLifecycle()
             val editResult by vm.editResult.collectAsStateWithLifecycle()
@@ -289,7 +312,10 @@ class MainActivity : ComponentActivity() {
                             stopVisual(); cancelAudio(); vm.startPause(length)
                         }}, commitmentControls={CommitmentControls(commitment,prefs?.mode==SetupMode.SELF,
                             commitmentBusy,commitmentError,vm::boot,vm::startCommitment,vm::endCommitment,vm::loadCommitment)},
-                        partnerControls={PartnerControls(partner,commitmentBusy,prefs?.mode==SetupMode.SELF,vm::ownIdentity,vm::pairPartner,vm::unpairPartner,vm::approvePartner,vm::loadPartner)})
+                        partnerControls={PartnerControls(partner,commitmentBusy,prefs?.mode==SetupMode.SELF,vm::ownIdentity,vm::pairPartner,vm::unpairPartner,vm::approvePartner,vm::loadPartner)},
+                        recoveryControls={RecoveryControls(recovery,prefs?.mode==SetupMode.SELF,vm::saveCheckIn,vm::recoveryPrefs,vm::clearRecovery,vm::loadRecovery)},
+                        progressControls={RecoveryProgress(recovery,prefs?.mode==SetupMode.SELF,vm::deleteCheckIn,vm::loadRecovery)},
+                        supportControls={if(prefs?.mode==SetupMode.SELF)ExercisePanel(motivation=recovery.data?.motivation.orEmpty())})
                 }
             }
         }

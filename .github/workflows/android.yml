@@ -1,4 +1,4 @@
-name: Android accountability CI
+name: Android recovery CI
 on:
   push:
     branches: [main, "phase/**"]
@@ -31,16 +31,16 @@ jobs:
       - name: Verify SDK
         run: sdkmanager --version
       - name: Compile, test, lint
-        run: gradle --no-daemon :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :protection-response:test :commitment:test :accountability:test :app:testStandardDebugUnitTest :app:lintStandardDebug :app:lintAdvancedDebug :app:assembleStandardDebug :app:assembleAdvancedDebug :app:assembleStandardDebugAndroidTest :core:storage:assembleDebugAndroidTest
+        run: gradle --no-daemon :core:domain:test :protection-network:test :protection-visual:test :protection-audio:test :protection-response:test :commitment:test :accountability:test :recovery:test :app:testStandardDebugUnitTest :app:lintStandardDebug :app:lintAdvancedDebug :app:assembleStandardDebug :app:assembleAdvancedDebug :app:assembleStandardDebugAndroidTest :core:storage:assembleDebugAndroidTest
       - uses: actions/upload-artifact@v4
         with:
-          name: partner-preview-debug-apks
+          name: recovery-preview-debug-apks
           path: app/build/outputs/apk/*/debug/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: partner-preview-reports
+          name: recovery-preview-reports
           path: |
             **/build/reports/
             core/storage/schemas/

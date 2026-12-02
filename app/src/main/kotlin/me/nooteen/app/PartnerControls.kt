@@ -45,6 +45,7 @@ fun PartnerControls(ui:PartnerUi,busy:Boolean,self:Boolean,identity:()->Unit,pai
     var reviewKey by remember{mutableStateOf<String?>(null)}
     var reviewRequest by remember{mutableStateOf<String?>(null)}
     val context=LocalContext.current
+    val supportMessage=copy(R.string.partner_support_message)
     Panel{
         Text(copy(R.string.partner),style=MaterialTheme.typography.titleLarge)
         Text(copy(R.string.partner_scope))
@@ -80,7 +81,7 @@ fun PartnerControls(ui:PartnerUi,busy:Boolean,self:Boolean,identity:()->Unit,pai
         Text(copy(R.string.partner_support),style=MaterialTheme.typography.titleMedium)
         Text(copy(R.string.partner_support_hint))
         OutlinedButton(onClick={
-            val send=Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,copy(R.string.partner_support_message))
+            val send=Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,supportMessage)
             context.startActivity(Intent.createChooser(send,null))
         }){Text(copy(R.string.partner_share))}
     }

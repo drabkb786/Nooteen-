@@ -12,8 +12,8 @@ android {
         applicationId = "me.nooteen.app"
         minSdk = 29
         targetSdk = 36
-        versionCode = 8
-        versionName = "0.8.0-partner-preview"
+        versionCode = 9
+        versionName = "0.9.0-recovery-preview"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     flavorDimensions += "edition"
@@ -43,6 +43,7 @@ dependencies {
     implementation(project(":protection-response"))
     implementation(project(":commitment"))
     implementation(project(":accountability"))
+    implementation(project(":recovery"))
     implementation("com.google.zxing:core:3.5.3")
     implementation("com.google.ai.edge.litert:litert:1.4.1")
     implementation("com.google.ai.edge.litert:litert-api:1.4.1")
