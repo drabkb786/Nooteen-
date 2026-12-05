@@ -38,7 +38,7 @@ fun VisualControls(state:VisualSnapshot,available:Boolean,self:Boolean,start:()-
     }
     if(confirm)AlertDialog(onDismissRequest={confirm=false},
         title={Text(copy(R.string.visual_consent_title))},
-        text={Text(copy(R.string.visual_consent_body))},
+        text = { me.nooteen.design.DialogText(copy(R.string.visual_consent_body)) },
         confirmButton={TextButton(onClick={confirm=false;start()}){Text(copy(R.string.confirm))}},
         dismissButton={TextButton(onClick={confirm=false}){Text(copy(R.string.cancel))}})
 }

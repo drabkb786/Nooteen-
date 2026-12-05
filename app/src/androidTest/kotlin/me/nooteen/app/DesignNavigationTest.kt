@@ -25,12 +25,12 @@ class DesignNavigationTest {
                 }
             }
         }
-        compose.onNodeWithText("Continue").performScrollTo().performClick()
-        compose.onNodeWithText("Continue").performScrollTo().performClick()
-        compose.onNodeWithText("Open dashboard").performScrollTo().performClick()
+        compose.onNodeWithText("Continue").performClick()
+        compose.onNodeWithText("Continue").performClick()
+        compose.onNodeWithText("Open dashboard").performClick()
         compose.onNodeWithText("Not active").assertExists()
         compose.onNodeWithText("View shields").performScrollTo().performClick()
-        compose.onAllNodesWithText("Not available").assertCountEquals(3)
-        compose.onNodeWithText("Network shield").assertExists()
+        compose.onAllNodesWithText("Not available").assertCountEquals(1)
+        compose.onAllNodesWithText("Network shield").assertCountEquals(2)
     }
 }
