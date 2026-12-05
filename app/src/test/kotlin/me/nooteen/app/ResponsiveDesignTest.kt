@@ -2,15 +2,16 @@ package me.nooteen.app
 
 import android.app.Application
 import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.Density
 import me.nooteen.app.commitment.CommitmentSnapshot
 import me.nooteen.app.network.NetworkSnapshot
@@ -33,7 +34,7 @@ import java.io.File
 @Config(sdk = [35], application = Application::class, qualifiers = "w360dp-h800dp-mdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ResponsiveDesignTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun screen(dark: Boolean = true, fontScale: Float = 1f, language: UiLanguage = UiLanguage.ENGLISH,
         setup: Boolean = true, started: () -> Unit = {}) {
@@ -65,8 +66,14 @@ class ResponsiveDesignTest {
     private fun capture(name: String) {
         compose.waitForIdle()
         val file = File("build/reports/ui-preview/$name.png")
-        file.parentFile.mkdirs()
-        file.outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+        requireNotNull(file.parentFile).mkdirs()
+        compose.runOnIdle {
+            val view = compose.activity.window.decorView
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            view.draw(Canvas(bitmap))
+            file.outputStream().use { assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+            bitmap.recycle()
+        }
     }
 
     @Test
