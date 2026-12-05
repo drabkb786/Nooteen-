@@ -7,41 +7,48 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import me.nooteen.app.network.*
-import me.nooteen.design.Panel
+import me.nooteen.design.*
 import me.nooteen.network.UserRules
 import me.nooteen.app.commitment.*
+
+class NetworkRuleDraft(rules: UserRules) {
+    var blocked by mutableStateOf(rules.blocked.sorted().joinToString("\n"))
+    var allowed by mutableStateOf(rules.allowed.sorted().joinToString("\n"))
+    var safeSearch by mutableStateOf(rules.safeSearch)
+}
 
 @Composable
 fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
     start: () -> Unit, stop: () -> Unit, save: (String,String,Boolean,CharArray?)->Unit, reload: () -> Unit,
     commitment:CommitmentSnapshot?, busy:Boolean, editResult:EditResult?, partner:PartnerUi, self:Boolean,
-    requestApproval:(String,String,Boolean)->Unit, saveApproved:(String,String,Boolean,String)->Unit, cancelApproval:()->Unit) {
+    requestApproval:(String,String,Boolean)->Unit, saveApproved:(String,String,Boolean,String)->Unit, cancelApproval:()->Unit,
+    draft: NetworkRuleDraft = remember(rules) { NetworkRuleDraft(rules ?: UserRules()) }) {
     var consent by remember { mutableStateOf(false) }
     var confirmStop by remember{mutableStateOf(false)}
     val running=state.phase in setOf(NetworkPhase.STARTING,NetworkPhase.ACTIVE,NetworkPhase.DEGRADED)
     Panel {
         Text(copy(R.string.vpn_title), style=MaterialTheme.typography.titleLarge)
-        Text(copy(when(state.phase){
+        StatusPill(copy(when(state.phase){
             NetworkPhase.OFF -> R.string.protection_off
             NetworkPhase.STARTING -> R.string.vpn_starting
             NetworkPhase.ACTIVE -> R.string.vpn_active
             NetworkPhase.DEGRADED -> R.string.vpn_degraded
             NetworkPhase.ERROR -> R.string.shield_error
-        }))
-        Text(copy(R.string.vpn_scope))
-        if(running)Text(copy(R.string.vpn_bundled_count)+" "+state.bundledDomains)
-        Text(copy(R.string.vpn_local_count)+" "+state.blocked)
-        Text(copy(R.string.vpn_forward_count)+" "+state.forwarded)
+        }), state.phase == NetworkPhase.ACTIVE)
         Button(onClick={if(running){if(commitment?.goal!=null)confirmStop=true else stop()}else consent=true},enabled=running || (rules!=null && !error && !busy),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
             Text(copy(if(running)R.string.vpn_stop else R.string.vpn_start))
         }
+        MetricGrid(listOf(copy(R.string.vpn_local_count) to state.blocked.toString(),
+            copy(R.string.vpn_forward_count) to state.forwarded.toString()))
+        if (running) Text(copy(R.string.vpn_bundled_count) + " " + state.bundledDomains, style = MaterialTheme.typography.bodyMedium)
+        Text(copy(R.string.vpn_scope), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if(error){Text(copy(R.string.rule_error),color=MaterialTheme.colorScheme.error)
             OutlinedButton(onClick=reload){Text(copy(R.string.retry))}}
     }
     if(rules!=null){
-        var blocked by remember(rules){mutableStateOf(rules.blocked.sorted().joinToString("\n"))}
-        var allowed by remember(rules){mutableStateOf(rules.allowed.sorted().joinToString("\n"))}
-        var safe by remember(rules){mutableStateOf(rules.safeSearch)}
+        var blocked by draft::blocked
+        var allowed by draft::allowed
+        var safe by draft::safeSearch
         val changed=blocked!=rules.blocked.sorted().joinToString("\n") || allowed!=rules.allowed.sorted().joinToString("\n") || safe!=rules.safeSearch
         var passwordDialog by remember{mutableStateOf(false)}
         var password by remember{mutableStateOf("")}
@@ -70,7 +77,7 @@ fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
                 partner.request?.let{token->
                     ShareToken(token)
                     TextButton(onClick=cancelApproval,enabled=!busy){Text(copy(R.string.cancel))}
-                    OutlinedTextField(approval,{if(it.length<=512)approval=it},label={Text(copy(R.string.partner_response))},modifier=Modifier.fillMaxWidth())
+                    OutlinedTextField(approval,{if(it.length<=512)approval=it},label={Text(copy(R.string.partner_response))},minLines=2,maxLines=4,modifier=Modifier.fillMaxWidth())
                     Button(onClick={val value=approval;approval="";saveApproved(blocked,allowed,safe,value)},enabled=changed && !busy && approval.isNotBlank()){Text(copy(R.string.partner_apply))}
                 }
             }
@@ -86,11 +93,11 @@ fun NetworkControls(state: NetworkSnapshot, rules: UserRules?, error: Boolean,
             dismissButton={TextButton(onClick={password="";passwordDialog=false}){Text(copy(R.string.cancel))}})
     }
     if(confirmStop)AlertDialog(onDismissRequest={confirmStop=false},title={Text(copy(R.string.commitment_stop_title))},
-        text={Text(copy(R.string.commitment_stop_body))},
+        text = { me.nooteen.design.DialogText(copy(R.string.commitment_stop_body)) },
         confirmButton={TextButton(onClick={confirmStop=false;stop()}){Text(copy(R.string.vpn_stop))}},
         dismissButton={TextButton(onClick={confirmStop=false}){Text(copy(R.string.cancel))}})
     if(consent)AlertDialog(onDismissRequest={consent=false},title={Text(copy(R.string.vpn_consent_title))},
-        text={Text(copy(R.string.vpn_consent_body))},
+        text = { me.nooteen.design.DialogText(copy(R.string.vpn_consent_body)) },
         confirmButton={TextButton(onClick={consent=false;start()}){Text(copy(R.string.confirm))}},
         dismissButton={TextButton(onClick={consent=false}){Text(copy(R.string.cancel))}})
 }

@@ -45,18 +45,13 @@ fun ResponseControls(advisories:Set<Advisory>,self:Boolean,start:(PauseLength)->
             TextButton(onClick={dismissed=true}){Text(copy(R.string.black_dismiss))}
         }
         Text(copy(R.string.black_duration),style=MaterialTheme.typography.titleMedium)
-        PauseLength.entries.forEach{length->
-            Row(verticalAlignment=Alignment.CenterVertically){
-                RadioButton(selected=selected==length,onClick={selected=length},enabled=self)
-                Text(copy(lengthLabel(length)))
-            }
-        }
+        ChoiceChips(PauseLength.entries.toList(), selected, { copy(lengthLabel(it)) }, enabled = self) { selected = it }
         Button(onClick={confirm=true},enabled=self,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
             Text(copy(R.string.black_start))
         }
     }
     if(confirm && self)AlertDialog(onDismissRequest={confirm=false},title={Text(copy(R.string.black_start))},
-        text={Text(copy(R.string.black_confirm))},
+        text = { me.nooteen.design.DialogText(copy(R.string.black_confirm)) },
         confirmButton={TextButton(onClick={confirm=false;start(selected)}){Text(copy(R.string.confirm))}},
         dismissButton={TextButton(onClick={confirm=false}){Text(copy(R.string.cancel))}})
 }

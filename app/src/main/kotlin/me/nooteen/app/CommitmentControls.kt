@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import me.nooteen.app.commitment.*
 import me.nooteen.commitment.*
-import me.nooteen.design.Panel
+import me.nooteen.design.*
 
 @Composable
 fun CommitmentControls(snapshot:CommitmentSnapshot?,self:Boolean,busy:Boolean,error:Boolean,
@@ -38,22 +38,17 @@ fun CommitmentControls(snapshot:CommitmentSnapshot?,self:Boolean,busy:Boolean,er
         }
         if(snapshot==null)Text(copy(R.string.loading))
         else if(goal!=null){
-            Text(copy(R.string.commitment_goal)+" "+goal.length.days+" "+copy(R.string.commitment_days))
-            Text(copy(R.string.commitment_remaining)+" "+((remaining+86399999)/86400000)+" "+copy(R.string.commitment_days))
+            MetricGrid(listOf(copy(R.string.commitment_goal) to (goal.length.days.toString() + " " + copy(R.string.commitment_days)),
+                copy(R.string.commitment_remaining) to (((remaining + 86399999) / 86400000).toString() + " " + copy(R.string.commitment_days))))
             LinearProgressIndicator(progress={1f-remaining.toFloat()/goal.durationMs},modifier=Modifier.fillMaxWidth())
             Text(copy(if(snapshot.hasCredential)R.string.commitment_password_on else R.string.commitment_password_off))
             Text(copy(R.string.commitment_clock))
         }else if(self){
             Text(copy(R.string.commitment_select))
-            GoalLength.entries.forEach{option->
-                Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
-                    RadioButton(selected=length==option,onClick={length=option},enabled=!busy)
-                    Text(option.days.toString()+" "+copy(R.string.commitment_days))
-                }
-            }
-            Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
-                Checkbox(checked=usePassword,onCheckedChange={usePassword=it;secret="";confirmation=""},enabled=!busy)
-                Text(copy(R.string.commitment_password_option))
+            ChoiceChips(GoalLength.entries.toList(), length, { it.days.toString() + " " + copy(R.string.commitment_days) },
+                enabled = !busy) { length = it }
+            ToggleOption(copy(R.string.commitment_password_option), usePassword, !busy) {
+                usePassword = it; secret = ""; confirmation = ""
             }
             if(usePassword){
                 Text(copy(R.string.commitment_password_hint))
@@ -75,7 +70,7 @@ fun CommitmentControls(snapshot:CommitmentSnapshot?,self:Boolean,busy:Boolean,er
         Text(copy(R.string.commitment_system),color=MaterialTheme.colorScheme.onSurfaceVariant)
     }
     if(confirmEnd)AlertDialog(onDismissRequest={confirmEnd=false},title={Text(copy(R.string.commitment_end))},
-        text={Text(copy(R.string.commitment_recovery))},
+        text = { me.nooteen.design.DialogText(copy(R.string.commitment_recovery)) },
         confirmButton={TextButton(onClick={confirmEnd=false;end()}){Text(copy(R.string.confirm))}},
         dismissButton={TextButton(onClick={confirmEnd=false}){Text(copy(R.string.cancel))}})
 }

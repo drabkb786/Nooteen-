@@ -32,7 +32,7 @@ fun AudioControls(state:AudioSnapshot,hasModel:Boolean,self:Boolean,choose:()->U
         }
     }
     if(confirm)AlertDialog(onDismissRequest={confirm=false},title={Text(copy(R.string.audio_choose))},
-        text={Text(copy(R.string.audio_consent))},
+        text = { me.nooteen.design.DialogText(copy(R.string.audio_consent)) },
         confirmButton={TextButton(onClick={confirm=false;choose()}){Text(copy(R.string.confirm))}},
         dismissButton={TextButton(onClick={confirm=false}){Text(copy(R.string.cancel))}})
 }

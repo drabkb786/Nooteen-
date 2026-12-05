@@ -286,6 +286,7 @@ class MainActivity : ComponentActivity() {
             val state by vm.state.collectAsStateWithLifecycle()
             val network by vm.network.collectAsStateWithLifecycle()
             val rules by vm.rules.collectAsStateWithLifecycle()
+            val networkDraft = remember(rules) { NetworkRuleDraft(rules ?: UserRules()) }
             val commitment by vm.commitment.collectAsStateWithLifecycle()
             val partner by vm.partner.collectAsStateWithLifecycle()
             val recovery by vm.recovery.collectAsStateWithLifecycle()
@@ -331,7 +332,7 @@ class MainActivity : ComponentActivity() {
                     if(pauseVisible && session!=null) BlackShieldScreen(session,vm::endPause)
                     else NooteenRoot(state, shields, vm::changeAppearance, vm::changeLanguage,
                         vm::completeSetup, { stopShield(); stopVisual(); cancelAudio(); vm.endPause(); vm.resetSetup() }, vm::retry,
-                        networkControls = { NetworkControls(network,rules,ruleError,::requestShield,::stopShield,vm::saveRules,vm::loadRules,commitment,commitmentBusy,editResult,partner,prefs?.mode==SetupMode.SELF,vm::requestApproval,vm::saveApproved,vm::cancelApproval) },
+                        networkControls = { NetworkControls(network,rules,ruleError,::requestShield,::stopShield,vm::saveRules,vm::loadRules,commitment,commitmentBusy,editResult,partner,prefs?.mode==SetupMode.SELF,vm::requestApproval,vm::saveApproved,vm::cancelApproval,networkDraft) },
                         visualControls={VisualControls(visual,hasVisualModel,prefs?.mode==SetupMode.SELF,::requestVisual,::stopVisual)},
                         audioControls={AudioControls(audio,hasAudioModel,prefs?.mode==SetupMode.SELF,::chooseAudio,::cancelAudio)},
                         responseControls={ResponseControls(advisories,prefs?.mode==SetupMode.SELF){length ->

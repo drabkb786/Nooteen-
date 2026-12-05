@@ -177,71 +177,73 @@ class GuardianActivity : ComponentActivity() {
         var review by remember { mutableStateOf(false) }
         var resetConfirm by remember { mutableStateOf(false) }
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    BrandMark()
-                    Text(label(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
-                }
-                Panel {
-                    Text(label(R.string.g_intro))
-                    Text(label(R.string.g_limits), style = MaterialTheme.typography.bodyMedium)
-                    Box {
-                        OutlinedButton(onClick = { menu = true }) { Text(label(R.string.language) + " · " + language.label) }
-                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            UiLanguage.entries.forEach { item ->
-                                DropdownMenuItem(text = { Text(item.label) }, onClick = {
-                                    language = item
-                                    getSharedPreferences("guardian-display", MODE_PRIVATE).edit().putString("language", item.name).apply()
-                                    menu = false
-                                })
+            Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
+                Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        BrandMark()
+                        Text(label(R.string.app_name), Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
+                    }
+                    Panel {
+                        Text(label(R.string.g_intro))
+                        Text(label(R.string.g_limits), style = MaterialTheme.typography.bodyMedium)
+                        Box {
+                            OutlinedButton(onClick = { menu = true }) { Text(label(R.string.language) + " · " + language.label) }
+                            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                UiLanguage.entries.forEach { item ->
+                                    DropdownMenuItem(text = { Text(item.label) }, onClick = {
+                                        language = item
+                                        getSharedPreferences("guardian-display", MODE_PRIVATE).edit().putString("language", item.name).apply()
+                                        menu = false
+                                    })
+                                }
                             }
                         }
                     }
-                }
-                if (!secure) Panel { Text(label(R.string.g_screen_lock), color = MaterialTheme.colorScheme.error) }
-                Panel {
-                    StatusPill(label(if (configured) R.string.g_configured else R.string.g_setup), configured && secure)
-                    if (!configured) {
-                        Text(label(R.string.commitment_password_hint))
-                        Password(secret, { secret = it }, label(R.string.commitment_secret))
-                        Password(repeat, { repeat = it }, label(R.string.commitment_confirm_secret))
-                        Button(enabled = secure && !busy && secret == repeat && secret.length in 8..64 && secret.any { !it.isWhitespace() },
-                            onClick = { val chars = secret.toCharArray(); secret = ""; repeat = ""; configure(chars) }) {
-                            Text(label(R.string.confirm))
+                    if (!secure) Panel { Text(label(R.string.g_screen_lock), color = MaterialTheme.colorScheme.error) }
+                    Panel {
+                        StatusPill(label(if (configured) R.string.g_configured else R.string.g_setup), configured && secure)
+                        if (!configured) {
+                            Text(label(R.string.commitment_password_hint))
+                            Password(secret, { secret = it }, label(R.string.commitment_secret))
+                            Password(repeat, { repeat = it }, label(R.string.commitment_confirm_secret))
+                            Button(modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = secure && !busy && secret == repeat && secret.length in 8..64 && secret.any { !it.isWhitespace() },
+                                onClick = { val chars = secret.toCharArray(); secret = ""; repeat = ""; configure(chars) }) {
+                                Text(label(R.string.confirm))
+                            }
+                        } else {
+                            Text(label(R.string.g_pair))
+                            OutlinedButton(modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = secure && !busy, onClick = {
+                                work { identity = withContext(Dispatchers.IO) { vault.identity() } }
+                            }) { Text(label(R.string.partner_identity)) }
+                            identity?.let {
+                                Text(label(R.string.partner_fingerprint))
+                                TokenText(Protocol.fingerprint(it))
+                                Share(it, label(R.string.partner_share))
+                            }
+                            HorizontalDivider()
+                            Text(label(R.string.g_device_auth))
+                            OutlinedTextField(request, { if (it.length <= Protocol.MAX_TOKEN) { request = it; response = null } },
+                                label = { Text(label(R.string.partner_request)) }, minLines = 2, maxLines = 4, modifier = Modifier.fillMaxWidth(), enabled = !busy)
+                            Password(secret, { secret = it }, label(R.string.commitment_secret))
+                            val valid = remember(request) { runCatching { Protocol.parse(request.trim()) }.isSuccess }
+                            Button(modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !busy && secure && valid && secret.isNotBlank(), onClick = { review = true }) {
+                                Text(label(R.string.partner_sign))
+                            }
+                            response?.let { Share(it, label(R.string.partner_share)) }
                         }
-                    } else {
-                        Text(label(R.string.g_pair))
-                        OutlinedButton(enabled = secure && !busy, onClick = {
-                            work { identity = withContext(Dispatchers.IO) { vault.identity() } }
-                        }) { Text(label(R.string.partner_identity)) }
-                        identity?.let {
-                            Text(label(R.string.partner_fingerprint))
-                            SelectionContainer { Text(Protocol.fingerprint(it)) }
-                            Share(it, label(R.string.partner_share))
-                        }
-                        HorizontalDivider()
-                        Text(label(R.string.g_device_auth))
-                        OutlinedTextField(request, { if (it.length <= Protocol.MAX_TOKEN) { request = it; response = null } },
-                            label = { Text(label(R.string.partner_request)) }, modifier = Modifier.fillMaxWidth(), enabled = !busy)
-                        Password(secret, { secret = it }, label(R.string.commitment_secret))
-                        val valid = remember(request) { runCatching { Protocol.parse(request.trim()) }.isSuccess }
-                        Button(enabled = !busy && secure && valid && secret.isNotBlank(), onClick = { review = true }) {
-                            Text(label(R.string.partner_sign))
-                        }
-                        response?.let { Share(it, label(R.string.partner_share)) }
                     }
-                }
-                notice?.let { Text(label(it), color = MaterialTheme.colorScheme.onSurface) }
-                if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-                Panel {
-                    Text(label(R.string.g_reset_body))
-                    OutlinedButton(enabled = !busy, onClick = { resetConfirm = true }) { Text(label(R.string.g_reset)) }
+                    notice?.let { Text(label(it), color = MaterialTheme.colorScheme.onSurface) }
+                    if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                    Panel {
+                        Text(label(R.string.g_reset_body))
+                        OutlinedButton(enabled = !busy, onClick = { resetConfirm = true }) { Text(label(R.string.g_reset)) }
+                    }
                 }
             }
         }
         if (review) AlertDialog(onDismissRequest = { review = false },
-            title = { Text(label(R.string.partner_sign)) }, text = { Text(label(R.string.partner_review)) },
+            title = { Text(label(R.string.partner_sign)) }, text = { DialogText(label(R.string.partner_review)) },
             confirmButton = { TextButton(onClick = {
                 review = false
                 val chars = secret.toCharArray()
@@ -251,7 +253,7 @@ class GuardianActivity : ComponentActivity() {
             }) { Text(label(R.string.confirm)) } },
             dismissButton = { TextButton(onClick = { review = false }) { Text(label(R.string.cancel)) } })
         if (resetConfirm) AlertDialog(onDismissRequest = { resetConfirm = false },
-            title = { Text(label(R.string.g_reset)) }, text = { Text(label(R.string.g_reset_body)) },
+            title = { Text(label(R.string.g_reset)) }, text = { DialogText(label(R.string.g_reset_body)) },
             confirmButton = { TextButton(onClick = { resetConfirm = false; reset() }) { Text(label(R.string.confirm)) } },
             dismissButton = { TextButton(onClick = { resetConfirm = false }) { Text(label(R.string.cancel)) } })
     }
@@ -266,13 +268,15 @@ class GuardianActivity : ComponentActivity() {
     @Composable
     private fun Share(token: String, label: String) {
         val matrix = remember(token) { QRCodeWriter().encode(token, BarcodeFormat.QR_CODE, 240, 240) }
-        Canvas(Modifier.widthIn(max = 240.dp).fillMaxWidth().aspectRatio(1f)) {
-            drawRect(Color.White)
-            val step = minOf(size.width / matrix.width, size.height / matrix.height)
-            for (y in 0 until matrix.height) for (x in 0 until matrix.width) if (matrix.get(x, y))
-                drawRect(Color.Black, Offset(x * step, y * step), Size(step, step))
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Canvas(Modifier.widthIn(max = 240.dp).fillMaxWidth().aspectRatio(1f)) {
+                drawRect(Color.White)
+                val step = minOf(size.width / matrix.width, size.height / matrix.height)
+                for (y in 0 until matrix.height) for (x in 0 until matrix.width) if (matrix.get(x, y))
+                    drawRect(Color.Black, Offset(x * step, y * step), Size(step, step))
+            }
         }
-        SelectionContainer { Text(token, style = MaterialTheme.typography.bodySmall) }
+        TokenText(token)
         OutlinedButton(onClick = {
             startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, token), null))
         }) { Text(label) }
